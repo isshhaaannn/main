@@ -105,7 +105,7 @@ export default function CategoryCircles() {
           const imagePath = imageMap[category.name] || '/logo.webp';
           
           return (
-            <Link key={category.slug} href={`/category/${category.slug}`} passHref>
+            <Link prefetch={false} key={category.slug} href={`/category/${category.slug}`} passHref>
               <motion.div className="circle-item" variants={circleVariants}>
                 <div className="circle-icon">
                   <Image 

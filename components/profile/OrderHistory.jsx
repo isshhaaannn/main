@@ -99,7 +99,7 @@ export default function OrderHistory({ userId }) {
       ) : (
         <div className="empty-state">
           <p className="muted">No orders yet</p>
-          <Link href="/products" className="link">Start shopping</Link>
+          <Link prefetch={false} href="/products" className="link">Start shopping</Link>
         </div>
       )}
     </section>

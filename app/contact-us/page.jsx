@@ -32,7 +32,7 @@ export default function ContactUs() {
         </picture>
         <div className="hero-overlay">
           <h1>Contact Us</h1>
-          <p>We'd love to hear from you</p>
+          <p>We&apos;d love to hear from you</p>
         </div>
       </div>
 
@@ -67,7 +67,7 @@ export default function ContactUs() {
               </div>
               <h3>Email Us</h3>
               <p><a href="mailto:contact@vrikshvalley.com">contact@vrikshvalley.com</a></p>
-              <p>We'll respond within 24 hours</p>
+              <p>We&apos;ll respond within 24 hours</p>
             </div>
 
             <div className="contact-card">

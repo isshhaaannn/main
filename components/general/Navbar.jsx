@@ -176,7 +176,7 @@ export default function Navbar() {
         {/* Left: Logo */}
         <div className="nav-logo">
           <Link href="/">
-            <Image src="/big-logo.webp" alt="Logo" width={204} height={40} style={{ width: 'auto', height: 'auto' }} />
+            <Image src="/big-logo-nav.webp" alt="Logo" width={204} height={40} style={{ width: 'auto', height: 'auto' }} />
           </Link>
         </div>
 
@@ -192,7 +192,7 @@ export default function Navbar() {
               }}
               onMouseLeave={() => setHoveredCategory(null)}
             >
-                <Link
+                <Link prefetch={false}
                   href={`/category/${category.slug}`}
                   className={`category-link${isCategoryActive(category.slug) ? ' is-active' : ''}`}
                 >
@@ -218,7 +218,7 @@ export default function Navbar() {
                           initial="hidden"
                           animate="visible"
                         >
-                          <Link
+                          <Link prefetch={false}
                             href={item.href}
                             className={`dropdown-item${pathname === item.href ? ' is-active' : ''}`}
                           >
@@ -227,7 +227,7 @@ export default function Navbar() {
                         </motion.div>
                       ))}
                       {category.slug === 'accessories' && (
-                        <Link href="/category/accessories" className="dropdown-item dropdown-item--all">
+                        <Link prefetch={false} href="/category/accessories" className="dropdown-item dropdown-item--all">
                           View all accessories
                         </Link>
                       )}
@@ -358,7 +358,7 @@ export default function Navbar() {
                 {hasMenu(category) ? (
                   <div className="mobile-category-with-subs">
                       {expandedMobileCategory === category.slug ? (
-                      <Link
+                      <Link prefetch={false}
                         href={`/category/${category.slug}`}
                         className={`mobile-category-link-active${isCategoryActive(category.slug) ? ' is-active' : ''}`}
                         onClick={() => setMenuOpen(false)}
@@ -386,7 +386,7 @@ export default function Navbar() {
                     </button>
                   </div>
                 ) : (
-                  <Link 
+                  <Link prefetch={false} 
                     href={`/category/${category.slug}`}
                     className={`mobile-category-link${isCategoryActive(category.slug) ? ' is-active' : ''}`}
                     onClick={() => setMenuOpen(false)}
@@ -407,7 +407,7 @@ export default function Navbar() {
                     transition={{ duration: 0.3 }}
                   >
                     {menuItemsFor(category).map((item) => (
-                      <Link
+                      <Link prefetch={false}
                         key={item.slug}
                         href={item.href}
                         className={`mobile-subcategory-item${pathname === item.href ? ' is-active' : ''}`}

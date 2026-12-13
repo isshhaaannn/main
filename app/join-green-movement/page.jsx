@@ -72,7 +72,7 @@ export default function JoinGreenMovementPage() {
           <h2>Our Story</h2>
           <div className="story-content">
             <p>
-              In the heart of the city's concrete sprawl, Vriksh Valley's founder never stopped hearing 
+              In the heart of the city&apos;s concrete sprawl, Vriksh Valley&apos;s founder never stopped hearing 
               the quiet call of nature. Growing up in Kolkata yet spending formative years in the rolling 
               green hills of Ranchi, she dreamed of bridging the gap between urban life and the natural world.
             </p>
@@ -84,7 +84,7 @@ export default function JoinGreenMovementPage() {
             </p>
             <p>
               Our origin story is simple and heartfelt – born of nostalgia for soil under fingernails and the 
-              belief that <em>"nature belongs to everyone"</em>. Vriksh Valley exists so that no plant-lover 
+              belief that <em>&quot;nature belongs to everyone&quot;</em>. Vriksh Valley exists so that no plant-lover 
               feels disconnected. Every customer here becomes a caretaker of something living and growing, 
               planting the seeds of a greener life.
             </p>
@@ -109,7 +109,7 @@ export default function JoinGreenMovementPage() {
           <div className="story-content">
             <p>
               Our commitment to sustainable gardening is woven through every part of our work. From day one 
-              we've put our earth-friendly values into practice. In our nursery and beyond, we harvest rainwater, 
+              we&apos;ve put our earth-friendly values into practice. In our nursery and beyond, we harvest rainwater, 
               recycle nutrients, and support new forests.
             </p>
             <p>
@@ -139,7 +139,7 @@ export default function JoinGreenMovementPage() {
 
           <p className="milestone-message">
             These milestones are a gentle reminder that every plant brought home from Vriksh Valley is part 
-            of a movement to <strong>"bring the green back"</strong>, one garden at a time.
+            of a movement to <strong>&quot;bring the green back&quot;</strong>, one garden at a time.
           </p>
         </div>
       </motion.section>
@@ -162,15 +162,15 @@ export default function JoinGreenMovementPage() {
             <p>
               Behind every plant is a story and a caregiver – and we treat both with the utmost care. Each 
               plant is handpicked and tended before it leaves our nursery. We choose only the healthiest, 
-              happiest plants (because we've been in the shoes of frustrated plant parents).
+              happiest plants (because we&apos;ve been in the shoes of frustrated plant parents).
             </p>
             <p>
               With your plant comes our guidance: detailed plant care tutorials and guides on watering, light, 
-              potting, and seasonal tips. We believe <em>"every plant comes with knowledge, not just a price tag"</em> 
-              – so you'll receive step-by-step care instructions tailored to that green friend.
+              potting, and seasonal tips. We believe <em>&quot;every plant comes with knowledge, not just a price tag&quot;</em> 
+              – so you&apos;ll receive step-by-step care instructions tailored to that green friend.
             </p>
             <p>
-              Whether it's an indoor plant to purify your home, a flowering gift to cheer a friend, or a rare 
+              Whether it&apos;s an indoor plant to purify your home, a flowering gift to cheer a friend, or a rare 
               exotic to inspire you, we nurture it first, and then share our know-how. This hands-on approach 
               ensures your new plant has the best chance to flourish, turning plant care into a joyful, 
               stress-free experience.
@@ -199,13 +199,13 @@ export default function JoinGreenMovementPage() {
               automated. We speak your language of love for green living and treat every gardener like family.
             </p>
             <p>
-              Whether you call with a question about your Monstera's watering or ask for advice on a new 
-              succulent, you'll reach a friendly voice who knows your name and your plants. We take time to 
+              Whether you call with a question about your Monstera&apos;s watering or ask for advice on a new 
+              succulent, you&apos;ll reach a friendly voice who knows your name and your plants. We take time to 
               learn about your space and goals – matching plants to your home and lifestyle, not just selling 
               off a shelf.
             </p>
             <p>
-              When you bloom with a thriving plant, we celebrate that victory as our own. It's this human 
+              When you bloom with a thriving plant, we celebrate that victory as our own. It&apos;s this human 
               touch – the genuine smiles, phone calls, and follow-ups – that makes indoor gardening feel 
               nurturing rather than intimidating.
             </p>
@@ -224,23 +224,23 @@ export default function JoinGreenMovementPage() {
       >
         <div className="cta-container">
           <div className="cta-icon">🌱</div>
-          <h2>Let's Grow Together</h2>
+          <h2>Let&apos;s Grow Together</h2>
           <p className="cta-text">
             Join us in growing greener homes. Together, we turn concrete dreams into leafy sanctuaries. 
-            Become part of Vriksh Valley's community of plant lovers who care – for each other, and for 
+            Become part of Vriksh Valley&apos;s community of plant lovers who care – for each other, and for 
             the planet.
           </p>
           <p className="cta-subtext">
             Embrace a green living lifestyle with our eco-minded gardening support: with every order, 
-            you're not just buying a plant, you're investing in a healthier, more beautiful world. 
-            Let's grow together and make every corner of India a little bit more green.
+            you&apos;re not just buying a plant, you&apos;re investing in a healthier, more beautiful world. 
+            Let&apos;s grow together and make every corner of India a little bit more green.
           </p>
           <p className="cta-final">
-            <strong>Join Vriksh Valley's Green Movement today – and help the earth blossom in your own home!</strong>
+            <strong>Join Vriksh Valley&apos;s Green Movement today – and help the earth blossom in your own home!</strong>
           </p>
           
           <div className="cta-buttons">
-            <Link href="/products" className="shop-now-btn">
+            <Link prefetch={false} href="/products" className="shop-now-btn">
               <ShoppingBag size={20} />
               Shop Now
             </Link>

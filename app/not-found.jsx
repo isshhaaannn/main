@@ -41,11 +41,11 @@ export default function NotFound() {
           <span className="four">4</span>
         </div>
 
-        <h1 className="title">Oops! This Garden Path Doesn't Exist</h1>
+        <h1 className="title">Oops! This Garden Path Doesn&apos;t Exist</h1>
 
         <p className="message">
-          It seems you've wandered into an uncharted part of our garden. This
-          section is still being cultivated and isn't ready yet.
+          It seems you&apos;ve wandered into an uncharted part of our garden. This
+          section is still being cultivated and isn&apos;t ready yet.
         </p>
 
         <div className="illustration">

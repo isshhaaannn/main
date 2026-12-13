@@ -216,7 +216,7 @@ body {
   }
 
   @media (max-width: 768px) {
-    background: linear-gradient(rgba(19, 23, 0, 0.703), rgba(0, 0, 0, 0.367)), url('/1.webp?v=3') center / cover no-repeat;
+    background: linear-gradient(rgba(19, 23, 0, 0.703), rgba(0, 0, 0, 0.367)), url('/1-phone.webp') center / cover no-repeat;
   }
 }
 
@@ -551,5 +551,61 @@ a:hover {
   #main-content > .scroll-section.home-section:not(#categories):not(#featured):not(#about) {
     content-visibility: auto;
     contain-intrinsic-size: auto 900px;
+  }
+}
+
+// Home category circles repeat the hero tiles on wide screens, so only phones get them
+@media (min-width: 769px) {
+  .phones-only {
+    display: none;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Text that did not reach 4.5:1 against its background. Same hues, a step darker;
+// backgrounds keep the brand teal except where light text sits on them.
+// `html body` outranks the page stylesheets, which load after this one.
+// ---------------------------------------------------------------------------
+$teal-ink: #2a7650; // teal, readable on white and off-white
+$muted-ink: #4f6b5c; // the faded green used for small labels
+
+html body {
+  .product-info .product-category,
+  .breadcrumbs .current,
+  .blog-footer .read-more,
+  .pdp-link-btn,
+  .pdp-card summary,
+  .price-range-display,
+  .results-count strong,
+  .filter-links .is-active,
+  .filter-links [aria-current="page"],
+  .category-link.is-active {
+    color: $teal-ink !important;
+  }
+
+  .blog-meta .meta-item,
+  .store-details h4,
+  .pd-chips button small,
+  .pd-ticket dt,
+  .pd-ticket__note,
+  .pdp-specs dt,
+  .vv-cartpage__count,
+  .page-header p {
+    color: $muted-ink !important;
+  }
+
+  .price-input-group label {
+    color: #6b7280 !important;
+  }
+
+  .price-row .original-price {
+    color: #5f776b !important;
+  }
+
+  .ads-banner.bg-primary,
+  .blog-image-wrapper .blog-category,
+  .card-care-tag.card-care-tag--pet,
+  .category-btn.active {
+    background: $teal-ink !important;
   }
 }

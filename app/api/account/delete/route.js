@@ -12,7 +12,7 @@ import { jsonError, rateLimited } from "@/lib/server/http";
 export async function POST(request) {
   const limited = rateLimited(request, "account-delete", { limit: 5 });
   if (limited) return limited;
-  const auth = await requireAuth(request);
+  const auth = await requireAuth(request, { checkRevoked: true });
   if (auth.response) return auth.response;
   // Without admin access the sign-in cannot be removed, so say so instead of half deleting.
   if (!isAdminConfigured()) return jsonError("Account deletion is not available online yet.", 503);

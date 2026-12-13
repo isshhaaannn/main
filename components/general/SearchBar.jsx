@@ -220,7 +220,7 @@ export default function SearchBar() {
                 {/* No results message */}
                 {!isLoading && searchQuery.length >= 2 && suggestions.length === 0 && (
                   <div className="no-results">
-                    <p>No suggestions found for "{searchQuery}"</p>
+                    <p>No suggestions found for &quot;{searchQuery}&quot;</p>
                     <button 
                       className="search-anyway"
                       onClick={() => handleSearch()}

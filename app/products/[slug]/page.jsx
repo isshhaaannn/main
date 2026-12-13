@@ -1,5 +1,5 @@
 import { cache } from 'react';
-import { jsonLd as toJsonLd } from "@/lib/jsonLd";
+import { breadcrumbData, jsonLd as toJsonLd } from "@/lib/jsonLd";
 import { notFound } from 'next/navigation';
 import { getProductBySlug } from '@/lib/services/productService';
 import { getCards } from '@/lib/server/catalogue';
@@ -105,6 +105,20 @@ export default async function ProductDetailPage({ params }) {
   return (
     <div className="pdp-page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(jsonLd) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: toJsonLd(
+            breadcrumbData([
+              { label: "Shop", href: "/products" },
+              ...(product.category
+                ? [{ label: product.category, href: `/category/${String(product.category).toLowerCase().replace(/\s+/g, "-")}` }]
+                : []),
+              { label: product.name },
+            ])
+          ),
+        }}
+      />
 
       <ProductPage product={product} />
       <ProductDetails product={product} />

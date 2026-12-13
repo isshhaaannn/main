@@ -20,7 +20,7 @@ export default function Topbar() {
           <span className="separator">|</span>
           <Link href="/plant-doctor" className="hide-on-mobile">Consulting</Link>
           <span className="separator hide-on-mobile">|</span>
-          <Link href="/offers" className="hide-on-mobile">Offers</Link>
+          <Link prefetch={false} href="/offers" className="hide-on-mobile">Offers</Link>
           <span className="separator hide-on-mobile">|</span>
           <Link href="/testimonials" className="hide-on-mobile">Testimonials</Link>
           <span className="separator hide-on-mobile">|</span>

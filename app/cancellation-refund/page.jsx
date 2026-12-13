@@ -61,7 +61,7 @@ export default function CancellationReturn() {
 
           <h2>Replacement Policy</h2>
           <p>
-            Replacements are provided only if you share an <strong>unboxing video</strong> showing the item's damage or defect. This helps us verify the condition of the product at the time of delivery and process your request promptly.
+            Replacements are provided only if you share an <strong>unboxing video</strong> showing the item&apos;s damage or defect. This helps us verify the condition of the product at the time of delivery and process your request promptly.
           </p>
 
           <h2>Important Guidelines</h2>

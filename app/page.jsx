@@ -66,7 +66,7 @@ export default async function Home() {
       </section>
 
       {/* Category Section */}
-      <div className="no-horizontal-padding">
+      <div className="no-horizontal-padding phones-only">
       <Reveal id="categories" className="scroll-section home-section">
         <CategoryCircles />
         </Reveal>

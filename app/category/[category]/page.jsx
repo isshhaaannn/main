@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { preload } from "react-dom";
 import { getCategories } from "@/lib/services/productService";
+import { listingData } from "@/lib/server/catalogue";
 import CategoryView from "./CategoryView";
 
 // Built on the first visit, then served from cache and refreshed every 5 minutes,
@@ -20,8 +21,8 @@ export default async function CategoryPage({ params }) {
   const category = found ? JSON.parse(JSON.stringify(found)) : undefined;
 
   const { desktop, mobile } = category?.imageUrl || {};
-  if (desktop) preload(desktop, { as: "image", media: mobile ? "(min-width: 769px)" : undefined });
-  if (mobile) preload(mobile, { as: "image", media: "(max-width: 768px)" });
+  if (desktop) preload(desktop, { as: "image", fetchPriority: "high", media: mobile ? "(min-width: 769px)" : undefined });
+  if (mobile) preload(mobile, { as: "image", fetchPriority: "high", media: "(max-width: 768px)" });
 
-  return <CategoryView initialCategory={category} />;
+  return <CategoryView initialCategory={category} initial={await listingData({ category: slug })} />;
 }

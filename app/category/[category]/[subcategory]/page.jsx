@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { preload } from "react-dom";
 import { getCategories } from "@/lib/services/productService";
 import { subcategoryImage } from "@/lib/subcategoryImages";
+import { listingData } from "@/lib/server/catalogue";
 import SubcategoryView from "./SubcategoryView";
 
 // Same as the category page: header in the HTML, refreshed every 5 minutes.
@@ -21,8 +22,10 @@ export default async function SubcategoryPage({ params }) {
   const subcategory = found ? JSON.parse(JSON.stringify(foundSubcategory)) : undefined;
 
   const { desktop, mobile } = subcategoryImage(subcategory);
-  if (desktop) preload(desktop, { as: "image", media: mobile ? "(min-width: 769px)" : undefined });
-  if (mobile) preload(mobile, { as: "image", media: "(max-width: 768px)" });
+  if (desktop) preload(desktop, { as: "image", fetchPriority: "high", media: mobile ? "(min-width: 769px)" : undefined });
+  if (mobile) preload(mobile, { as: "image", fetchPriority: "high", media: "(max-width: 768px)" });
 
-  return <SubcategoryView initialCategory={category} initialSubcategory={subcategory} />;
+  const initial = await listingData({ category: categorySlug, subcategory: subcategorySlug });
+
+  return <SubcategoryView initialCategory={category} initialSubcategory={subcategory} initial={initial} />;
 }

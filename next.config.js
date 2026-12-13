@@ -8,7 +8,26 @@ const nextConfig = {
   },
   poweredByHeader: false,
   async redirects() {
+    // the old /products/category/… listings now live under /category/…
+    const subcategories = {
+      decor: "garden-decor kokedama moss-walls terrarium-biocrew terrariums",
+      "plant-care": "garden-tools pest-control plant-stands potting-mix-and-organic-fertilizers watering-tools",
+      planters: "ceramic eco-friendly growbags-and-seedling-tray plastic recycled terracota",
+      plants:
+        "air-plants aquatic-plants bonsai cactus creepers-and-climbers flowering-plants foliage-plants fruiting-plants hanging-plants indoor-plants medicinal-plants outdoor-plants succulents terrarium-plants winter-plants",
+      seeds: "bulbs flowering-seeds fruiting-seeds microgreens-and-herbs vegetable-seeds",
+    };
+    const oldListings = Object.entries(subcategories).flatMap(([category, list]) =>
+      list.split(" ").map((sub) => ({
+        source: `/products/category/${sub}`,
+        destination: `/category/${category}/${sub}`,
+        permanent: true,
+      })),
+    );
+
     return [
+      ...oldListings,
+      { source: "/products/category/:slug", destination: "/products", permanent: false },
       {
         source: "/auth",
         destination: "/auth/signin",
@@ -72,7 +91,8 @@ const nextConfig = {
             key: "Content-Security-Policy",
             value: [
               "default-src 'self'",
-              "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://checkout.razorpay.com https://apis.google.com",
+              // eval is only needed by the development server
+              `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""} https://checkout.razorpay.com https://apis.google.com`,
               "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
               "img-src 'self' data: blob: https://res.cloudinary.com https://*.googleusercontent.com https://*.cdninstagram.com https://vrikshvalley.com",
               "font-src 'self' data: https://fonts.gstatic.com",

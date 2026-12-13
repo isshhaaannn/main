@@ -72,7 +72,7 @@ export default function OfferCountdown({ offerId, variant = 'banner', label }) {
   if (variant === 'ticker') {
     // an <a> like the real one, so link sizing rules give it the same height
     return (
-      <Link href={offer.href || '/offers'} className="offer-ticker">
+      <Link prefetch={false} href={offer.href || '/offers'} className="offer-ticker">
         <span className="offer-ticker-badge">{offer.badge}</span>
         <span className="offer-ticker-title">{offer.title}</span>
         <span className="offer-ticker-sep" aria-hidden="true">·</span>
@@ -108,7 +108,7 @@ export default function OfferCountdown({ offerId, variant = 'banner', label }) {
         ))}
       </div>
       {variant === 'banner' && (
-        <Link href={offer.href || '/offers'} className="offer-cta">
+        <Link prefetch={false} href={offer.href || '/offers'} className="offer-cta">
           Shop<span className="offer-cta-long"> the offer</span>
         </Link>
       )}

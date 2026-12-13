@@ -32,7 +32,7 @@ export default function BringNatureHome() {
             <li>Nurtured with care</li>
             <li>Packed fresh</li>
           </ul>
-          <Link href="/products" className="nature-cta">
+          <Link prefetch={false} href="/products" className="nature-cta">
             Start your green story
           </Link>
         </div>

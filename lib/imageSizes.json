@@ -421,9 +421,6 @@
  "/heroSliderMobile/(5).webp": [
   480
  ],
- "/icons/search-icon.webp": [
-  480
- ],
  "/loginSlider/(3).webp": [
   480
  ],
@@ -510,10 +507,6 @@
   960
  ],
  "/pages/ProductsDesktop.webp": [
-  480,
-  960
- ],
- "/pages/ProductsMobile.webp": [
   480,
   960
  ],

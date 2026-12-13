@@ -4,6 +4,11 @@ import { Leaf } from 'lucide-react';
 import '@/styles/ads.scss';
 
 const LABEL_PAGES = {
+  'New Arrivals': '/products?filter=new-arrivals',
+  'Indoor Plants': '/category/plants/indoor-plants',
+  'Outdoor Plants': '/category/plants/outdoor-plants',
+  'Succulents': '/category/plants/succulents',
+  'Bonsai': '/category/plants/bonsai',
   'Premium Collection': '/premium-collection',
   'Rare Plants': '/premium-collection',
   'Terrace Garden': '/category/plants/outdoor-plants',
@@ -53,11 +58,10 @@ export default function Ads({ items = [], bgColor = 'primary', speed = 30, textC
           
           {/* Category items - links or plain text depending on prop */}
           {duplicatedCategories.map((item, index) => {
-            // some labels have their own page; the rest are subcategory listings
-            const path = LABEL_PAGES[item] || `/products/category/${item.toLowerCase().replace(/\s+/g, '-')}`;
+            const path = LABEL_PAGES[item] || '/products';
             if (renderLinks) {
               return (
-                <Link
+                <Link prefetch={false}
                   key={index}
                   href={path}
                   className="ads-item ads-link"

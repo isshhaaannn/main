@@ -7,7 +7,7 @@ import { X } from 'lucide-react';
 const STORAGE_KEY = 'vv-plant-help-dismissed';
 const COOLDOWN_DAYS = 7;
 const DELAY_MS = 25000;
-const QUIET_PATHS = ['/admin', '/cart', '/checkout', '/auth', '/profile', '/orders', '/sample-order'];
+const QUIET_PATHS = ['/admin', '/cart', '/checkout', '/auth', '/profile', '/orders'];
 
 /**
  * The one pop-up on the site: a small, non-blocking corner card offering free

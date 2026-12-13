@@ -4,7 +4,7 @@ import Footer from "@/components/general/Footer";
 import WhatsAppButton from "@/components/general/WhatsAppButton";
 
 export const metadata = {
-  alternates: { canonical: "/terms-conditions" },
+  alternates: { canonical: "/terms-of-services" },
   title: "Terms of Service - Customer Agreement",
   description:
     "Our terms of service outline the agreement between Vriksh Valley and customers. Learn about our policies, services, user responsibilities, and legal terms.",

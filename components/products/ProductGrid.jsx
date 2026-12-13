@@ -2,23 +2,25 @@
 
 import { useEffect, useRef, useState } from 'react';
 import ProductListCard from '@/components/products/ProductListCard';
+import { PAGE_SIZE } from '@/lib/catalogue';
 
-export const PAGE_SIZE = 30; // ten rows of three
+export { PAGE_SIZE };
 const STEP = 6; // two rows on desktop, three on phones
+const FIRST = 12; // drawn straight away, including by the server
 
 /**
  * The cards of one listing page. Rows are added as the shopper scrolls towards
  * them, and the page numbers appear once the last row is in.
  */
 export default function ProductGrid({ products, viewMode = 'grid', page = 1, totalPages = 1, onPageChange }) {
-  const [shown, setShown] = useState(STEP);
+  const [shown, setShown] = useState(FIRST);
   const [list, setList] = useState(products);
   const sentinel = useRef(null);
 
-  // a different set of products starts again from the top rows
+  // a different set of products starts again from the top rows; a fresh copy of the same one does not
   if (list !== products) {
     setList(products);
-    setShown(STEP);
+    if (list.length !== products.length || list.some((p, i) => p.id !== products[i].id)) setShown(FIRST);
   }
 
   const complete = shown >= products.length;

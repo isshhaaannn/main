@@ -26,7 +26,7 @@ export default function OurLocation() {
             target="_blank"
             rel="noopener noreferrer"
             className="store-photo"
-            aria-label="Open Vriksh Valley Garden in Google Maps"
+            aria-label="Dungra, Ranchi: open the store in Google Maps"
           >
             <Image
               src="/sections/storefront.webp"

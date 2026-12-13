@@ -106,7 +106,7 @@ export default function PondHero() {
           planters and home greens, all in one place.
         </p>
         <div className="heroActions pondFade" style={{ '--d': '0.25s' }}>
-          <Link href="/products" className="heroButton heroButton--primary">
+          <Link prefetch={false} href="/products" className="heroButton heroButton--primary">
             Shop Now <ArrowRight size={18} aria-hidden="true" />
           </Link>
           <Link href="/plant-doctor" className="heroButton">
@@ -131,7 +131,7 @@ export default function PondHero() {
           <ul>
             {COLLECTIONS.map(({ name, href, image }) => (
               <li key={name}>
-                <Link href={href}>
+                <Link prefetch={false} href={href}>
                   <img src={`/hero/tiles/${image}.webp`} alt="" width={224} height={224} decoding="async" />
                   <span>{name}</span>
                 </Link>

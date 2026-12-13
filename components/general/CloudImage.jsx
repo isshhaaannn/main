@@ -9,7 +9,7 @@ import { cdnImage } from '@/lib/cdnImage';
  *
  * The parent must be positioned: the shimmer fills it.
  */
-export default function CloudImage({ src, alt, widths = [400, 800], priority = false, className = '', ...rest }) {
+export default function CloudImage({ src, alt, widths = [400, 800], priority = false, eager = false, className = '', ...rest }) {
   const url = cdnImage(src, widths[0]);
   const srcSet = url === src ? undefined : widths.map((w) => `${cdnImage(src, w)} ${w}w`).join(', ');
 
@@ -23,8 +23,8 @@ export default function CloudImage({ src, alt, widths = [400, 800], priority = f
         srcSet={srcSet}
         alt={alt}
         className={`img-fade ${className}`.trim()}
-        loading={priority ? 'eager' : 'lazy'}
-        fetchPriority={priority ? 'high' : undefined}
+        loading={priority || eager ? 'eager' : 'lazy'}
+        fetchPriority={priority ? 'high' : eager ? 'low' : undefined}
         decoding="async"
         data-fade=""
         suppressHydrationWarning

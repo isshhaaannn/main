@@ -54,7 +54,7 @@ export default function TermsConditions() {
 
           <h2>General</h2>
           <p>
-            Vriksh Valley ("we", "us", "our") operates this website to provide plant products, gardening tools, and related accessories. Using our products indicates that you agree to comply with and be bound by these terms. We reserve the right to update or modify these terms at any time without prior notice.
+            Vriksh Valley (&quot;we&quot;, &quot;us&quot;, &quot;our&quot;) operates this website to provide plant products, gardening tools, and related accessories. Using our products indicates that you agree to comply with and be bound by these terms. We reserve the right to update or modify these terms at any time without prior notice.
           </p>
 
           <h2>Product Availability</h2>

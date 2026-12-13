@@ -143,6 +143,25 @@
   }
 }
 
+// The home banner is one thin line: number and unit sit side by side.
+.offer-countdown.offer-countdown--banner {
+  padding-block: 0.35rem;
+
+  .offer-unit {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0.2rem;
+    padding-block: 0.2rem;
+    min-width: 0;
+    padding-inline: 0.45rem;
+  }
+
+  .offer-cta {
+    padding-block: 0.35rem;
+  }
+}
+
 // ---- Plant-help nudge: the only pop-up, small and non-blocking ----
 .plant-nudge {
   position: fixed;

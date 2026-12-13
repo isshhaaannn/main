@@ -220,7 +220,7 @@ export default function CheckoutPage() {
             ) : (
               <Link href="/auth/signin?redirect=/orders" className="vv-btn vv-btn--stone">Sign in to track your order</Link>
             )}
-            <Link href="/products" className="vv-btn vv-btn--pebble">Continue Shopping</Link>
+            <Link prefetch={false} href="/products" className="vv-btn vv-btn--pebble">Continue Shopping</Link>
           </div>
         </section>
       </main>
@@ -239,7 +239,7 @@ export default function CheckoutPage() {
               <h1>Your cart is empty</h1>
               <p>Looks like you haven&apos;t added anything to your cart yet.</p>
               <div className="vv-cart-empty__actions">
-                <Link href="/products" className="vv-btn vv-btn--stone">Start Shopping</Link>
+                <Link prefetch={false} href="/products" className="vv-btn vv-btn--stone">Start Shopping</Link>
               </div>
             </>
           ) : (

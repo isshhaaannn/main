@@ -45,7 +45,7 @@ export default function TermsOfServices() {
         <div className="content-section">
           <h2>1. Acceptance of Terms</h2>
           <p>
-            By accessing and using Vriksh Valley's website and services, you accept and agree to be bound by 
+            By accessing and using Vriksh Valley&apos;s website and services, you accept and agree to be bound by 
             the terms and provision of this agreement.
           </p>
 

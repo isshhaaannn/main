@@ -91,7 +91,7 @@ export default function TestimonialsPage() {
         <h2>Join Our Happy Plant Family!</h2>
         <p>Experience the Vriksh Valley difference for yourself</p>
         <div className="tp-cta__actions">
-          <Link href="/products" className="tp-btn tp-btn--light">
+          <Link prefetch={false} href="/products" className="tp-btn tp-btn--light">
             Shop Now
           </Link>
           <a href={STORY_LINK} target="_blank" rel="noopener noreferrer" className="tp-btn tp-btn--ghost">

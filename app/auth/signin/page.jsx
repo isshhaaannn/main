@@ -99,7 +99,7 @@ function LoginContent() {
 
           {!emailSent ? (
             <>
-              <Image src="/big-logo.webp" alt="Vriksh Valley" width={204} height={40} className="lg-logo" style={{ height: 'auto' }} priority />
+              <Image src="/big-logo-nav.webp" alt="Vriksh Valley" width={204} height={40} className="lg-logo" style={{ height: 'auto' }} priority />
               <h1>Welcome Back</h1>
               <p className="lg-lead">Sign in to continue your green journey</p>
 

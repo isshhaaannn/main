@@ -62,7 +62,7 @@ export default function ImpactCounter({ variant = 'default', showHeader = true }
           >
             <h2 className="section-title">Our Environmental Impact</h2>
             <p className="section-subtitle">
-              Together, we're making a difference for our planet
+              Together, we&apos;re making a difference for our planet
             </p>
           </motion.div>
         )}

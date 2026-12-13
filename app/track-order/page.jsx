@@ -184,7 +184,7 @@ export default function TrackOrder() {
             <ul style={{ marginLeft: '1.5rem', lineHeight: '1.8' }}>
               <li>Check your order confirmation email</li>
               <li>Look for the SMS sent after placing the order</li>
-              <li>Find it in your account under "My Orders"</li>
+              <li>Find it in your account under &quot;My Orders&quot;</li>
             </ul>
           </div>
         </div>

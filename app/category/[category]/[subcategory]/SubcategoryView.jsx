@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
 import Topbar from '@/components/general/Topbar';
@@ -17,7 +17,7 @@ import '@/styles/products.scss';
 import { heroImageVars } from '@/components/products/heroImage';
 import { subcategoryImage } from '@/lib/subcategoryImages';
 
-export default function SubcategoryView({ initialCategory, initialSubcategory }) {
+export default function SubcategoryView({ initialCategory, initialSubcategory, initial }) {
   const params = useParams();
   const categorySlug = params.category;
   const subcategorySlug = params.subcategory;
@@ -25,8 +25,9 @@ export default function SubcategoryView({ initialCategory, initialSubcategory })
   const [category, setCategory] = useState(initialCategory);
   const [subcategory, setSubcategory] = useState(initialSubcategory ?? null);
 
-  const [products, setProducts] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [products, setProducts] = useState(initial?.products ?? []);
+  const [loading, setLoading] = useState(!initial);
+  const fromServer = useRef(Boolean(initial)); // don't dim the server's list while it is re-read
   const [viewMode, setViewMode] = useState('grid');
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -49,16 +50,16 @@ export default function SubcategoryView({ initialCategory, initialSubcategory })
   }, [categorySlug, subcategorySlug]);
   
   // Filter states
-  const [priceRange, setPriceRange] = useState([0, 10000]);
-  const [maxPossiblePrice, setMaxPossiblePrice] = useState(10000);
+  const [priceRange, setPriceRange] = useState([0, initial?.maxPrice ?? 10000]);
+  const [maxPossiblePrice, setMaxPossiblePrice] = useState(initial?.maxPrice ?? 10000);
   const [inStockOnly, setInStockOnly] = useState(false);
   const [sortBy, setSortBy] = useState('created_at');
   const [sortOrder, setSortOrder] = useState('desc');
   
   // Pagination
   const [currentPage, setCurrentPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(1);
-  const [totalProducts, setTotalProducts] = useState(0);
+  const [totalPages, setTotalPages] = useState(initial?.totalPages ?? 1);
+  const [totalProducts, setTotalProducts] = useState(initial?.total ?? 0);
   
   // UI states
   const [showFilters, setShowFilters] = useState(false);
@@ -81,7 +82,8 @@ export default function SubcategoryView({ initialCategory, initialSubcategory })
   }, [categorySlug, subcategorySlug, priceRange[0], priceRange[1], inStockOnly, sortBy, sortOrder, currentPage, searchQuery]);
 
   const fetchProducts = async () => {
-    setLoading(true);
+    if (!fromServer.current) setLoading(true);
+    fromServer.current = false;
     const result = await getProducts({
       category: categorySlug,
       subcategory: subcategorySlug,
@@ -162,7 +164,6 @@ export default function SubcategoryView({ initialCategory, initialSubcategory })
       'created_at': 'Newest First',
       'name': 'Name',
       'price': sortOrder === 'asc' ? 'Price: Low to High' : 'Price: High to Low',
-      'rating': 'Highest Rated',
     };
     return labels[sortBy] || 'Sort By';
   };
@@ -188,7 +189,7 @@ export default function SubcategoryView({ initialCategory, initialSubcategory })
         <Navbar />
         <div className="category-not-found">
           <h1>Subcategory Not Found</h1>
-          <p>The subcategory you're looking for doesn't exist.</p>
+          <p>The subcategory you&apos;re looking for doesn&apos;t exist.</p>
           <a href="/products" className="back-to-products">View All Products</a>
         </div>
         <Footer />
@@ -279,7 +280,7 @@ export default function SubcategoryView({ initialCategory, initialSubcategory })
                 <ul className="filter-links">
                   {category.subcategories.map((sub) => (
                     <li key={sub.slug}>
-                      <Link href={`/category/${categorySlug}/${sub.slug}`} aria-current={sub.slug === subcategorySlug ? 'page' : undefined}>
+                      <Link prefetch={false} href={`/category/${categorySlug}/${sub.slug}`} aria-current={sub.slug === subcategorySlug ? 'page' : undefined}>
                         {sub.name}
                       </Link>
                     </li>
@@ -296,6 +297,7 @@ export default function SubcategoryView({ initialCategory, initialSubcategory })
                   <label>Min</label>
                   <input
                     type="number"
+                    aria-label="Minimum price"
                     value={priceRange[0]}
                     onChange={(e) => handlePriceChange(0, e.target.value)}
                     min="0"
@@ -307,6 +309,7 @@ export default function SubcategoryView({ initialCategory, initialSubcategory })
                   <label>Max</label>
                   <input
                     type="number"
+                    aria-label="Maximum price"
                     value={priceRange[1]}
                     onChange={(e) => handlePriceChange(1, e.target.value)}
                     min={priceRange[0]}
@@ -316,6 +319,7 @@ export default function SubcategoryView({ initialCategory, initialSubcategory })
               </div>
               <input
                 type="range"
+                aria-label="Highest price"
                 min="0"
                 max={maxPossiblePrice}
                 value={priceRange[1]}
@@ -433,9 +437,6 @@ export default function SubcategoryView({ initialCategory, initialSubcategory })
                       </button>
                       <button onClick={() => handleSortChange('price', 'desc')}>
                         Price: High to Low
-                      </button>
-                      <button onClick={() => handleSortChange('rating')}>
-                        Highest Rated
                       </button>
                     </div>
                   )}

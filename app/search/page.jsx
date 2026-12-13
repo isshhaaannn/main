@@ -217,7 +217,7 @@ function SearchContent() {
                   Filters {getActiveFiltersCount() > 0 && `(${getActiveFiltersCount()})`}
                 </button>
                 <p className="results-count">
-                  Showing <strong>{searchResults.length}</strong> result{searchResults.length !== 1 ? 's' : ''} for "{query}"
+                  Showing <strong>{searchResults.length}</strong> result{searchResults.length !== 1 ? 's' : ''} for &quot;{query}&quot;
                 </p>
               </div>
               
@@ -257,7 +257,7 @@ function SearchContent() {
                 </Button>
                 <div style={{ marginTop: '2rem', padding: '1.5rem', background: 'rgba(0, 128, 128, 0.05)', borderRadius: '12px', border: '1px solid rgba(0, 128, 128, 0.2)' }}>
                   <p style={{ fontStyle: 'italic', marginBottom: '1rem', color: 'white' }}>
-                    Can't find it in our Garden? Contact our Farmers, and they will curate the plant for you. No Extra Charges!!!
+                    Can&apos;t find it in our Garden? Contact our Farmers, and they will curate the plant for you. No Extra Charges!!!
                   </p>
                   <a 
                     href="https://wa.me/919204745612?text=Hi,%20I%20can't%20find%20a%20specific%20plant.%20Can%20you%20help%20me%20find%20it?" 

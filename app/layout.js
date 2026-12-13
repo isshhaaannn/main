@@ -1,7 +1,6 @@
 import "../styles/globals.scss";
 import "../styles/initialLoader.scss";
 import Providers from "./providers";
-import AutoLogoutProvider from "@/components/general/AutoLogoutProvider";
 import InitialLoader from "@/components/general/InitialLoader";
 import GlobalCartModal from "@/components/cart/GlobalCartModal";
 import ToastContainer from "@/components/general/ToastContainer";
@@ -16,6 +15,9 @@ import RevealObserver from "@/components/general/RevealObserver";
 const INTRO_SCRIPT = `(function () {
   var root = document.documentElement, seen = false;
   try { seen = sessionStorage.getItem('vv-intro-seen') === '1'; } catch (e) {}
+  // a refresh plays it again; coming back to home inside the site does not
+  var nav = performance.getEntriesByType('navigation')[0];
+  if (nav && nav.type === 'reload') seen = false;
   if (location.pathname !== '/' || seen || matchMedia('(prefers-reduced-motion: reduce)').matches) {
     root.setAttribute('data-skip-intro', '1');
     return;
@@ -268,7 +270,6 @@ export default function RootLayout({ children }) {
         />
         <InitialLoader />
         <Providers>
-          <AutoLogoutProvider>
             <GlobalCartModal />
             <ToastContainer />
             <ScrollToTop />
@@ -278,7 +279,6 @@ export default function RootLayout({ children }) {
             <div className="container" id="main-content">
               {children}
             </div>
-          </AutoLogoutProvider>
         </Providers>
       </body>
     </html>

@@ -10,7 +10,7 @@ import { isAdminConfigured } from "@/lib/server/firebaseAdmin";
  * and books the reverse pickup (POST /api/shipping/returns, staff only).
  */
 export async function POST(request, { params }) {
-  const auth = await requireAuth(request);
+  const auth = await requireAuth(request, { checkRevoked: true });
   if (auth.response) return auth.response;
   if (!isAdminConfigured()) return NextResponse.json({ error: { message: "Not available yet" } }, { status: 503 });
 

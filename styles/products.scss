@@ -2311,3 +2311,104 @@ html .product-list-card {
     z-index: 3000;
   }
 }
+
+// /products?filter=…: the server's unfiltered list stays unseen until the filtered one replaces it
+html[data-filtered] .products-page .products-main {
+  visibility: hidden;
+}
+
+// ---- Quick view: photo, facts and order buttons in one screen ----
+.product-modal-overlay .product-modal {
+  max-height: calc(100dvh - 2rem);
+  outline: none;
+
+  .product-modal-content {
+    max-height: calc(100dvh - 2rem - 4px);
+    padding: 0.75rem;
+  }
+
+  // beside the close button, not under it
+  .product-modal-header {
+    position: absolute;
+    top: 20px;
+    right: 62px;
+    margin: 0;
+    z-index: 2;
+  }
+
+  .pdp.pdp--quickview {
+    padding: 0.5rem;
+  }
+
+  // the order buttons stay in view even on a short screen
+  .pdp--quickview .pdp-buy {
+    position: sticky;
+    bottom: -0.75rem;
+    z-index: 3;
+    margin-block: 0.5rem 0;
+    padding-block: 0.6rem;
+    background: $text-primary;
+  }
+
+  @media (min-width: 901px) {
+    .pdp--quickview {
+      .pdp-grid {
+        grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+        gap: 1.75rem;
+      }
+
+      .pdp-gallery {
+        position: static;
+        width: 100%;
+        max-width: calc(100dvh - 13rem);
+        justify-self: center;
+      }
+
+      .pdp-thumb {
+        width: 64px;
+        height: 64px;
+      }
+
+      .pdp-info {
+        padding-top: 2.25rem; // clears the link and close button
+      }
+
+      .pdp-badges,
+      .pdp-title,
+      .pdp-price-block,
+      .pdp-stock,
+      .pdp-desc,
+      .pdp-facts,
+      .pdp-fixed-option,
+      .pdp-option {
+        margin-block: 0 0.55rem;
+      }
+
+      .pdp-title {
+        font-size: 1.9rem;
+        line-height: 1.15;
+      }
+
+      .pdp-price {
+        font-size: 1.6rem;
+      }
+
+      .pdp-desc {
+        font-size: 0.92rem;
+        line-height: 1.45;
+      }
+
+      .pdp-facts {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.4rem;
+      }
+
+      .pdp-fact {
+        gap: 0.4rem;
+        padding: 0.45rem 0.55rem;
+        font-size: 0.82rem;
+      }
+    }
+  }
+}

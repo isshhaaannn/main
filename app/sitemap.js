@@ -6,7 +6,6 @@ export const revalidate = 3600;
 
 export default async function sitemap() {
   const baseUrl = "https://www.vrikshvalley.com";
-  const now = new Date().toISOString();
 
   const staticRoutes = [
     "",
@@ -23,12 +22,12 @@ export default async function sitemap() {
     "/where-nature-meets-nurture",
     "/privacy-policy",
     "/terms-conditions",
+    "/terms-of-services",
     "/shipping-policies",
     "/cancellation-refund",
     "/disclaimer",
   ].map((route) => ({
     url: `${baseUrl}${route}`,
-    lastModified: now,
     changeFrequency: route === "" || route === "/products" ? "daily" : "weekly",
     priority: route === "" ? 1.0 : route === "/products" ? 0.9 : 0.8,
   }));
@@ -37,7 +36,7 @@ export default async function sitemap() {
     .filter((b) => b?.slug)
     .map((b) => ({
       url: `${baseUrl}/blogs/${b.slug}`,
-      lastModified: now,
+      ...(b.date && !Number.isNaN(Date.parse(b.date)) ? { lastModified: new Date(b.date).toISOString() } : {}),
       changeFrequency: "monthly",
       priority: 0.7,
     }));
@@ -52,7 +51,6 @@ export default async function sitemap() {
         if (cat?.slug) {
           categoryRoutes.push({
             url: `${baseUrl}/category/${cat.slug}`,
-            lastModified: now,
             changeFrequency: "weekly",
             priority: 0.75,
           });
@@ -60,7 +58,6 @@ export default async function sitemap() {
             if (sub?.slug) {
               categoryRoutes.push({
                 url: `${baseUrl}/category/${cat.slug}/${sub.slug}`,
-                lastModified: now,
                 changeFrequency: "weekly",
                 priority: 0.7,
               });
@@ -80,7 +77,7 @@ export default async function sitemap() {
         .filter((p) => p?.slug && p.id !== "plant-doctor")
         .map((p) => ({
           url: `${baseUrl}/products/${p.slug}`,
-          lastModified: p.updated_at || p.created_at || now,
+          ...(p.updated_at || p.created_at ? { lastModified: p.updated_at || p.created_at } : {}),
           changeFrequency: "daily",
           priority: 0.8,
         }));

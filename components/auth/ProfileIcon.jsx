@@ -24,7 +24,7 @@ export default function ProfileIcon() {
     <Link
       href={user ? '/profile' : '/auth/signin'}
       className="profile-icon nav-action"
-      aria-label={user ? 'Your profile' : 'Log in'}
+      aria-label={user ? 'Profile' : 'Login'}
     >
       <span className="icon-wrapper">
         <Image

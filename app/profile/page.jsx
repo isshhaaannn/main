@@ -141,6 +141,22 @@ const ProfilePage = () => {
 
   
 
+  const handleExportData = async () => {
+    try {
+      const res = await authFetch('/api/account/export');
+      if (!res.ok) throw new Error(String(res.status));
+      const url = URL.createObjectURL(await res.blob());
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'my-vriksh-valley-data.json';
+      link.click();
+      URL.revokeObjectURL(url);
+    } catch (error) {
+      console.error('data export failed:', error);
+      showErrorToast('We could not prepare your data. Please try again later.');
+    }
+  };
+
   const handleDeactivateAccount = async () => {
     confirmModal.open({
       type: 'danger',
@@ -196,7 +212,7 @@ const ProfilePage = () => {
           <div className="setupStepper">
             <div className="stepperHeader">
               <h2>Welcome to Vriksh Valley!</h2>
-              <p>Let's set up your profile to get started</p>
+              <p>Let&apos;s set up your profile to get started</p>
             </div>
 
             <div className="steps">
@@ -266,7 +282,7 @@ const ProfilePage = () => {
         <div className="profileGrid">
           <aside className="sidebar">
             <ProfileOverview profile={profile} onEdit={() => { setNameForm(profile.name); setShowUpdateName(true); }} />
-            <SecuritySettings onLogout={handleLogout} onDelete={handleDeactivateAccount} />
+            <SecuritySettings onLogout={handleLogout} onDelete={handleDeactivateAccount} onExport={handleExportData} />
           </aside>
 
           <main className="mainContent">

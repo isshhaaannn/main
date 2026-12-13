@@ -166,32 +166,32 @@ export default function Footer() {
           </form>
           <div className="social-icons">
             <a href="http://www.facebook.com/people/Vriksh-Valley/61569081213347/" aria-label="Facebook">
-              <svg role="img" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
                 <path d={siFacebook.path} />
               </svg>
             </a>
             <a href="http://www.instagram.com/vrikshvalley/" aria-label="Instagram">
-              <svg role="img" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
                 <path d={siInstagram.path} />
               </svg>
             </a>
             <a href="http://x.com/VrikshValley" aria-label="X (Twitter)">
-              <svg role="img" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
                 <path d={siX.path} />
               </svg>
             </a>
             <a href="https://youtube.com/@vrikshvalley?si=Bb5SIkCKUsj7u7s8" aria-label="YouTube">
-              <svg role="img" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
                 <path d={siYoutube.path} />
               </svg>
             </a>
             <a href="https://in.pinterest.com/vrikshvalley/" aria-label="Pinterest">
-              <svg role="img" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
                 <path d={siPinterest.path} />
               </svg>
             </a>
             <a href="https://www.threads.com/@vrikshvalley" aria-label="Threads">
-              <svg role="img" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
                 <path d={siThreads.path} />
               </svg>
             </a>

@@ -33,7 +33,7 @@ export default function WhatsAppButton() {
       whileTap={{ scale: 0.9 }}
       aria-label="Contact us on WhatsApp"
     >
-      <svg role="img" viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
         <path d={siWhatsapp.path} />
       </svg>
       <span className="pulse-ring"></span>

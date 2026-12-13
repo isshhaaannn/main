@@ -106,14 +106,14 @@ export default function PrivacyPolicy() {
             <li>To allow you to save and sync your preferences, plants, and activity</li>
             <li>To provide customer support related to your account</li>
           </ul>
-          <h2>Children's Privacy</h2>
+          <h2>Children&apos;s Privacy</h2>
           <p>
-            Vriksh Valley does not knowingly collect personal information from individuals under the age of 18. Our website and services are intended for adult users who can make purchases online. If we become aware that a minor has provided us with personal data, we will promptly delete it. We strongly encourage parents and guardians to supervise children's online activities and ensure safe browsing.
+            Vriksh Valley does not knowingly collect personal information from individuals under the age of 18. Our website and services are intended for adult users who can make purchases online. If we become aware that a minor has provided us with personal data, we will promptly delete it. We strongly encourage parents and guardians to supervise children&apos;s online activities and ensure safe browsing.
           </p>
 
           <h2>Marketing and Communication Preferences</h2>
           <p>
-            We love sharing tips about plant care, sustainability, and special offers, but only with your permission. When you sign up for our newsletters or create an account, you can choose the types of communications you would like to receive. You may update your preferences or unsubscribe at any time through your account settings or by clicking "Unsubscribe" in any of our emails. We respect your inbox as much as we respect nature.
+            We love sharing tips about plant care, sustainability, and special offers, but only with your permission. When you sign up for our newsletters or create an account, you can choose the types of communications you would like to receive. You may update your preferences or unsubscribe at any time through your account settings or by clicking &quot;Unsubscribe&quot; in any of our emails. We respect your inbox as much as we respect nature.
           </p>
 
           <h2>Contact Us</h2>

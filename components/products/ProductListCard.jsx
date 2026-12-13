@@ -34,6 +34,7 @@ export default function ProductListCard({ product, viewMode = 'grid', eager = fa
   const [isModalOpen, setIsModalOpen] = useState(false);
   // cards carry only what they show; the pop-up loads the rest of this one product
   const [full, setFull] = useState(null);
+  const modalRef = useRef(null);
   const dispatch = useDispatch();
 
   const primaryImage = getImageSrc(product.images?.[0]);
@@ -64,13 +65,33 @@ export default function ProductListCard({ product, viewMode = 'grid', eager = fa
 
   useEffect(() => {
     if (!isModalOpen) return;
+    // the keyboard goes into the pop-up, stays there, and returns to the card afterwards
+    const opener = document.activeElement;
+    // the dialog itself, so no button lights up for someone who clicked with a mouse
+    modalRef.current?.focus();
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
         setIsModalOpen(false);
+        return;
+      }
+      if (e.key !== 'Tab' || !modalRef.current) return;
+      const items = [...modalRef.current.querySelectorAll('a[href], button:not([disabled]), input, select, textarea, [tabindex="0"]')];
+      const first = items[0];
+      const last = items[items.length - 1];
+      const inside = modalRef.current.contains(document.activeElement);
+      if (e.shiftKey && (document.activeElement === first || document.activeElement === modalRef.current || !inside)) {
+        e.preventDefault();
+        last?.focus();
+      } else if (!e.shiftKey && (document.activeElement === last || !inside)) {
+        e.preventDefault();
+        first?.focus();
       }
     };
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      opener?.focus?.({ preventScroll: true });
+    };
   }, [isModalOpen]);
 
   const handleAddToCart = (e) => {
@@ -153,7 +174,7 @@ export default function ProductListCard({ product, viewMode = 'grid', eager = fa
             <CloudImage
               src={primaryImage}
               sizes="(max-width: 768px) 45vw, 330px"
-              priority={eager}
+              eager={eager}
               alt={product.name}
               className="product-image"
             />
@@ -321,7 +342,15 @@ export default function ProductListCard({ product, viewMode = 'grid', eager = fa
 
     {isModalOpen && typeof document !== 'undefined' && createPortal(
       <div className="product-modal-overlay" onClick={() => setIsModalOpen(false)}>
-        <div className="product-modal" onClick={(e) => e.stopPropagation()}>
+        <div
+          className="product-modal"
+          ref={modalRef}
+          tabIndex={-1}
+          role="dialog"
+          aria-modal="true"
+          aria-label={product.name}
+          onClick={(e) => e.stopPropagation()}
+        >
           <button
             className="product-modal-close"
             onClick={() => setIsModalOpen(false)}

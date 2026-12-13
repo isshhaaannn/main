@@ -22,7 +22,7 @@ export default function Testimonials() {
         delay={0.2}
       />
 
-      <ul className="testimonials-track" aria-label="Customer testimonials">
+      <ul className="testimonials-track" aria-label="Customer testimonials" tabIndex={0}>
         {testimonialsData.map((t) => (
           <li key={t.id} className="testimonial-card scroll-fade">
             <Quote className="quote-mark" size={28} aria-hidden="true" />

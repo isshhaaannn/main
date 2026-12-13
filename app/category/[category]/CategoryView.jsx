@@ -22,15 +22,16 @@ import '@/styles/products.scss';
 import { subcategoryImage } from '@/lib/subcategoryImages';
 import { heroImageVars } from '@/components/products/heroImage';
 
-export default function CategoryView({ initialCategory }) {
+export default function CategoryView({ initialCategory, initial }) {
   const params = useParams();
   const categorySlug = params.category;
   const productsContainerRef = useRef(null);
   
   const [category, setCategory] = useState(initialCategory);
 
-  const [products, setProducts] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [products, setProducts] = useState(initial?.products ?? []);
+  const [loading, setLoading] = useState(!initial);
+  const fromServer = useRef(Boolean(initial)); // don't dim the server's list while it is re-read
   const [viewMode, setViewMode] = useState('grid');
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -52,16 +53,16 @@ export default function CategoryView({ initialCategory }) {
   }, [categorySlug]);
   
   // Filter states
-  const [priceRange, setPriceRange] = useState([0, 10000]);
-  const [maxPossiblePrice, setMaxPossiblePrice] = useState(10000);
+  const [priceRange, setPriceRange] = useState([0, initial?.maxPrice ?? 10000]);
+  const [maxPossiblePrice, setMaxPossiblePrice] = useState(initial?.maxPrice ?? 10000);
   const [inStockOnly, setInStockOnly] = useState(false);
   const [sortBy, setSortBy] = useState('created_at');
   const [sortOrder, setSortOrder] = useState('desc');
   
   // Pagination
   const [currentPage, setCurrentPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(1);
-  const [totalProducts, setTotalProducts] = useState(0);
+  const [totalPages, setTotalPages] = useState(initial?.totalPages ?? 1);
+  const [totalProducts, setTotalProducts] = useState(initial?.total ?? 0);
   
   // UI states
   const [showFilters, setShowFilters] = useState(false);
@@ -84,7 +85,8 @@ export default function CategoryView({ initialCategory }) {
   }, [categorySlug, priceRange[0], priceRange[1], inStockOnly, sortBy, sortOrder, currentPage, searchQuery]);
 
   const fetchProducts = async () => {
-    setLoading(true);
+    if (!fromServer.current) setLoading(true);
+    fromServer.current = false;
     // Fetch the whole category (unpaginated), then paginate here
     const allRes = await getProducts({
       category: categorySlug,
@@ -158,7 +160,6 @@ export default function CategoryView({ initialCategory }) {
       'created_at': 'Newest First',
       'name': 'Name',
       'price': sortOrder === 'asc' ? 'Price: Low to High' : 'Price: High to Low',
-      'rating': 'Highest Rated',
     };
     return labels[sortBy] || 'Sort By';
   };
@@ -184,7 +185,7 @@ export default function CategoryView({ initialCategory }) {
         <Navbar />
         <div className="category-not-found">
           <h1>Category Not Found</h1>
-          <p>The category you're looking for doesn't exist.</p>
+          <p>The category you&apos;re looking for doesn&apos;t exist.</p>
           <a href="/products" className="back-to-products">View All Products</a>
         </div>
         <Footer />
@@ -276,7 +277,7 @@ export default function CategoryView({ initialCategory }) {
                 <ul className="filter-links">
                   {category.subcategories.map((sub) => (
                     <li key={sub.slug}>
-                      <Link href={`/category/${categorySlug}/${sub.slug}`}>
+                      <Link prefetch={false} href={`/category/${categorySlug}/${sub.slug}`}>
                         {sub.name}
                       </Link>
                     </li>
@@ -293,6 +294,7 @@ export default function CategoryView({ initialCategory }) {
                   <label>Min</label>
                   <input
                     type="number"
+                    aria-label="Minimum price"
                     value={priceRange[0]}
                     onChange={(e) => handlePriceChange(0, e.target.value)}
                     min="0"
@@ -304,6 +306,7 @@ export default function CategoryView({ initialCategory }) {
                   <label>Max</label>
                   <input
                     type="number"
+                    aria-label="Maximum price"
                     value={priceRange[1]}
                     onChange={(e) => handlePriceChange(1, e.target.value)}
                     min={priceRange[0]}
@@ -313,6 +316,7 @@ export default function CategoryView({ initialCategory }) {
               </div>
               <input
                 type="range"
+                aria-label="Highest price"
                 min="0"
                 max={maxPossiblePrice}
                 value={priceRange[1]}
@@ -431,9 +435,6 @@ export default function CategoryView({ initialCategory }) {
                       <button onClick={() => handleSortChange('price', 'desc')}>
                         Price: High to Low
                       </button>
-                      <button onClick={() => handleSortChange('rating')}>
-                        Highest Rated
-                      </button>
                     </div>
                   )}
                 </div>
@@ -504,7 +505,7 @@ export default function CategoryView({ initialCategory }) {
             >
               {category.subcategories.map((subcat) => (
                 <SwiperSlide key={subcat.slug}>
-                  <Link 
+                  <Link prefetch={false} 
                     href={`/category/${categorySlug}/${subcat.slug}`}
                     className="subcategory-card"
                   >

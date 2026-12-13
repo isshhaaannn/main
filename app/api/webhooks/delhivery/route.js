@@ -75,11 +75,7 @@ export async function POST(request) {
   } catch (error) {
     console.error("Webhook processing error:", error);
     return NextResponse.json(
-      {
-        success: false,
-        message: "Webhook processing failed",
-        error: error.message,
-      },
+      { success: false, message: "Webhook processing failed" },
       { status: 500 },
     );
   }

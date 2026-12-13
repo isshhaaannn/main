@@ -65,7 +65,7 @@ Notable files:
 ## Ordering and checkout
 
 - Visible ordering paths (product page, cart page, cart drawer) open a pre-filled WhatsApp message to the shop number.
-- `/checkout`, `/sample-order` and the payment and shipping API routes still exist. To turn online ordering back on, restore a checkout button in `app/cart/page.jsx`, `components/cart/CartModal.jsx` and `components/products/ProductPage.jsx`.
+- `/checkout` and the payment and shipping API routes still exist. To turn online ordering back on, restore a checkout button in `app/cart/page.jsx`, `components/cart/CartModal.jsx` and `components/products/ProductPage.jsx`.
 - `POST /api/payment/create-order` prices the cart on the server. The browser sends product ids and quantities, never the amount.
 - Shipping cancel, return, NDR and create-order routes, and the order-confirmation email route, require a signed-in Firebase user.
 

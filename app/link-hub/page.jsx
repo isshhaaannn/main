@@ -151,7 +151,7 @@ export default function LinkHub() {
                     {link.featured ? (
                       <link.icon size={24} strokeWidth={2} />
                     ) : (
-                      <svg role="img" viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                      <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
                         <path d={link.iconPath} />
                       </svg>
                     )}

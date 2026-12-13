@@ -67,7 +67,7 @@ export default function ShippingPolicies() {
           <ul>
             <li>Orders are processed within 24 hours of payment confirmation</li>
             <li>Orders placed on weekends/holidays are processed on the next business day</li>
-            <li>You'll receive a confirmation email once your order is shipped</li>
+            <li>You&apos;ll receive a confirmation email once your order is shipped</li>
             <li>Tracking information will be shared via email and SMS</li>
           </ul>
 
@@ -104,7 +104,7 @@ export default function ShippingPolicies() {
           <h3>Weather Conditions</h3>
           <p>
             During extreme weather conditions (heavy rain, heatwave, etc.), we may delay shipment 
-            to ensure plant health. You'll be notified of any such delays.
+            to ensure plant health. You&apos;ll be notified of any such delays.
           </p>
         </div>
       </div>

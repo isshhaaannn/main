@@ -17,6 +17,7 @@ export async function POST(request) {
     await sendEmailOtp(email);
     return NextResponse.json({ success: true });
   } catch (error) {
+    if (error.code === "OTP_LIMIT") return jsonError(error.message, 429, "RATE_LIMITED");
     console.error("send-otp error:", error.message);
     return jsonError("Could not send verification code. Please try again.", 502);
   }

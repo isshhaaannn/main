@@ -64,7 +64,7 @@ export default function ProductShelf({ eyebrow, title, href, initial, query, pre
           <p className="left cursive-subtitle">{eyebrow}</p>
           <AnimatedText as="h2" text={title} className="featured-title" delay={0.1} stagger={0.05} />
         </div>
-        <Link href={href} className="view-all-link">
+        <Link prefetch={false} href={href} className="view-all-link">
           View All
           <ArrowRight size={18} />
         </Link>

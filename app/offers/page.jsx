@@ -102,7 +102,7 @@ export default async function OffersPage() {
         <div className="offers-empty">
           <h2>New offers are on their way</h2>
           <p>There are no offers running right now. Browse the full collection in the meantime.</p>
-          <Link href="/products" className="offer-more">
+          <Link prefetch={false} href="/products" className="offer-more">
             Shop all plants <ArrowRight size={18} aria-hidden="true" />
           </Link>
         </div>

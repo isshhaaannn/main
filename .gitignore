@@ -21,7 +21,6 @@ pnpm-debug.log*
 .env.production.local
 .env.local.example
 .env.template
-.env.example
 
 # firebase credentials
 serviceAccountKey.json
@@ -53,3 +52,6 @@ uploadProducts.json
 products_converted.json
 # admin
 /.admin-backup
+# browser test output
+/test-results
+/playwright-report

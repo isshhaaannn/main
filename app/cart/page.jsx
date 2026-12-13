@@ -47,7 +47,7 @@ export default function CartPage() {
                 {count} {count === 1 ? "item" : "items"}
               </span>
             </h1>
-            <Link href="/products" className="vv-cartpage__back">
+            <Link prefetch={false} href="/products" className="vv-cartpage__back">
               <ArrowLeft size={18} aria-hidden="true" /> Continue shopping
             </Link>
           </header>
@@ -70,10 +70,10 @@ export default function CartPage() {
               <h2>Your cart is empty</h2>
               <p>Looks like you haven&apos;t added anything to your cart yet.</p>
               <div className="vv-cart-empty__actions">
-                <Link href="/products" className="vv-btn vv-btn--stone">
+                <Link prefetch={false} href="/products" className="vv-btn vv-btn--stone">
                   <Leaf size={18} aria-hidden="true" /> Start Shopping
                 </Link>
-                <Link href="/offers" className="vv-btn vv-btn--pebble">
+                <Link prefetch={false} href="/offers" className="vv-btn vv-btn--pebble">
                   <Sparkles size={18} aria-hidden="true" /> See offers
                 </Link>
               </div>

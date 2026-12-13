@@ -228,11 +228,11 @@ export default function ProductPage({ product, variant = 'page' }) {
           <nav className="pdp-crumbs" aria-label="Breadcrumb">
             <Link href="/">Home</Link>
             <ChevronRight size={14} aria-hidden="true" />
-            <Link href="/products">Shop</Link>
+            <Link prefetch={false} href="/products">Shop</Link>
             {product.category && (
               <>
                 <ChevronRight size={14} aria-hidden="true" />
-                <Link href={`/category/${String(product.category).toLowerCase().replace(/\s+/g, '-')}`}>{product.category}</Link>
+                <Link prefetch={false} href={`/category/${String(product.category).toLowerCase().replace(/\s+/g, '-')}`}>{product.category}</Link>
               </>
             )}
             <ChevronRight size={14} aria-hidden="true" />

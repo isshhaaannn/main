@@ -66,7 +66,7 @@ export default function ShopByCategory() {
 
         <div className="bento-grid" ref={gridRef}>
           {allSubcategories.map((cat, index) => (
-            <Link
+            <Link prefetch={false}
               key={cat.name}
               href={`/category/${slugify(cat.name)}`}
               className="bento-item"
