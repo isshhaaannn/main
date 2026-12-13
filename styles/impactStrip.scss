@@ -1,0 +1,71 @@
+@use './variables' as *;
+
+.impactStrip {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 2rem 1rem 0.5rem;
+  text-align: center;
+
+  h2 {
+    margin: 0 0 1rem;
+    font-size: 1.35rem;
+    color: $white;
+  }
+
+  ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin: 0 0 0.85rem;
+    padding: 0;
+  }
+
+  li {
+    display: grid;
+    justify-items: center;
+    gap: 0.3rem;
+    padding: 1rem 0.5rem;
+    border-radius: 18px;
+    background: $white;
+  }
+
+  &__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+    background: $dark-green;
+    color: $white;
+  }
+
+  &__value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.1;
+    color: $dark-green;
+    font-variant-numeric: tabular-nums;
+
+    small {
+      margin-left: 0.15rem;
+      font-size: 0.85rem;
+    }
+  }
+
+  &__label {
+    font-size: 0.82rem;
+    letter-spacing: -0.012em;
+    color: rgba($dark-green, 0.75);
+  }
+
+  a {
+    display: inline-block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: $white;
+    text-underline-offset: 4px;
+    text-decoration: underline;
+  }
+}

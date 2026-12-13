@@ -158,3 +158,9 @@
     transform: translateX(0);
   }
 }
+
+// off screen the marquee is skipped entirely, so it stops costing frames
+.ads-banner {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 56px;
+}

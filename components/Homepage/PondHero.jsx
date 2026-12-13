@@ -2,27 +2,45 @@
 
 import { useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { Droplets, Leaf, TreeDeciduous } from 'lucide-react';
-import { Counter } from '@/components/Homepage/ImpactCounter';
+import { Instrument_Serif } from 'next/font/google';
+import { ArrowRight, Leaf, RotateCcw, ShieldCheck, Sparkles, Truck } from 'lucide-react';
 import LilyPad from '@/components/Homepage/LilyPad';
 import '@/styles/pondHero.scss';
 
+const serif = Instrument_Serif({ weight: '400', style: ['normal', 'italic'], subsets: ['latin'], display: 'swap' });
+
 /**
- * Pond hero: hover-reactive water with floating lily pads behind the headline.
- * The CSS gradient is the fallback; the WebGL water (lib/pond.js) fades in over
- * it after the page has loaded.
+ * Pond hero: headline, calls to action, the shop's promises and its collections,
+ * floating over hover-reactive water with lily pads in the margins. The CSS
+ * gradient is the fallback; the WebGL water (lib/pond.js) fades in over it.
  */
 
 // x, y: centre as % of the hero. w: box width in px at a 1440px screen.
 // m: [x, y, w] below 1024px; pads without it are hidden there.
+// They stay in the side margins so they never sit under the copy.
 const PADS = [
-  { x: 10, y: 27, w: 230, turn: 25, m: [1, 9, 130], beads: true },
-  { x: 20, y: 52, w: 120, turn: 160, light: '#6aa84f', dark: '#357a3c' },
-  { x: 8, y: 80, w: 340, turn: -50, flower: true, m: [24, 98, 170] }, // clear of the WhatsApp button
-  { x: 90, y: 19, w: 160, turn: 215, light: '#4c8f45', dark: '#235a32', m: [100, 14, 100] },
-  { x: 87, y: 55, w: 270, turn: 105, flower: true },
-  { x: 79, y: 87, w: 180, turn: -15, beads: true, m: [93, 94, 150] },
-  { x: 25, y: 94, w: 110, turn: 70, light: '#4c8f45', dark: '#235a32' },
+  { x: 7, y: 21, w: 210, turn: 25, m: [0, 2, 90], beads: true },
+  { x: 7, y: 76, w: 260, turn: -50, flower: true, m: [2, 99, 120] },
+  { x: 93, y: 15, w: 150, turn: 215, light: '#4c8f45', dark: '#235a32', m: [101, 2, 80] },
+  { x: 94, y: 49, w: 230, turn: 105, flower: true },
+  { x: 91, y: 87, w: 160, turn: -15, beads: true, m: [99, 98, 120] },
+];
+
+const PROMISES = [
+  { icon: Truck, title: 'Free shipping', text: 'Across India' },
+  { icon: RotateCcw, title: 'Easy returns', text: 'Within 7 days' },
+  { icon: ShieldCheck, title: 'Healthy plants', text: 'Checked before dispatch' },
+  { icon: Leaf, title: 'Eco packaging', text: 'Sustainable planters' },
+];
+
+const COLLECTIONS = [
+  { name: 'Indoor Plants', href: '/category/plants/indoor-plants', image: 'indoor' },
+  { name: 'Succulents', href: '/category/plants/succulents', image: 'succulents' },
+  { name: 'Planters', href: '/category/planters', image: 'planters' },
+  { name: 'Plant Care', href: '/category/plant-care', image: 'care' },
+  { name: 'Home Decor', href: '/category/decor', image: 'decor' },
+  { name: 'Seeds', href: '/category/seeds', image: 'seeds' },
+  { name: 'Accessories', href: '/category/accessories', image: 'accessories' },
 ];
 
 export default function PondHero() {
@@ -79,46 +97,48 @@ export default function PondHero() {
       </div>
 
       <div className="pondContent">
-        <div className="pondFade" style={{ '--d': '0.05s' }}>
-          <Link href="/where-nature-meets-nurture" className="badge">
-            🌿 Where Nature Meets Nurture
+        <h1 className={`heroTitle pondFade ${serif.className}`} style={{ '--d': '0.05s' }}>
+          <span className="heroLine">Bring Nature Home,</span>{' '}
+          <em className="heroAccent">Your Way.</em>
+        </h1>
+        <p className="heroSubtitle pondFade" style={{ '--d': '0.15s' }}>
+          A curated experience for plant lovers: discover, shop and care for plants,
+          planters and home greens, all in one place.
+        </p>
+        <div className="heroActions pondFade" style={{ '--d': '0.25s' }}>
+          <Link href="/products" className="heroButton heroButton--primary">
+            Shop Now <ArrowRight size={18} aria-hidden="true" />
+          </Link>
+          <Link href="/plant-doctor" className="heroButton">
+            <Sparkles size={18} aria-hidden="true" /> Get Personalised Picks
           </Link>
         </div>
-        <h1 className="heroTitle pondFade" style={{ '--d': '0.15s' }}>
-          Plants that make a <span className="heroAccent">home breathe.</span>
-        </h1>
-        <p className="heroSubtitle pondFade" style={{ '--d': '0.3s' }}>
-          Handpicked greens and artisanal planters, delivered with care.
-        </p>
-        <div className="ctaButtons pondFade" style={{ '--d': '0.4s' }}>
-          <Link href="/products" className="ctaButton">Shop plants</Link>
-          <Link href="/plant-doctor" className="ctaButtonSecondary">Find your plant</Link>
-        </div>
-        <aside className="pondImpact pondFade" style={{ '--d': '0.45s' }} id="impact" aria-label="Our impact">
-          <p className="pondImpactTitle">Our impact</p>
+
+        <ul className="heroPromises pondFade" style={{ '--d': '0.35s' }}>
+          {PROMISES.map(({ icon: Icon, title, text }) => (
+            <li key={title}>
+              <Icon size={24} strokeWidth={1.6} aria-hidden="true" />
+              <span>
+                <strong>{title}</strong>
+                <span>{text}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+
+        <nav className="heroCollections pondFade" style={{ '--d': '0.45s' }} aria-labelledby="hero-collections">
+          <h2 id="hero-collections">Explore our collections</h2>
           <ul>
-            <li>
-              <span className="pondImpactIcon"><Droplets size={20} aria-hidden="true" /></span>
-              <span className="pondImpactValue"><Counter value={500} /><small>L</small></span>
-              <span className="pondImpactLabel">water saved</span>
-            </li>
-            <li>
-              <span className="pondImpactIcon"><Leaf size={20} aria-hidden="true" /></span>
-              <span className="pondImpactValue"><Counter value={10} /><small>kg</small></span>
-              <span className="pondImpactLabel">waste composted</span>
-            </li>
-            <li>
-              <span className="pondImpactIcon"><TreeDeciduous size={20} aria-hidden="true" /></span>
-              <span className="pondImpactValue"><Counter value={1000} /><small>+</small></span>
-              <span className="pondImpactLabel">trees planted</span>
-            </li>
+            {COLLECTIONS.map(({ name, href, image }) => (
+              <li key={name}>
+                <Link href={href}>
+                  <img src={`/hero/tiles/${image}.webp`} alt="" width={224} height={224} decoding="async" />
+                  <span>{name}</span>
+                </Link>
+              </li>
+            ))}
           </ul>
-        </aside>
-        <div className="features pondFade" style={{ '--d': '0.5s' }}>
-          <div className="feature">Healthy Plants</div>
-          <div className="feature">Eco Packaging</div>
-          <div className="feature">Expert Support</div>
-        </div>
+        </nav>
       </div>
     </div>
   );

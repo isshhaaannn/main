@@ -60,7 +60,7 @@
     height: 100%;
     border-radius: 50%;
     border: 3px solid $teal;
-    animation: whatsapp 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    animation: whatsapp 2s cubic-bezier(0.4, 0, 0.6, 1) 3 forwards;
     pointer-events: none;
   }
 }

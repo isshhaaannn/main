@@ -1,6 +1,7 @@
 import Topbar from "../components/general/Topbar";
 import Navbar from "../components/general/Navbar";
 import PondHero from "../components/Homepage/PondHero";
+import ImpactStrip from "@/components/Homepage/ImpactStrip";
 import CategoryCircles from "../components/Homepage/CategoryCircles";
 import FeaturedProducts from "../components/Homepage/FeaturedProducts";
 import NewArrivals from "../components/Homepage/NewArrivals";
@@ -51,6 +52,10 @@ export default function Home() {
         textColor="light"
         speed={25}
       />
+
+      <section id="impact" className="home-section">
+        <ImpactStrip />
+      </section>
 
       {/* Category Section */}
       <div className="no-horizontal-padding">
