@@ -73,8 +73,9 @@ Notable files:
 
 - The homepage is a server component. Only interactive sections are client components.
 - The intro splash plays once per browser session and uses no video.
-- Keep CSS background images small and in WebP: they bypass Next's image optimiser.
-- `images.qualities` is limited to 75 and 85.
+- Keep CSS background images small and in WebP: nothing resizes them.
+- Pictures are not resized by Vercel. `lib/imageLoader.js` asks Cloudinary for a size, or uses a smaller copy from `public/_sizes/`. After adding or changing pictures in `public/`, run `node tools/image-sizes.mjs`.
+- Listing pages read the product list from `/api/products`, cached for all visitors (`lib/server/catalogue.js`). Changes in Firestore appear within about 20 minutes.
 
 ## Deployment
 

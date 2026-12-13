@@ -1,14 +1,13 @@
 # Robots.txt for Vriksh Valley
-# https://vrikshvalley.com/robots.txt
+# https://www.vrikshvalley.com/robots.txt
 
 User-agent: *
 Allow: /
-Allow: /_next/static/css/
-Allow: /_next/static/js/
+# listing pages read their products here; crawlers need it to show them
+Allow: /api/products
 
 Disallow: /admin/
 Disallow: /api/
-Disallow: /_next/
 Disallow: /profile/
 Disallow: /checkout/
 Disallow: /cart/
@@ -18,4 +17,4 @@ Disallow: /auth/
 User-agent: Googlebot-Image
 Allow: /
 
-Sitemap: https://vrikshvalley.com/sitemap.xml
+Sitemap: https://www.vrikshvalley.com/sitemap.xml

@@ -2,7 +2,8 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import ProductListCard from '@/components/products/ProductListCard';
 import OfferCountdown from '@/components/general/OfferCountdown';
-import { getProducts } from '@/lib/services/productService';
+import { getCards } from '@/lib/server/catalogue';
+import { selectProducts } from '@/lib/catalogue';
 import { getActiveOffers, offerMatchesProduct, getOfferForProduct } from '@/lib/offers';
 import '@/styles/products.scss';
 import '@/styles/offers.scss';
@@ -21,8 +22,8 @@ export default async function OffersPage() {
 
   let catalogue = [];
   if (offers.length) {
-    const { data } = await getProducts({ pageSize: 1000, sortBy: 'featured' });
-    catalogue = JSON.parse(JSON.stringify(data || []));
+    const cards = await getCards().catch(() => []);
+    catalogue = selectProducts(cards, { pageSize: 10000, sortBy: 'featured' }).data;
   }
 
   // A product appears under the offer that actually applies to it (its best one),

@@ -3,6 +3,15 @@ import Link from 'next/link';
 import { Leaf } from 'lucide-react';
 import '@/styles/ads.scss';
 
+const LABEL_PAGES = {
+  'Premium Collection': '/premium-collection',
+  'Rare Plants': '/premium-collection',
+  'Terrace Garden': '/category/plants/outdoor-plants',
+  'Gifting Plants': '/category/plants/indoor-plants',
+  'Plant Care Essentials': '/category/plant-care',
+  'Decor Planters': '/category/planters',
+};
+
 export default function Ads({ items = [], bgColor = 'primary', speed = 30, textColor, renderLinks = true, direction = 'normal' }) {
   // First item is always "Bring nature home..." - don't make it a link
   const firstItem = items[0];
@@ -44,10 +53,8 @@ export default function Ads({ items = [], bgColor = 'primary', speed = 30, textC
           
           {/* Category items - links or plain text depending on prop */}
           {duplicatedCategories.map((item, index) => {
-            // collections have their own page; everything else is a subcategory listing
-            const path = item === 'Premium Collection'
-              ? '/premium-collection'
-              : `/products/category/${item.toLowerCase().replace(/\s+/g, '-')}`;
+            // some labels have their own page; the rest are subcategory listings
+            const path = LABEL_PAGES[item] || `/products/category/${item.toLowerCase().replace(/\s+/g, '-')}`;
             if (renderLinks) {
               return (
                 <Link

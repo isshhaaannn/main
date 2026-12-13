@@ -6,7 +6,7 @@ import { auth } from '@/lib/firebaseConfig';
 import { sendPasswordResetEmail } from 'firebase/auth';
 import { showSuccessToast, showErrorToast } from '@/lib/toastHelpers';
 
-export default function SecuritySettings({ onLogout }) {
+export default function SecuritySettings({ onLogout, onDelete }) {
   const { user } = useAuth();
   const [resetting, setResetting] = useState(false);
 
@@ -49,6 +49,16 @@ export default function SecuritySettings({ onLogout }) {
         </div>
         <div>
           <Button variant="danger" size="md" onClick={onLogout}>Logout</Button>
+        </div>
+      </div>
+
+      <div className="security-row">
+        <div>
+          <label>Delete account</label>
+          <p className="muted">Removes your sign-in and details for good</p>
+        </div>
+        <div>
+          <Button variant="secondary" size="sm" onClick={onDelete}>Delete</Button>
         </div>
       </div>
     </section>

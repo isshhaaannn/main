@@ -64,7 +64,7 @@ export const viewport = {
 };
 
 export const metadata = {
-  metadataBase: new URL("https://vrikshvalley.com"),
+  metadataBase: new URL("https://www.vrikshvalley.com"),
   title: {
     default: "Vriksh Valley – Where Nature Meets Nurture",
     template: "%s | Vriksh Valley",
@@ -91,7 +91,7 @@ export const metadata = {
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: "https://vrikshvalley.com",
+    url: "https://www.vrikshvalley.com",
     title: "Vriksh Valley – Where Nature Meets Nurture",
     description:
       "Elevate your home with handpicked, specially curated greenery and artisanal planters, creating a tranquil, nature-inspired haven.",
@@ -148,8 +148,8 @@ export default function RootLayout({ children }) {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: "Vriksh Valley",
-    url: "https://vrikshvalley.com",
-    logo: "https://vrikshvalley.com/big-logo.webp",
+    url: "https://www.vrikshvalley.com",
+    logo: "https://www.vrikshvalley.com/big-logo.webp",
     description:
       "Elevate your home with handpicked, specially curated greenery and artisanal planters, creating a tranquil, nature-inspired haven.",
     contactPoint: {
@@ -165,7 +165,7 @@ export default function RootLayout({ children }) {
     ],
     potentialAction: {
       "@type": "SearchAction",
-      target: "https://vrikshvalley.com/search?q={search_term_string}",
+      target: "https://www.vrikshvalley.com/search?q={search_term_string}",
       "query-input": "required name=search_term_string",
     },
   };
@@ -180,7 +180,7 @@ export default function RootLayout({ children }) {
         name: "Indoor Plants",
         description:
           "Breathe life into your home – lush indoor plants to purify and uplift your space.",
-        url: "https://vrikshvalley.com/category/indoor-plants",
+        url: "https://www.vrikshvalley.com/category/indoor-plants",
       },
       {
         "@type": "SiteNavigationElement",
@@ -188,7 +188,7 @@ export default function RootLayout({ children }) {
         name: "Succulents",
         description:
           "Stunning succulents – low-maintenance green companions that bring calm and joy.",
-        url: "https://vrikshvalley.com/category/succulents",
+        url: "https://www.vrikshvalley.com/category/succulents",
       },
       {
         "@type": "SiteNavigationElement",
@@ -196,7 +196,7 @@ export default function RootLayout({ children }) {
         name: "Ceramic Planters",
         description:
           "Handcrafted ceramic planters – stylish, artisanal homes for your beloved plants.",
-        url: "https://vrikshvalley.com/category/ceramic-planters",
+        url: "https://www.vrikshvalley.com/category/ceramic-planters",
       },
       {
         "@type": "SiteNavigationElement",
@@ -204,14 +204,14 @@ export default function RootLayout({ children }) {
         name: "Decor",
         description:
           "Nature-inspired decor – accents to transform your space into a serene sanctuary.",
-        url: "https://vrikshvalley.com/category/decor",
+        url: "https://www.vrikshvalley.com/category/decor",
       },
       {
         "@type": "SiteNavigationElement",
         position: 5,
         name: "Contact Us",
         description: "Let's Talk Plants. Questions? Custom orders? We're here.",
-        url: "https://vrikshvalley.com/contact-us",
+        url: "https://www.vrikshvalley.com/contact-us",
       },
     ],
   };
@@ -237,12 +237,12 @@ export default function RootLayout({ children }) {
         <link
           rel="icon"
           type="image/x-icon"
-          href="https://vrikshvalley.com/favicon.ico"
+          href="/favicon.ico"
           sizes="any"
         />
         <link
           rel="apple-touch-icon"
-          href="https://vrikshvalley.com/favicon.ico"
+          href="/favicon.ico"
         />
       </head>
       <body>

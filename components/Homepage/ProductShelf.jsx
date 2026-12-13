@@ -6,7 +6,6 @@ import { useEffect, useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Pagination, Autoplay } from 'swiper/modules';
 import { useBreakpoint } from '@/lib/hooks/useBreakpoint';
-import { getProducts } from '@/lib/services/productService';
 import ProductListCard from '@/components/products/ProductListCard';
 import AnimatedText from '@/components/general/AnimatedText';
 import 'swiper/css';
@@ -21,22 +20,31 @@ import '@/styles/products.scss';
  * CSS; nothing here animates per card or follows the mouse, so scrolling past
  * stays cheap.
  *
- * `query` and `prepare` are read on the first render only.
+ * The home page hands the row its products. If it could not (database down
+ * while it was built), the row asks for them itself. `query` and `prepare` are
+ * read on the first render only.
  */
-export default function ProductShelf({ eyebrow, title, href, query, prepare, slideKey }) {
-  const [products, setProducts] = useState(null);
+export default function ProductShelf({ eyebrow, title, href, initial, query, prepare, slideKey }) {
+  const [fetched, setFetched] = useState(null);
+  // cards are drawn after mount, once the screen width (cards per slide) is known
+  const [mounted, setMounted] = useState(false);
+  const source = initial?.length ? initial : fetched;
+  const products = mounted && source ? (prepare ? source.map(prepare) : source) : null;
   const breakpoint = useBreakpoint();
   const perSlide = breakpoint === 'desktop' ? 4 : 2;
 
   useEffect(() => {
+    setMounted(true);
+    if (initial?.length) return undefined;
     let live = true;
-    getProducts(query)
+    import('@/lib/services/productService')
+      .then(({ getProducts }) => getProducts(query))
       .then(({ data }) => {
-        if (live) setProducts(prepare ? (data || []).map(prepare) : data || []);
+        if (live) setFetched(data || []);
       })
       .catch((error) => {
         console.error(`Error loading ${title}:`, error);
-        if (live) setProducts([]);
+        if (live) setFetched([]);
       });
     return () => {
       live = false;

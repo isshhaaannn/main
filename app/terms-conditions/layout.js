@@ -4,6 +4,7 @@ import Footer from "@/components/general/Footer";
 import WhatsAppButton from "@/components/general/WhatsAppButton";
 
 export const metadata = {
+  alternates: { canonical: "/terms-conditions" },
   title: "Terms & Conditions - Legal Information",
   description:
     "Read our terms and conditions for using Vriksh Valley services. Information about orders, user accounts, intellectual property, and legal policies.",
@@ -16,7 +17,7 @@ export const metadata = {
   openGraph: {
     title: "Terms & Conditions - Vriksh Valley",
     description: "Legal terms and conditions for using Vriksh Valley services.",
-    url: "https://vrikshvalley.com/terms-conditions",
+    url: "https://www.vrikshvalley.com/terms-conditions",
   },
 };
 

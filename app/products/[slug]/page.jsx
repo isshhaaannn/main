@@ -1,7 +1,8 @@
 import { cache } from 'react';
 import { jsonLd as toJsonLd } from "@/lib/jsonLd";
 import { notFound } from 'next/navigation';
-import { getProductBySlug, getRelatedProducts } from '@/lib/productHelpers';
+import { getProductBySlug } from '@/lib/services/productService';
+import { getCards } from '@/lib/server/catalogue';
 import ProductPage from '@/components/products/ProductPage';
 import ProductDetails from '@/components/products/ProductDetails';
 import RelatedProducts from '@/components/products/RelatedProducts';
@@ -10,14 +11,20 @@ import WhyChooseUs from '@/components/products/WhyChooseUs';
 import { priceWithOffer } from '@/lib/offers';
 import { getReviewSummary } from '@/lib/reviews';
 
-// Re-fetch product data at most every 30 seconds so stock stays fresh.
+// Built on the first visit, then served from cache; rebuilt at most every 30
+// seconds so stock stays fresh.
 export const revalidate = 30;
+export async function generateStaticParams() {
+  return [];
+}
 
-const SITE = 'https://vrikshvalley.com';
+const SITE = 'https://www.vrikshvalley.com';
 
 // One Firestore read per request, shared by generateMetadata and the page.
 const loadProduct = cache(async (slug) => {
-  const product = await getProductBySlug(slug);
+  const { data: product, error } = await getProductBySlug(slug);
+  // A database hiccup must not be cached as "not found": failing keeps the last good page.
+  if (error && error.message !== 'Product not found') throw error;
   // Firestore data must be plain JSON before it is handed to client components.
   return product ? JSON.parse(JSON.stringify(product)) : null;
 });
@@ -62,9 +69,9 @@ export default async function ProductDetailPage({ params }) {
   const product = await loadProduct(slug);
   if (!product) notFound();
 
-  const related = JSON.parse(
-    JSON.stringify(await getRelatedProducts(product.category, product.id, 8).catch(() => []))
-  );
+  const related = (await getCards().catch(() => []))
+    .filter((p) => p.category === product.category && p.id !== product.id)
+    .slice(0, 8);
 
   const stock = Number(product.stock ?? product.quantity ?? 0);
   const { price: salePrice, offer } = priceWithOffer(product);

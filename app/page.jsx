@@ -23,13 +23,21 @@ import ParallaxDivider from "@/components/general/ParallaxDivider";
 
 import Reveal from "@/components/general/Reveal";
 import OfferCountdown from "@/components/general/OfferCountdown";
+import { getCards } from "@/lib/server/catalogue";
+import { HOME_SHELVES, selectProducts } from "@/lib/catalogue";
 
 // Canonical for the homepage only (not inherited by other routes).
 export const metadata = {
   alternates: { canonical: "/" },
 };
 
-export default function Home() {
+// The product rows are part of the page, refreshed every 5 minutes.
+export const revalidate = 300;
+
+export default async function Home() {
+  const cards = await getCards().catch(() => []);
+  const shelf = (name) => selectProducts(cards, HOME_SHELVES[name]).data;
+
   return (
     <>
       <Topbar />
@@ -66,7 +74,7 @@ export default function Home() {
 
       {/* Featured Products Section */}
       <Reveal id="featured" className="scroll-section home-section featured-section-wrapper">
-        <FeaturedProducts />
+        <FeaturedProducts products={shelf("featured")} />
       </Reveal>
 
       <Ads
@@ -88,7 +96,7 @@ export default function Home() {
 
       {/* New Arrivals Section */}
       <Reveal id="new-arrivals" className="scroll-section home-section new-arrivals-section-wrapper">
-        <NewArrivals />
+        <NewArrivals products={shelf("newArrivals")} />
       </Reveal>
       
       <ParallaxDivider />
@@ -100,7 +108,7 @@ export default function Home() {
 
       {/* Premium Collection Section */}
       <Reveal id="premium-collection" className="scroll-section home-section premium-section-wrapper">
-        <PremiumCollection />
+        <PremiumCollection products={shelf("premium")} />
       </Reveal>
 
       {/* Testimonials Section */}

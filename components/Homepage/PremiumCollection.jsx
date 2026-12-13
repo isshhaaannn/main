@@ -1,13 +1,15 @@
 import ProductShelf from '@/components/Homepage/ProductShelf';
+import { HOME_SHELVES } from '@/lib/catalogue';
 import '@/styles/premiumSection.scss';
 
-export default function PremiumCollection() {
+export default function PremiumCollection({ products }) {
   return (
     <ProductShelf
       eyebrow="Premium Picks"
       title="Premium Collection"
       href="/premium-collection"
-      query={{ priceRange: { min: 500 }, sortBy: 'price-desc', pageSize: 8 }}
+      initial={products}
+      query={HOME_SHELVES.premium}
       slideKey="premium"
     />
   );

@@ -1,0 +1,978 @@
+{
+ "/1.webp": [
+  480
+ ],
+ "/PlantDoctorDesktop/(1).webp": [
+  480,
+  960
+ ],
+ "/PlantDoctorDesktop/(2).webp": [
+  480,
+  960
+ ],
+ "/PlantDoctorDesktop/(3).webp": [
+  480,
+  960
+ ],
+ "/PlantDoctorDesktop/(4).webp": [
+  480,
+  960
+ ],
+ "/PlantDoctorMobile/(1).webp": [
+  480,
+  960
+ ],
+ "/PlantDoctorMobile/(2).webp": [
+  480,
+  960
+ ],
+ "/PlantDoctorMobile/(3).webp": [
+  480,
+  960
+ ],
+ "/PlantDoctorMobile/(4).webp": [
+  480,
+  960
+ ],
+ "/blog1/image001.webp": [
+  480,
+  960
+ ],
+ "/blog1/image003.webp": [
+  480,
+  960
+ ],
+ "/blog1/image004.webp": [
+  480,
+  960
+ ],
+ "/blog1/image005.webp": [
+  480,
+  960
+ ],
+ "/blog1/image007.webp": [
+  480,
+  960
+ ],
+ "/blog1/image008.webp": [
+  480,
+  960
+ ],
+ "/blog1/image009.webp": [
+  480,
+  960
+ ],
+ "/blog2/image001.webp": [
+  480,
+  960
+ ],
+ "/blog2/image002.webp": [
+  480,
+  960
+ ],
+ "/blog2/image003.webp": [
+  480,
+  960
+ ],
+ "/blog2/image004.webp": [
+  480,
+  960
+ ],
+ "/blog2/image005.webp": [
+  480,
+  960
+ ],
+ "/blog2/image006.webp": [
+  480,
+  960
+ ],
+ "/blog2/image007.webp": [
+  480,
+  960
+ ],
+ "/blog2/image008.webp": [
+  480,
+  960
+ ],
+ "/blog2/image009.webp": [
+  480,
+  960
+ ],
+ "/blog2/image010.webp": [
+  480,
+  960
+ ],
+ "/blog2/image011.webp": [
+  480,
+  960
+ ],
+ "/blog2/image012.webp": [
+  480,
+  960
+ ],
+ "/blog2/image013.webp": [
+  480,
+  960
+ ],
+ "/blog2/image014.webp": [
+  480,
+  960
+ ],
+ "/blog2/image015.webp": [
+  480,
+  960
+ ],
+ "/blog2/image016.webp": [
+  480,
+  960
+ ],
+ "/blog2/image017.webp": [
+  480,
+  960
+ ],
+ "/blog3/image001.webp": [
+  480,
+  960
+ ],
+ "/blog3/image002.webp": [
+  480,
+  960
+ ],
+ "/blog3/image003.webp": [
+  480,
+  960
+ ],
+ "/blog3/image004.webp": [
+  480,
+  960
+ ],
+ "/blog3/image005.webp": [
+  480,
+  960
+ ],
+ "/blog3/image006.webp": [
+  480,
+  960
+ ],
+ "/blog3/image007.webp": [
+  480,
+  960
+ ],
+ "/blog3/image008.webp": [
+  480,
+  960
+ ],
+ "/blog3/image009.webp": [
+  480,
+  960
+ ],
+ "/blog3/image010.webp": [
+  480,
+  960
+ ],
+ "/blog3/image011.webp": [
+  480,
+  960
+ ],
+ "/blog3/image012.webp": [
+  480,
+  960
+ ],
+ "/blog3/image013.webp": [
+  480,
+  960
+ ],
+ "/blog4/image001.webp": [
+  480,
+  960
+ ],
+ "/blog4/image003.webp": [
+  480,
+  960
+ ],
+ "/blog4/image004.webp": [
+  480,
+  960
+ ],
+ "/blog4/image005.webp": [
+  480,
+  960
+ ],
+ "/blog4/image006.webp": [
+  480,
+  960
+ ],
+ "/blog5/image001.webp": [
+  480,
+  960
+ ],
+ "/blog5/image002.webp": [
+  480,
+  960
+ ],
+ "/blog5/image003.webp": [
+  480,
+  960
+ ],
+ "/blog5/image004.webp": [
+  480,
+  960
+ ],
+ "/blog5/image005.webp": [
+  480,
+  960
+ ],
+ "/blog5/image006.webp": [
+  480,
+  960
+ ],
+ "/blog5/image007.webp": [
+  480,
+  960
+ ],
+ "/blog5/image008.webp": [
+  480,
+  960
+ ],
+ "/blog7/image001.webp": [
+  480,
+  960
+ ],
+ "/blog7/image0010.webp": [
+  480,
+  960
+ ],
+ "/blog7/image002.webp": [
+  480,
+  960
+ ],
+ "/blog7/image003.webp": [
+  480,
+  960
+ ],
+ "/blog7/image004.webp": [
+  480,
+  960
+ ],
+ "/blog7/image005.webp": [
+  480,
+  960
+ ],
+ "/blog7/image006.webp": [
+  480,
+  960
+ ],
+ "/blog7/image008.webp": [
+  480,
+  960
+ ],
+ "/blog7/image009.webp": [
+  480,
+  960
+ ],
+ "/blog8/image001.webp": [
+  480,
+  960
+ ],
+ "/blog8/image002.webp": [
+  480,
+  960
+ ],
+ "/blog8/image003.webp": [
+  480,
+  960
+ ],
+ "/blog8/image004.webp": [
+  480,
+  960
+ ],
+ "/blog8/image005.webp": [
+  480,
+  960
+ ],
+ "/blog8/image006.webp": [
+  480,
+  960
+ ],
+ "/blog8/image007.webp": [
+  480,
+  960
+ ],
+ "/blog8/image008.webp": [
+  480,
+  960
+ ],
+ "/blog8/image009.webp": [
+  480,
+  960
+ ],
+ "/blog8/image010.webp": [
+  480,
+  960
+ ],
+ "/categories/AccessoriesPageDesktop.webp": [
+  480,
+  960
+ ],
+ "/categories/AccessoriesPageMobile.webp": [
+  480,
+  960
+ ],
+ "/categories/Decor.webp": [
+  480,
+  960
+ ],
+ "/categories/DecorPageDesktop.webp": [
+  480,
+  960
+ ],
+ "/categories/DecorPageMobile.webp": [
+  480,
+  960
+ ],
+ "/categories/Plant care.webp": [
+  480,
+  960
+ ],
+ "/categories/PlantCarePageDesktop.webp": [
+  480,
+  960
+ ],
+ "/categories/PlantCarePageMobile.webp": [
+  480,
+  960
+ ],
+ "/categories/Planters.webp": [
+  480,
+  960
+ ],
+ "/categories/PlantersPageDesktop.webp": [
+  480,
+  960
+ ],
+ "/categories/Plants.webp": [
+  480,
+  960
+ ],
+ "/categories/PlantsPageDesktop.webp": [
+  480,
+  960
+ ],
+ "/categories/PlantsPageMobile.webp": [
+  480,
+  960
+ ],
+ "/categories/Pots.webp": [
+  480,
+  960
+ ],
+ "/categories/SeedsPageDesktop.webp": [
+  480,
+  960
+ ],
+ "/categories/SeedsPageMobile.webp": [
+  480,
+  960
+ ],
+ "/categories/seeds.webp": [
+  480,
+  960
+ ],
+ "/featuredBackground.webp": [
+  480,
+  960
+ ],
+ "/hero/botanical-room-mobile.webp": [
+  480
+ ],
+ "/hero/botanical-room.webp": [
+  480,
+  960
+ ],
+ "/heroSlider/(1).webp": [
+  480,
+  960
+ ],
+ "/heroSlider/(2).webp": [
+  480,
+  960
+ ],
+ "/heroSlider/(3).webp": [
+  480,
+  960
+ ],
+ "/heroSlider/(4).webp": [
+  480,
+  960
+ ],
+ "/heroSlider/(5).webp": [
+  480,
+  960
+ ],
+ "/heroSliderMobile/(2).webp": [
+  480
+ ],
+ "/heroSliderMobile/(3).webp": [
+  480
+ ],
+ "/heroSliderMobile/(4).webp": [
+  480
+ ],
+ "/heroSliderMobile/(5).webp": [
+  480
+ ],
+ "/icons/search-icon.webp": [
+  480
+ ],
+ "/loginSlider/(3).webp": [
+  480
+ ],
+ "/loginSlider/(4).webp": [
+  480
+ ],
+ "/loginSlider/(5).webp": [
+  480
+ ],
+ "/loginSliderMobile/(2).webp": [
+  480
+ ],
+ "/loginSliderMobile/(3).webp": [
+  480
+ ],
+ "/loginSliderMobile/(4).webp": [
+  480
+ ],
+ "/loginSliderMobile/(5).webp": [
+  480
+ ],
+ "/newArrivalsBackground.webp": [
+  480,
+  960
+ ],
+ "/pages/AboutusPageDesktop.webp": [
+  480,
+  960
+ ],
+ "/pages/AboutusPageMobile.webp": [
+  480,
+  960
+ ],
+ "/pages/BlogsDesktop.webp": [
+  480,
+  960
+ ],
+ "/pages/BlogsMobile.webp": [
+  480,
+  960
+ ],
+ "/pages/CancellationTermsDesktop.webp": [
+  480,
+  960
+ ],
+ "/pages/CancellationTermsMobile.webp": [
+  480,
+  960
+ ],
+ "/pages/ContactUsDesktop.webp": [
+  480,
+  960
+ ],
+ "/pages/ContactUsMobile.webp": [
+  480,
+  960
+ ],
+ "/pages/DisclaimerDesktop.webp": [
+  480,
+  960
+ ],
+ "/pages/DisclaimerMobile.webp": [
+  480,
+  960
+ ],
+ "/pages/FAQsDesktop.webp": [
+  480,
+  960
+ ],
+ "/pages/JoinGreenDesktop.webp": [
+  480,
+  960
+ ],
+ "/pages/OurStoryDesktop.webp": [
+  480,
+  960
+ ],
+ "/pages/PrivacyPoliciesDesktop.webp": [
+  480,
+  960
+ ],
+ "/pages/PrivacyPoliciesMobile.webp": [
+  480,
+  960
+ ],
+ "/pages/ProductsDesktop.webp": [
+  480,
+  960
+ ],
+ "/pages/ProductsMobile.webp": [
+  480,
+  960
+ ],
+ "/pages/ProfileDesktop.webp": [
+  480,
+  960
+ ],
+ "/pages/ProfileMobile.webp": [
+  480,
+  960
+ ],
+ "/pages/RefundPolicyDesktop.webp": [
+  480,
+  960
+ ],
+ "/pages/RefundPolicyMobile.webp": [
+  480,
+  960
+ ],
+ "/pages/SearchDesktop.webp": [
+  480,
+  960
+ ],
+ "/pages/SearchMobile.webp": [
+  480,
+  960
+ ],
+ "/pages/ShippingPoliciesDesktop.webp": [
+  480,
+  960
+ ],
+ "/pages/ShippingPoliciesMobile.webp": [
+  480,
+  960
+ ],
+ "/pages/TermsandConditionsDesktop.webp": [
+  480,
+  960
+ ],
+ "/pages/TermsandConditionsMobile.webp": [
+  480,
+  960
+ ],
+ "/pages/TermsofServiceDesktop.webp": [
+  480,
+  960
+ ],
+ "/pages/TermsofServiceMobile.webp": [
+  480,
+  960
+ ],
+ "/pages/TrackOrderDesktop.webp": [
+  480,
+  960
+ ],
+ "/sections/Offers.webp": [
+  480,
+  960
+ ],
+ "/sections/Testimonials.webp": [
+  480,
+  960
+ ],
+ "/sections/aboutUsHome.webp": [
+  480,
+  960
+ ],
+ "/sections/background.webp": [
+  480,
+  960
+ ],
+ "/sections/bringNature.webp": [
+  480,
+  960
+ ],
+ "/sections/fertilizers.webp": [
+  480
+ ],
+ "/sections/flower-plant.webp": [
+  480
+ ],
+ "/sections/lightGuide.webp": [
+  480,
+  960
+ ],
+ "/sections/potters.webp": [
+  480
+ ],
+ "/sections/storefront.webp": [
+  480,
+  960
+ ],
+ "/sections/tools.webp": [
+  480
+ ],
+ "/subcategories/AirPlantsDesktop.webp": [
+  480,
+  960
+ ],
+ "/subcategories/AirPlantsMobile.webp": [
+  480,
+  960
+ ],
+ "/subcategories/AquaticPlantsDesktop.webp": [
+  480,
+  960
+ ],
+ "/subcategories/BlubsDesktop.webp": [
+  480,
+  960
+ ],
+ "/subcategories/BlubsMobile.webp": [
+  480,
+  960
+ ],
+ "/subcategories/BonsaiDesktop.webp": [
+  480,
+  960
+ ],
+ "/subcategories/BonsaiMobile.webp": [
+  480,
+  960
+ ],
+ "/subcategories/BulbsMobile.webp": [
+  480,
+  960
+ ],
+ "/subcategories/CactusDesktop.webp": [
+  480,
+  960
+ ],
+ "/subcategories/CactusMobile.webp": [
+  480,
+  960
+ ],
+ "/subcategories/Ceramic Pots.webp": [
+  480,
+  960
+ ],
+ "/subcategories/CeramicDesktop.webp": [
+  480,
+  960
+ ],
+ "/subcategories/CeramicMobile.webp": [
+  480,
+  960
+ ],
+ "/subcategories/CreepersandClimbersDesktop.webp": [
+  480,
+  960
+ ],
+ "/subcategories/Eco Friendly Pots.webp": [
+  480,
+  960
+ ],
+ "/subcategories/EcoFriendlyDesktop.webp": [
+  480,
+  960
+ ],
+ "/subcategories/EcoFriendlyMobile.webp": [
+  480,
+  960
+ ],
+ "/subcategories/FloweringPlantsDesktop.webp": [
+  480,
+  960
+ ],
+ "/subcategories/FloweringPlantsMobile.webp": [
+  480,
+  960
+ ],
+ "/subcategories/FloweringSeedsDesktop.webp": [
+  480,
+  960
+ ],
+ "/subcategories/FloweringSeedsMobile.webp": [
+  480,
+  960
+ ],
+ "/subcategories/FoliagePlantsDesktop.webp": [
+  480,
+  960
+ ],
+ "/subcategories/FoliagePlantsMobile.webp": [
+  480,
+  960
+ ],
+ "/subcategories/FruitingPlantsDesktop.webp": [
+  480,
+  960
+ ],
+ "/subcategories/FruitingPlantsMobile.webp": [
+  480,
+  960
+ ],
+ "/subcategories/FruitingSeedsDesktop.webp": [
+  480,
+  960
+ ],
+ "/subcategories/FruitingSeedsMobile.webp": [
+  480,
+  960
+ ],
+ "/subcategories/GardenDecorDesktop.webp": [
+  480,
+  960
+ ],
+ "/subcategories/GardenDecorMobile.webp": [
+  480,
+  960
+ ],
+ "/subcategories/GardenToolsDesktop.webp": [
+  480,
+  960
+ ],
+ "/subcategories/GardenToolsMobile.webp": [
+  480,
+  960
+ ],
+ "/subcategories/GrowbagDesktop.webp": [
+  480,
+  960
+ ],
+ "/subcategories/GrowbagMobile.webp": [
+  480,
+  960
+ ],
+ "/subcategories/HangingPlantsDesktop.webp": [
+  480,
+  960
+ ],
+ "/subcategories/HangingPlantsMobile.webp": [
+  480,
+  960
+ ],
+ "/subcategories/IndoorPlantsDesktop.webp": [
+  480,
+  960
+ ],
+ "/subcategories/IndoorPlantsMobile.webp": [
+  480,
+  960
+ ],
+ "/subcategories/KokedamaDesktop.webp": [
+  480,
+  960
+ ],
+ "/subcategories/KokedamaMobile.webp": [
+  480,
+  960
+ ],
+ "/subcategories/MedicinalPlants.webp": [
+  480
+ ],
+ "/subcategories/MedicinalandHerbPlantsDesktop.webp": [
+  480,
+  960
+ ],
+ "/subcategories/MedicinalandHerbPlantsMobile.webp": [
+  480,
+  960
+ ],
+ "/subcategories/MicrogreenandHerbsDesktop.webp": [
+  480,
+  960
+ ],
+ "/subcategories/MicrogreenandHerbsMobile.webp": [
+  480,
+  960
+ ],
+ "/subcategories/MossWallsDesktop.webp": [
+  480,
+  960
+ ],
+ "/subcategories/MossWallsMobile.webp": [
+  480,
+  960
+ ],
+ "/subcategories/NatureMeetsDesktop.webp": [
+  480,
+  960
+ ],
+ "/subcategories/NatureMeetsMobile.webp": [
+  480,
+  960
+ ],
+ "/subcategories/OurStoryMobile.webp": [
+  480,
+  960
+ ],
+ "/subcategories/OutdoorPlantsDesktop.webp": [
+  480,
+  960
+ ],
+ "/subcategories/OutdoorPlantsMobile.webp": [
+  480,
+  960
+ ],
+ "/subcategories/PestControlDesktop.webp": [
+  480,
+  960
+ ],
+ "/subcategories/PestControlMobile.webp": [
+  480,
+  960
+ ],
+ "/subcategories/PlantDoctorDesktop.webp": [
+  480,
+  960
+ ],
+ "/subcategories/PlantDoctorMobile.webp": [
+  480,
+  960
+ ],
+ "/subcategories/PlantStandsDesktop.webp": [
+  480,
+  960
+ ],
+ "/subcategories/PlantStandsMobile.webp": [
+  480,
+  960
+ ],
+ "/subcategories/PlantersPageDesktop.webp": [
+  480,
+  960
+ ],
+ "/subcategories/PlasticDesktop.webp": [
+  480,
+  960
+ ],
+ "/subcategories/PlasticMobile.webp": [
+  480,
+  960
+ ],
+ "/subcategories/Pots.webp": [
+  480,
+  960
+ ],
+ "/subcategories/PottingMixDesktop.webp": [
+  480,
+  960
+ ],
+ "/subcategories/PottingMixMobile.webp": [
+  480,
+  960
+ ],
+ "/subcategories/RecycledDesktop.webp": [
+  480,
+  960
+ ],
+ "/subcategories/RecycledMobile.webp": [
+  480,
+  960
+ ],
+ "/subcategories/Seedling Tray.webp": [
+  480,
+  960
+ ],
+ "/subcategories/SucculentsDesktop.webp": [
+  480,
+  960
+ ],
+ "/subcategories/SucculentsMobile.webp": [
+  480,
+  960
+ ],
+ "/subcategories/TerracotaDesktop.webp": [
+  480,
+  960
+ ],
+ "/subcategories/TerracotaMobile.webp": [
+  480,
+  960
+ ],
+ "/subcategories/TerrariumBiocrewDesktop.webp": [
+  480,
+  960
+ ],
+ "/subcategories/TerrariumBiocrewMobile.webp": [
+  480,
+  960
+ ],
+ "/subcategories/TerrariumDesktop.webp": [
+  480,
+  960
+ ],
+ "/subcategories/TerrariumMobile.webp": [
+  480,
+  960
+ ],
+ "/subcategories/TerrariumPlantsDesktop.webp": [
+  480,
+  960
+ ],
+ "/subcategories/TerrariumPlantsMobile.webp": [
+  480,
+  960
+ ],
+ "/subcategories/VegetableSeedsDesktop.webp": [
+  480,
+  960
+ ],
+ "/subcategories/VegetableSeedsMobile.webp": [
+  480,
+  960
+ ],
+ "/subcategories/WateringToolsDesktop.webp": [
+  480,
+  960
+ ],
+ "/subcategories/WateringToolsMobile.webp": [
+  480,
+  960
+ ],
+ "/subcategories/WinterPlantsDesktop.webp": [
+  480,
+  960
+ ],
+ "/subcategories/WinterPlantsMobile.webp": [
+  480,
+  960
+ ],
+ "/team/ridhima.webp": [
+  480,
+  960
+ ],
+ "/team/sagnik.webp": [
+  480
+ ],
+ "/team/soham.webp": [
+  480
+ ],
+ "/team/susmita.webp": [
+  480,
+  960
+ ],
+ "/testimonials/DhimanDatta.webp": [
+  480
+ ],
+ "/testimonials/RizaRay.webp": [
+  480
+ ],
+ "/testimonials/SayanManna.webp": [
+  480
+ ],
+ "/testimonials/ShakhyaHalder.webp": [
+  480,
+  960
+ ],
+ "/testimonials/ShreyaMondal.webp": [
+  480
+ ],
+ "/testimonials/SouravKundu.webp": [
+  480
+ ],
+ "/testimonials/SuparnaDutta.webp": [
+  480
+ ],
+ "/testimonials/SuvangiChakraborty.webp": [
+  480
+ ]
+}

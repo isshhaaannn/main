@@ -15,6 +15,7 @@ import TheLoader from '@/components/general/TheLoader';
 import ProductGrid, { PAGE_SIZE } from '@/components/products/ProductGrid';
 import '@/styles/products.scss';
 import { heroImageVars } from '@/components/products/heroImage';
+import { subcategoryImage } from '@/lib/subcategoryImages';
 
 export default function SubcategoryView({ initialCategory, initialSubcategory }) {
   const params = useParams();
@@ -212,7 +213,7 @@ export default function SubcategoryView({ initialCategory, initialSubcategory })
         {/* Subcategory Header */}
         <div 
           className="products-header"
-          style={heroImageVars(subcategory.imageUrl)}
+          style={heroImageVars(subcategoryImage(subcategory))}
         >
           <div className="header-content">
             <div className="category-icon">{category.icon}</div>

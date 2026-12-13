@@ -1,10 +1,11 @@
 import { blogPosts } from "@/lib/blogData";
-import { getCategories, getProducts } from "@/lib/services/productService";
+import { getCategories } from "@/lib/services/productService";
+import { getCards } from "@/lib/server/catalogue";
 
 export const revalidate = 3600;
 
 export default async function sitemap() {
-  const baseUrl = "https://vrikshvalley.com";
+  const baseUrl = "https://www.vrikshvalley.com";
   const now = new Date().toISOString();
 
   const staticRoutes = [
@@ -73,7 +74,7 @@ export default async function sitemap() {
   }
 
   try {
-    const { data: products } = await getProducts({ pageSize: 1000 });
+    const products = await getCards();
     if (Array.isArray(products)) {
       productRoutes = products
         .filter((p) => p?.slug && p.id !== "plant-doctor")

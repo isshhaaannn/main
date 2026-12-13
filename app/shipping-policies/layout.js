@@ -4,6 +4,7 @@ import Footer from "@/components/general/Footer";
 import WhatsAppButton from "@/components/general/WhatsAppButton";
 
 export const metadata = {
+  alternates: { canonical: "/shipping-policies" },
   title: "Shipping Policies - Delivery Information",
   description:
     "Learn about our plant shipping policies, delivery timelines, packaging methods, and shipping charges. Safe and secure plant delivery across India.",
@@ -18,7 +19,7 @@ export const metadata = {
     title: "Shipping Policies - Safe Plant Delivery",
     description:
       "Secure plant packaging and timely delivery. Check our shipping policies and delivery information.",
-    url: "https://vrikshvalley.com/shipping-policies",
+    url: "https://www.vrikshvalley.com/shipping-policies",
   },
 };
 

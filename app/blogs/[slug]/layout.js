@@ -1,4 +1,10 @@
-import { getBlogBySlug } from "@/lib/blogData";
+import { blogPosts, getBlogBySlug } from "@/lib/blogData";
+
+// Only these articles exist; any other address is a real 404.
+export const dynamicParams = false;
+export function generateStaticParams() {
+  return blogPosts.filter((b) => b?.slug).map((b) => ({ slug: b.slug }));
+}
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
@@ -11,13 +17,14 @@ export async function generateMetadata({ params }) {
   }
 
   return {
+    alternates: { canonical: `/blogs/${blog.slug}` },
     title: blog.title,
     description: blog.excerpt,
     keywords: blog.tags,
     openGraph: {
       title: blog.title,
       description: blog.excerpt,
-      url: `https://vrikshvalley.com/blogs/${blog.slug}`,
+      url: `https://www.vrikshvalley.com/blogs/${blog.slug}`,
       images: [
         {
           url: blog.image,

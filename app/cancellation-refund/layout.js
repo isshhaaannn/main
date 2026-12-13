@@ -4,6 +4,7 @@ import Footer from "@/components/general/Footer";
 import WhatsAppButton from "@/components/general/WhatsAppButton";
 
 export const metadata = {
+  alternates: { canonical: "/cancellation-refund" },
   title: "Cancellation & Return Policy - Plant Returns",
   description:
     "Learn about our plant cancellation and return policy. Information on order cancellations, plant returns, refund process, and satisfaction guarantee.",
@@ -17,7 +18,7 @@ export const metadata = {
     title: "Cancellation & Return Policy - Vriksh Valley",
     description:
       "Our cancellation and return policy for plant orders and eco-friendly products.",
-    url: "https://vrikshvalley.com/cancellation-return",
+    url: "https://www.vrikshvalley.com/cancellation-refund",
   },
 };
 

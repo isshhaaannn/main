@@ -5,6 +5,7 @@ import WhatsAppButton from "@/components/general/WhatsAppButton";
 
 
 export const metadata = {
+  alternates: { canonical: "/products" },
   title: {
     default: "Shop Plants Online - Indoor & Outdoor Plants",
     template: "%s | Vriksh Valley",
@@ -24,7 +25,7 @@ export const metadata = {
     title: "Shop Plants Online - Premium Indoor & Outdoor Plants",
     description:
       "Discover our curated collection of healthy, premium plants. Free shipping and expert care guidance included.",
-    url: "https://vrikshvalley.com/products",
+    url: "https://www.vrikshvalley.com/products",
   },
 };
 

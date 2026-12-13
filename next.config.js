@@ -100,10 +100,10 @@ const nextConfig = {
         pathname: "/**",
       },
     ],
-    // Serve images as they are. Vercel refuses new resizes (402) once the plan's quota is
-    // used up, which leaves broken pictures. The files in public/ are already compressed
-    // WebP, and product photos are sized by Cloudinary.
-    unoptimized: true,
+    // Vercel does no resizing (its quota ran out, which left broken pictures).
+    // lib/imageLoader.js picks a Cloudinary size or a copy made in advance.
+    loader: "custom",
+    loaderFile: "./lib/imageLoader.js",
     deviceSizes: [360, 640, 750, 828, 1080, 1200, 1920],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
     formats: ["image/webp"],

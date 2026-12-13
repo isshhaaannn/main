@@ -4,6 +4,7 @@ import Footer from "@/components/general/Footer";
 import WhatsAppButton from "@/components/general/WhatsAppButton";
 
 export const metadata = {
+  alternates: { canonical: "/faqs" },
   title: "FAQs - Plant Care Questions & Answers",
   description:
     "Find answers to common questions about plant care, ordering, shipping, returns, and more. Expert advice for indoor plants, outdoor plants, and gardening.",
@@ -18,7 +19,7 @@ export const metadata = {
     title: "Plant Care FAQs - Expert Answers",
     description:
       "Get answers to all your plant care and ordering questions. Expert guidance for healthy, thriving plants.",
-    url: "https://vrikshvalley.com/faqs",
+    url: "https://www.vrikshvalley.com/faqs",
   },
 };
 

@@ -17,7 +17,7 @@ export const metadata = {
   openGraph: {
     title: "Plant Offers - Vriksh Valley",
     description: "Limited-time offers on featured plants, premium picks, planters and seeds.",
-    url: "https://vrikshvalley.com/offers",
+    url: "https://www.vrikshvalley.com/offers",
   },
   alternates: { canonical: "/offers" },
 };

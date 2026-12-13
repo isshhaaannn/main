@@ -4,6 +4,7 @@ import Footer from "@/components/general/Footer";
 import WhatsAppButton from "@/components/general/WhatsAppButton";
 
 export const metadata = {
+  alternates: { canonical: "/about-us" },
   title: "About Us - Our Mission & Values",
   description:
     "Learn about Vriksh Valley, your trusted partner in bringing nature closer. We offer premium indoor & outdoor plants with expert care, sustainability, and quality-first approach.",
@@ -18,7 +19,7 @@ export const metadata = {
     title: "About Vriksh Valley - Our Mission & Values",
     description:
       "Premium plant nursery committed to quality, sustainability, and expert customer care. Bringing nature closer to you.",
-    url: "https://vrikshvalley.com/about-us",
+    url: "https://www.vrikshvalley.com/about-us",
   },
 };
 

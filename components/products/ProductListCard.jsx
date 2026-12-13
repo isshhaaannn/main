@@ -32,6 +32,8 @@ export default function ProductListCard({ product, viewMode = 'grid', eager = fa
   // the second photo is only downloaded once someone actually hovers the card
   const [hasHovered, setHasHovered] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  // cards carry only what they show; the pop-up loads the rest of this one product
+  const [full, setFull] = useState(null);
   const dispatch = useDispatch();
 
   const primaryImage = getImageSrc(product.images?.[0]);
@@ -47,6 +49,18 @@ export default function ProductListCard({ product, viewMode = 'grid', eager = fa
       };
     }
   }, [isModalOpen]);
+
+  useEffect(() => {
+    if (!isModalOpen || full) return;
+    let live = true;
+    import('@/lib/services/productService')
+      .then(({ getProductById }) => getProductById(product.id))
+      .then(({ data }) => live && data && setFull({ ...product, ...data, priceOnCustomization: product.priceOnCustomization }))
+      .catch((error) => console.error('Error loading product details:', error));
+    return () => {
+      live = false;
+    };
+  }, [isModalOpen, full, product]);
 
   useEffect(() => {
     if (!isModalOpen) return;
@@ -321,7 +335,7 @@ export default function ProductListCard({ product, viewMode = 'grid', eager = fa
                 Open full page
               </Link>
             </div>
-            <ProductPage product={product} variant="quickview" />
+            <ProductPage product={full || product} variant="quickview" />
           </div>
         </div>
       </div>,

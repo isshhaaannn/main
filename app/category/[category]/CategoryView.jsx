@@ -85,7 +85,7 @@ export default function CategoryView({ initialCategory }) {
 
   const fetchProducts = async () => {
     setLoading(true);
-    // Fetch full product list for this category (unpaginated) so we can merge moss-walls and paginate client-side
+    // Fetch the whole category (unpaginated), then paginate here
     const allRes = await getProducts({
       category: categorySlug,
       minPrice: priceRange[0],
@@ -98,33 +98,9 @@ export default function CategoryView({ initialCategory }) {
       searchQuery: searchQuery.trim() || null,
     });
 
-    let mergedAll = allRes.products || [];
+    const mergedAll = allRes.products || [];
 
-    // Special-case: include Moss Walls products on the Decor category page
-    if (categorySlug === 'decor') {
-      try {
-        const mossRes = await getProducts({
-          subcategory: 'moss-walls',
-          sortBy,
-          sortOrder,
-          page: 1,
-          limit: 1000,
-          searchQuery: searchQuery.trim() || null,
-        });
-        const mossProducts = mossRes.products || [];
-        const existingIds = new Set(mergedAll.map((p) => p.id));
-        for (const p of mossProducts) {
-          if (!existingIds.has(p.id)) {
-            mergedAll.push(p);
-            existingIds.add(p.id);
-          }
-        }
-      } catch (e) {
-        console.error('Error fetching moss-walls products:', e);
-      }
-    }
-
-    // Pagination (client-side) after merging
+    // Pagination (client-side)
     const totalCount = mergedAll.length;
     const totalPagesCalc = Math.max(1, Math.ceil(totalCount / PAGE_SIZE));
     const startIndex = Math.max(0, (currentPage - 1) * PAGE_SIZE);

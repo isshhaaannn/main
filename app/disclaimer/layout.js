@@ -1,4 +1,5 @@
 export const metadata = {
+  alternates: { canonical: "/disclaimer" },
   title: "Disclaimer - Important Information",
   description:
     "Important disclaimer information about Vriksh Valley products, services, and website content.",
@@ -6,7 +7,7 @@ export const metadata = {
   openGraph: {
     title: "Disclaimer - Vriksh Valley",
     description: "Important disclaimer and legal information.",
-    url: "https://vrikshvalley.com/disclaimer",
+    url: "https://www.vrikshvalley.com/disclaimer",
   },
 };
 

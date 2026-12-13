@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import { preload } from "react-dom";
 import { getCategories } from "@/lib/services/productService";
 import CategoryView from "./CategoryView";
@@ -13,8 +14,9 @@ export default async function CategoryPage({ params }) {
   const { category: slug } = await params;
   const { data } = await getCategories();
   const found = data.find((c) => c.slug === slug);
-  // Plain JSON only across the server/client boundary. When the lookup fails or
-  // misses, the client looks again and shows "not found" if it really is.
+  if (data.length && !found) notFound();
+  // Plain JSON only across the server/client boundary. When the lookup fails,
+  // the client looks again.
   const category = found ? JSON.parse(JSON.stringify(found)) : undefined;
 
   const { desktop, mobile } = category?.imageUrl || {};

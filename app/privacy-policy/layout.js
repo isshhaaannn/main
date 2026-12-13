@@ -4,6 +4,7 @@ import Footer from "@/components/general/Footer";
 import WhatsAppButton from "@/components/general/WhatsAppButton";
 
 export const metadata = {
+  alternates: { canonical: "/privacy-policy" },
   title: "Privacy Policy - Your Data Protection",
   description:
     "Vriksh Valley privacy policy. Learn how we collect, use, and protect your personal information when you shop with us.",
@@ -16,7 +17,7 @@ export const metadata = {
   openGraph: {
     title: "Privacy Policy - Vriksh Valley",
     description: "How we protect and handle your personal information.",
-    url: "https://vrikshvalley.com/privacy-policy",
+    url: "https://www.vrikshvalley.com/privacy-policy",
   },
 };
 

@@ -20,6 +20,7 @@ import Wishlist from '@/components/profile/Wishlist';
 import SecuritySettings from '@/components/profile/SecuritySettings';
 
 import * as userService from '@/lib/services/userService';
+import { authFetch } from '@/lib/authFetch';
 import { showSuccessToast, showErrorToast } from '@/lib/toastHelpers';
 import { useConfirmModal } from '@/lib/hooks/useConfirmModal';
 
@@ -143,25 +144,25 @@ const ProfilePage = () => {
   const handleDeactivateAccount = async () => {
     confirmModal.open({
       type: 'danger',
-      title: 'Deactivate Account',
-      message: 'This will permanently delete your account and all associated data. This action cannot be undone.',
-      confirmText: 'Deactivate',
+      title: 'Delete Account',
+      message: 'This permanently deletes your sign-in, profile, addresses, wishlist and saved cart. Records of past orders are kept for the shop\'s accounts. This cannot be undone.',
+      confirmText: 'Delete',
       cancelText: 'Cancel',
       onConfirm: async () => {
+        const byEmail = 'Please email contact@vrikshvalley.com and we will delete it for you.';
         try {
-          const res = await userService.deleteProfile(user.uid);
-          
-          if (res.error) {
-            toastError('Error deactivating account');
+          const res = await authFetch('/api/account/delete', { method: 'POST' });
+          if (!res.ok) {
+            toastError(`We could not delete your account. ${byEmail}`);
             return;
           }
 
           await signOut(auth);
           router.push('/');
-          toastSuccess('Account deleted successfully');
+          toastSuccess('Account deleted');
         } catch (error) {
           console.error('Error:', error);
-          toastError('Error deactivating account');
+          toastError(`We could not delete your account. ${byEmail}`);
         }
       },
     });
@@ -265,7 +266,7 @@ const ProfilePage = () => {
         <div className="profileGrid">
           <aside className="sidebar">
             <ProfileOverview profile={profile} onEdit={() => { setNameForm(profile.name); setShowUpdateName(true); }} />
-            <SecuritySettings onLogout={handleLogout} />
+            <SecuritySettings onLogout={handleLogout} onDelete={handleDeactivateAccount} />
           </aside>
 
           <main className="mainContent">

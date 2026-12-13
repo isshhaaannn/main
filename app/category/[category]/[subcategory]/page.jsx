@@ -1,5 +1,7 @@
+import { notFound } from "next/navigation";
 import { preload } from "react-dom";
 import { getCategories } from "@/lib/services/productService";
+import { subcategoryImage } from "@/lib/subcategoryImages";
 import SubcategoryView from "./SubcategoryView";
 
 // Same as the category page: header in the HTML, refreshed every 5 minutes.
@@ -14,10 +16,11 @@ export default async function SubcategoryPage({ params }) {
   const foundCategory = data.find((c) => c.slug === categorySlug);
   const foundSubcategory = foundCategory?.subcategories?.find((s) => s.slug === subcategorySlug);
   const found = foundCategory && foundSubcategory;
+  if (data.length && !found) notFound();
   const category = found ? JSON.parse(JSON.stringify(foundCategory)) : undefined;
   const subcategory = found ? JSON.parse(JSON.stringify(foundSubcategory)) : undefined;
 
-  const { desktop, mobile } = subcategory?.imageUrl || {};
+  const { desktop, mobile } = subcategoryImage(subcategory);
   if (desktop) preload(desktop, { as: "image", media: mobile ? "(min-width: 769px)" : undefined });
   if (mobile) preload(mobile, { as: "image", media: "(max-width: 768px)" });
 
