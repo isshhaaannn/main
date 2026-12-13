@@ -455,14 +455,14 @@ export default function CheckoutPage() {
               ))}
             </ul>
             <dl>
-              <div><dt>Subtotal ({count} items)</dt><dd>{formatINR(subtotal)}</dd></div>
+              <div><dt>Subtotal ({count} {count === 1 ? "item" : "items"})</dt><dd>{formatINR(subtotal)}</dd></div>
               {savings > 0 && <div className="is-saving"><dt>You save</dt><dd>{formatINR(savings)}</dd></div>}
               <div><dt>Shipping</dt><dd><span className="vv-free">FREE</span></dd></div>
               <div className="vv-summary__total"><dt>Total</dt><dd>{formatINR(payable)}</dd></div>
             </dl>
             <p className="vv-drawer__note">Prices include GST. Final amount is confirmed securely before payment.</p>
 
-            <button type="submit" className="vv-btn vv-btn--stone breathe" disabled={paying || isLoading}>
+            <button type="submit" className="vv-btn vv-btn--stone" disabled={paying || isLoading}>
               {paying ? <><Loader2 size={18} className="ck-spin" aria-hidden="true" /> Processing…</> : <><Lock size={18} aria-hidden="true" /> Pay {formatINR(payable)} securely</>}
             </button>
             <p className="ck-secure"><ShieldCheck size={15} aria-hidden="true" /> UPI, cards, net banking &amp; wallets via Razorpay</p>

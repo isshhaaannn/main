@@ -1,179 +1,53 @@
 @use 'variables' as *;
 @use 'sass:color';
 
+// Tiny subsets (1-4 KB each) holding only the letters the intro shows, served
+// from our own domain so the first word is never missing its font.
+$intro-fonts: (
+  'devanagari': 'U+0900-097F',
+  'bengali': 'U+0980-09FF',
+  'odia': 'U+0B00-0B7F',
+  'arabic': 'U+0600-06FF',
+  'gujarati': 'U+0A80-0AFF',
+  'tamil': 'U+0B80-0BFF',
+  'telugu': 'U+0C00-0C7F',
+  'kannada': 'U+0C80-0CFF',
+  'malayalam': 'U+0D00-0D7F',
+  'meitei': 'U+ABC0-ABFF',
+);
+
+@each $script, $range in $intro-fonts {
+  @font-face {
+    font-family: 'VV Intro';
+    src: url('/fonts/intro/#{$script}.woff2') format('woff2');
+    font-weight: 600;
+    font-display: block;
+    unicode-range: #{$range};
+  }
+}
+
+$start: 0.1s;
+$step: 0.18s; // time each word holds the slot
+$out-at: 2.45s; // then the splash zooms away
+
 .initialLoader {
+  --loader-size: clamp(3.4rem, 12vw, 9rem);
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
+  inset: 0;
   z-index: 9999;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  
-  // Green Background
-  .loaderBackground {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    background: linear-gradient(160deg,
-      $dark-green 0%,
-      $deep-green 60%,
-      color.adjust($dark-green, $lightness: -5%) 100%
-    );
+  cursor: pointer;
+  background:
+    linear-gradient(165deg, rgba($dark-green, 0.56) 0%, rgba($deep-green, 0.78) 65%, rgba($dark-green, 0.82) 100%),
+    linear-gradient(160deg, $dark-green 0%, $deep-green 60%, color.adjust($dark-green, $lightness: -5%) 100%);
+  will-change: transform, opacity;
+  animation: vvIntroOut 0.45s cubic-bezier(0.4, 0, 0.2, 1) $out-at forwards;
 
-    .loaderBackgroundVideo {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transform: scale(1.06);
-      filter: saturate(1.05) contrast(1.05);
-    }
-
-    .loaderBackgroundOverlay {
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(circle at 20% 20%, rgba($accent-primary, 0.15), transparent 50%),
-        linear-gradient(165deg, rgba($dark-green, 0.56) 0%, rgba($deep-green, 0.78) 65%, rgba($dark-green, 0.82) 100%);
-      z-index: 1;
-    }
-
-    .loaderBackgroundFallback {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(160deg,
-        $dark-green 0%,
-        $deep-green 60%,
-        color.adjust($dark-green, $lightness: -5%) 100%
-      );
-      z-index: 0;
-    }
-  }
-
-  // Content Container
-  .loaderContent {
-    position: relative;
-    z-index: 10;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    height: 100%;
-  }
-
-  // Scrolling Text Container
-  .scrollingTextContainer {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 200px;
-  }
-
-  .scrollingText {
-    // Use Unicode-first fonts so all Indic scripts render reliably.
-    font-family: "Noto Sans", "Nirmala UI", "Segoe UI", "Noto Sans Devanagari", "Noto Sans Bengali", "Noto Sans Odia", "Noto Sans Gujarati", "Noto Sans Arabic", "Noto Sans Kannada", "Noto Sans Telugu", "Noto Sans Tamil", "Noto Sans Malayalam", "Noto Sans Meetei Mayek", system-ui, sans-serif;
-    font-size: var(--loader-size);
-    font-weight: 600;
-    line-height: 1.25;
-    color: rgba($white, 0.95);
-    letter-spacing: 0.02em;
-    white-space: nowrap;
-    // every word sits in the same spot: right edge pinned to the centre line
-    position: absolute;
-    right: 0;
-    top: 0;
-    will-change: transform, opacity;
-
-    &.is-in {
-      animation: vvRollIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    &.is-out {
-      animation: vvRollOut 0.38s cubic-bezier(0.55, 0, 0.45, 1) both;
-    }
-
-    &.script-devanagari {
-      font-family: "Noto Sans Devanagari", "Nirmala UI", "Noto Sans", sans-serif;
-    }
-
-    &.script-bengali {
-      font-family: "Noto Sans Bengali", "Nirmala UI", "Noto Sans", sans-serif;
-    }
-
-    &.script-odia {
-      font-family: "Noto Sans Oriya", "Nirmala UI", "Noto Sans", sans-serif;
-    }
-
-    &.script-arabic {
-      font-family: "Noto Sans Arabic", "Segoe UI", "Noto Sans", sans-serif;
-    }
-
-    &.script-gujarati {
-      font-family: "Noto Sans Gujarati", "Nirmala UI", "Noto Sans", sans-serif;
-    }
-
-    &.script-kannada {
-      font-family: "Noto Sans Kannada", "Nirmala UI", "Noto Sans", sans-serif;
-    }
-
-    &.script-telugu {
-      font-family: "Noto Sans Telugu", "Nirmala UI", "Noto Sans", sans-serif;
-    }
-
-    &.script-tamil {
-      font-family: "Noto Sans Tamil", "Nirmala UI", "Noto Sans", sans-serif;
-    }
-
-    &.script-malayalam {
-      font-family: "Noto Sans Malayalam", "Nirmala UI", "Noto Sans", sans-serif;
-    }
-
-    &.script-meitei {
-      font-family: "Noto Sans Meetei Mayek", "Nirmala UI", "Noto Sans", sans-serif;
-    }
-
-    &.script-latin {
-      font-family: $font-primary, "Noto Sans", "Segoe UI", sans-serif;
-    }
-
-    &.rtl {
-      direction: rtl;
-      unicode-bidi: isolate;
-    }
-  }
-
-  .valleyText {
-    font-family: $font-primary, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
-    font-size: var(--loader-size);
-    font-weight: 600;
-    line-height: 1.25;
-    letter-spacing: 0.02em;
-    white-space: nowrap;
-    color: rgba($white, 0.95);
-    justify-self: start;
-    opacity: 0;
-    transform: translateX(24px);
-    transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-
-    &.is-in {
-      opacity: 1;
-      transform: none;
-    }
-  }
-
-  // Two equal halves meeting at the centre: the left slot is a fixed-height
-  // window, so changing word widths never push "Valley" around.
+  // Two equal halves meeting at the centre line.
   .brandWrapper {
-    --loader-size: clamp(3.4rem, 12vw, 9rem);
     display: grid;
     grid-template-columns: 1fr 1fr;
     align-items: center;
@@ -184,7 +58,6 @@
 
   .wordSlot {
     position: relative;
-    justify-self: stretch;
     height: 1.25em;
     overflow: hidden;
     // soften the roll at the window's top and bottom edges
@@ -192,19 +65,42 @@
     -webkit-mask-image: linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent);
   }
 
-  .sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
+  .introWord,
+  .valleyText {
+    font-family: 'VV Intro', 'Nirmala UI', 'Noto Sans', system-ui, sans-serif;
+    font-weight: 600;
+    line-height: 1.25;
     white-space: nowrap;
+    color: rgba($white, 0.95);
+  }
+
+  // every word sits in the same spot: right edge pinned to the centre line
+  .introWord {
+    position: absolute;
+    top: 0;
+    right: 0;
+    opacity: 0;
+    animation:
+      vvRollIn $step linear calc(#{$start} + var(--i) * #{$step}) both,
+      vvRollOut $step linear calc(#{$start} + (var(--i) + 1) * #{$step}) forwards;
+
+    &.is-last {
+      animation: vvRollIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) calc(#{$start} + var(--i) * #{$step}) both;
+    }
+  }
+
+  .introWord.is-latin,
+  .valleyText {
+    font-family: $font-primary, 'Noto Sans', 'Segoe UI', sans-serif;
+  }
+
+  .valleyText {
+    justify-self: start;
+    animation: vvValleyIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) $start both;
   }
 
   @media (max-width: 480px) {
-    .brandWrapper {
-      --loader-size: clamp(2.4rem, 12.5vw, 3.6rem);
-    }
+    --loader-size: clamp(2.4rem, 12.5vw, 3.6rem);
   }
 }
 
@@ -230,23 +126,29 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .initialLoader .scrollingText.is-in,
-  .initialLoader .scrollingText.is-out {
-    animation-duration: 0.01ms;
+@keyframes vvValleyIn {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
   }
 }
 
+@keyframes vvIntroOut {
+  to {
+    opacity: 0;
+    transform: scale(2);
+    visibility: hidden;
+  }
+}
 
-// Repeat visits in the same session skip the intro entirely (set by an inline script in <head>)
+// Set by the inline script in app/layout.js when the intro should not play
+// (already seen, another page, reduced motion) or has finished.
 html[data-skip-intro] .initialLoader {
-  display: none !important;
+  display: none;
 }
 
-html[data-skip-intro][data-initial-loader='1'] body {
-  overflow: visible;
-}
-
-html[data-skip-intro][data-initial-loader='1'] #main-content {
-  visibility: visible;
+@media (prefers-reduced-motion: reduce) {
+  .initialLoader {
+    display: none;
+  }
 }

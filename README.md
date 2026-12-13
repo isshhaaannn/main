@@ -57,7 +57,7 @@ public/         Static assets (keep individual files small; prefer WebP)
 
 Notable files:
 
-- `components/Homepage/LivingShelfHero.jsx` is the hero. Its plants are configured in `lib/heroPlants.js`. Add a transparent WebP to `public/hero/` and set `image` to replace a placeholder.
+- `components/Homepage/PondHero.jsx` is the hero. Lily pad positions are the `PADS` list in that file, the pad art is `LilyPad.jsx`, and the water and ripples are in `lib/pond.js`.
 - `components/general/Reveal.jsx` is the scroll-reveal wrapper that lets `app/page.jsx` stay a server component.
 - `lib/serverAuth.js` verifies Firebase ID tokens for API routes. Client calls use `lib/authFetch.js`.
 - `lib/servicePrices.js` holds server-trusted prices for non-catalogue services (Plant Doctor).

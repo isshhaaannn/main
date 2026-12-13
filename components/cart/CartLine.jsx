@@ -1,7 +1,7 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
+import CloudImage from '@/components/general/CloudImage';
 import { Minus, Plus, Trash2 } from 'lucide-react';
 import { formatINR } from '@/lib/hooks/useCartLines';
 
@@ -27,7 +27,7 @@ export default function CartLine({ item, qty, unit, onIncrement, onDecrement, on
     <li className={`vv-line vv-line--${size}`}>
       <div className="vv-line__media">
         {item.image ? (
-          <Image src={item.image} alt="" fill sizes={size === 'roomy' ? '140px' : '84px'} />
+          <CloudImage src={item.image} alt="" widths={[200, 400]} sizes={size === 'roomy' ? '140px' : '84px'} />
         ) : (
           <span className="vv-line__placeholder" aria-hidden="true">🌿</span>
         )}

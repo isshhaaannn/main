@@ -74,7 +74,7 @@ export default function PlantHelpNudge() {
       <h2 id="plant-nudge-title">Not sure which plant suits your space?</h2>
       <p>Tell us about your light and we&apos;ll suggest three plants that will actually thrive there.</p>
       <a
-        className="plant-nudge-cta breathe"
+        className="plant-nudge-cta"
         href={`https://wa.me/919204745612?text=${text}`}
         target="_blank"
         rel="noopener noreferrer"

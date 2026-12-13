@@ -3,20 +3,21 @@
 import { useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowLeft, Leaf, Sparkles, ShoppingBag, CreditCard } from "lucide-react";
+import { ArrowLeft, Leaf, Sparkles, CreditCard, Truck, RotateCcw, MessageCircle, Sprout } from "lucide-react";
 import { ONLINE_PAYMENTS_ENABLED, PAYMENTS_COMING_SOON } from "@/lib/commerce";
 import Navbar from "@/components/general/Navbar";
 import Topbar from "@/components/general/Topbar";
 import Footer from "@/components/general/Footer";
 import CartLine from "@/components/cart/CartLine";
+import CartSuggestions from "@/components/cart/CartSuggestions";
 import WhatsAppGlyph from "@/components/general/WhatsAppGlyph";
 import OfferCountdown from "@/components/general/OfferCountdown";
 import { useCartLines, formatINR } from "@/lib/hooks/useCartLines";
 import "@/styles/cart.scss";
 
 /**
- * Cart page: a roomy list of lines on the left and a sticky summary card on
- * the right (a bottom bar on phones). Orders go through WhatsApp only.
+ * Cart page: item rows on the left and a sticky order summary on the right (a
+ * bottom bar on phones), with a few suggestions underneath.
  */
 export default function CartPage() {
   const cart = useCartLines();
@@ -36,24 +37,24 @@ export default function CartPage() {
       <Topbar />
       <Navbar />
       <main className="vv-cartpage">
-        <div className="vv-cartpage__glow" aria-hidden="true" />
         <div className="vv-cartpage__inner">
+          <div className="vv-cartpanel">
           <header className="vv-cartpage__head">
-            <Link href="/products" className="vv-cartpage__back">
-              <ArrowLeft size={18} aria-hidden="true" /> Continue Shopping
-            </Link>
             <h1>
-              <ShoppingBag size={36} aria-hidden="true" /> Your Cart
-            </h1>
-            {!isLoading && (
-              <p className="vv-cartpage__count">
+              Your Cart
+              {/* always takes its place, so the heading does not move when the count arrives */}
+              <span className="vv-cartpage__count" style={isLoading ? { visibility: "hidden" } : undefined}>
                 {count} {count === 1 ? "item" : "items"}
-              </p>
-            )}
+              </span>
+            </h1>
+            <Link href="/products" className="vv-cartpage__back">
+              <ArrowLeft size={18} aria-hidden="true" /> Continue shopping
+            </Link>
           </header>
 
+          {/* keys stop React turning skeleton nodes into the next state, which reads as a layout shift */}
           {isLoading ? (
-            <div className="vv-cartpage__grid" aria-busy="true">
+            <div key="loading" className="vv-cartpage__grid" aria-busy="true">
               <div className="vv-cartpage__list">
                 {[0, 1, 2].map((i) => (
                   <div key={i} className="vv-skeleton-line vv-skeleton-line--tall" />
@@ -61,7 +62,7 @@ export default function CartPage() {
               </div>
             </div>
           ) : items.length === 0 ? (
-            <div className="vv-cart-empty vv-cart-empty--page">
+            <div key="empty" className="vv-cart-empty vv-cart-empty--page">
               <div className="vv-cart-empty__art" aria-hidden="true">
                 <span className="vv-cart-empty__halo" />
                 <Image src="/hero/money-plant-cutout.webp" alt="" width={180} height={272} priority />
@@ -78,7 +79,7 @@ export default function CartPage() {
               </div>
             </div>
           ) : (
-            <div className="vv-cartpage__grid">
+            <div key="lines" className="vv-cartpage__grid">
               <section className="vv-cartpage__list" aria-label="Items in your cart">
                 {savings > 0 && (
                   <p className="vv-drawer__savings">
@@ -106,7 +107,7 @@ export default function CartPage() {
                 <h2>Order Summary</h2>
                 <dl>
                   <div>
-                    <dt>Subtotal ({count} items)</dt>
+                    <dt>Subtotal ({count} {count === 1 ? "item" : "items"})</dt>
                     <dd>{formatINR(subtotal)}</dd>
                   </div>
                   {savings > 0 && (
@@ -132,7 +133,7 @@ export default function CartPage() {
 
                 {ONLINE_PAYMENTS_ENABLED ? (
                   <>
-                    <Link href="/checkout" className="vv-btn vv-btn--stone breathe">
+                    <Link href="/checkout" className="vv-btn vv-btn--stone">
                       <CreditCard size={18} aria-hidden="true" /> Proceed to Checkout
                     </Link>
                     <a className="vv-btn vv-btn--whatsapp" href={cart.whatsappUrl} target="_blank" rel="noopener noreferrer">
@@ -141,7 +142,7 @@ export default function CartPage() {
                   </>
                 ) : (
                   <>
-                    <a className="vv-btn vv-btn--whatsapp breathe" href={cart.whatsappUrl} target="_blank" rel="noopener noreferrer">
+                    <a className="vv-btn vv-btn--whatsapp" href={cart.whatsappUrl} target="_blank" rel="noopener noreferrer">
                       <WhatsAppGlyph /> Order on WhatsApp
                     </a>
                     <p className="vv-drawer__note">
@@ -150,10 +151,14 @@ export default function CartPage() {
                   </>
                 )}
 
-                <ul className="vv-summary__benefits">
-                  <li><span aria-hidden="true">🚚</span> Free Delivery</li>
-                  <li><span aria-hidden="true">🔒</span> Easy WhatsApp Ordering</li>
-                  <li><span aria-hidden="true">🌱</span> Quality Assured</li>
+                <ul className="vv-summary__trust">
+                  <li><Truck size={18} aria-hidden="true" /> Free shipping, 3 to 10 business days across India</li>
+                  <li>
+                    <RotateCcw size={18} aria-hidden="true" />
+                    <span><Link href="/cancellation-refund">Returns</Link> within 7 days of delivery</span>
+                  </li>
+                  <li><MessageCircle size={18} aria-hidden="true" /> Order and get help on WhatsApp</li>
+                  <li><Sprout size={18} aria-hidden="true" /> Checked before it leaves us</li>
                 </ul>
               </aside>
 
@@ -175,6 +180,9 @@ export default function CartPage() {
               </div>
             </div>
           )}
+          </div>
+
+          {!isLoading && <CartSuggestions items={items} />}
         </div>
       </main>
       <Footer />

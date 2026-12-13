@@ -281,7 +281,6 @@ export default function Navbar() {
       {menuOpen && (typeof document !== 'undefined' ? createPortal(
         <div
           className="mobile-menu"
-          data-lenis-prevent
           role="dialog"
           aria-modal="true"
           aria-label="Site menu"

@@ -1,16 +1,14 @@
 'use client';
 
-import { useState, useEffect, Suspense } from 'react';
+import { useState, useEffect, useMemo, Suspense } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
-import { motion, useScroll, useTransform } from 'framer-motion';
 import Topbar from '@/components/general/Topbar';
 import Navbar from '@/components/general/Navbar';
 import Footer from '@/components/general/Footer';
 import WhatsAppButton from '@/components/general/WhatsAppButton';
-import Breadcrumbs from '@/components/general/Breadcrumbs';
 import Button from '@/components/general/Button';
 import { setStickyHeaderData } from '@/lib/stickyHeaderStore';
-import ProductListCard from '@/components/products/ProductListCard';
+import ProductGrid, { PAGE_SIZE } from '@/components/products/ProductGrid';
 import TheLoader from '@/components/general/TheLoader';
 import { searchProducts } from '@/lib/searchService';
 import { getCategories } from '@/lib/services/productService';
@@ -21,17 +19,6 @@ function SearchContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
   
-  // Framer Motion scroll hook for parallax effect
-  const { scrollY } = useScroll();
-  const headerY = useTransform(scrollY, [0, 500], [0, 150]);
-  
-  // Debug parallax
-  useEffect(() => {
-    const unsubscribe = headerY.on('change', (latest) => {
-      console.log('Search Page - headerY:', latest);
-    });
-    return () => unsubscribe();
-  }, [headerY]);
   const query = searchParams.get('q') || '';
 
   const [searchResults, setSearchResults] = useState([]);
@@ -43,6 +30,9 @@ function SearchContent() {
     inStock: false,
   });
   const [showFilters, setShowFilters] = useState(false);
+  const [page, setPage] = useState(1);
+  // the same array between renders, so the grid keeps the rows already shown
+  const pageResults = useMemo(() => searchResults.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE), [searchResults, page]);
 
   // Fetch categories
   useEffect(() => {
@@ -61,7 +51,8 @@ function SearchContent() {
   useEffect(() => {
     const fetchResults = async () => {
       setLoading(true);
-      
+      setPage(1);
+
       try {
         const results = await searchProducts(query, filters);
         setSearchResults(results);
@@ -109,9 +100,7 @@ function SearchContent() {
     return count;
   };
 
-  if (loading) {
-    return <TheLoader />;
-  }
+  const totalPages = Math.ceil(searchResults.length / PAGE_SIZE) || 1;
 
   return (
     <>
@@ -119,49 +108,21 @@ function SearchContent() {
       <Navbar />
       
       <div className="products-page">
-        <Breadcrumbs 
-          items={[
-            { label: 'Home', href: '/' },
-            { label: 'Search', href: '/search' },
-            { label: query }
-          ]} 
-        />
-
         {/* Search Header */}
         <div
-          className={`products-header search-header ${searchResults.length === 0 ? 'no-results-header' : ''}`}
+          className="products-header search-header"
           style={{
-            minHeight: '250px',
-            '--search-hero-desktop': `url(${"/pages/SearchDesktop.webp"})`,
-            '--search-hero-mobile': `url(${"/pages/SearchMobile.webp"})`
+            '--search-hero-desktop': 'url("/pages/ProductsDesktop.webp")',
+            '--search-hero-mobile': 'url("/pages/ProductsDesktop.webp")',
           }}
         >
-          <motion.div 
-            className="header-content"
-            style={{ y: headerY }}
-          >
-            <div className="search-icon-large">
-              <Search size={56} strokeWidth={1.5} />
-            </div>
-            {searchResults.length === 0 ? (
-              <>
-                <h1 style={{ color: 'white' }}>No Results Found</h1>
-                <p style={{ color: 'white' }}>
-                  No results found for "{query}"
-                </p>
-              </>
-            ) : (
-              <>
-                <h1>Search Results</h1>
-                <p>
-                  Found {searchResults.length} {searchResults.length === 1 ? 'result' : 'results'} for "{query}"
-                </p>
-              </>
-            )}
-          </motion.div>
+          <div className="header-content">
+            <h1>Results for “{query}”</h1>
+            <p>{loading ? 'Searching…' : `${searchResults.length} ${searchResults.length === 1 ? 'product' : 'products'}`}</p>
+          </div>
         </div>
 
-        <div className="main-products-container">
+        <div className="main-products-container has-filters">
           {/* Backdrop Overlay */}
           {showFilters && (
             <div 
@@ -282,7 +243,11 @@ function SearchContent() {
             </div>
 
             {/* Products Grid/List */}
-            {searchResults.length === 0 ? (
+            {loading && searchResults.length === 0 ? (
+              <div className="products-loading">
+                <TheLoader />
+              </div>
+            ) : searchResults.length === 0 ? (
               <div className="no-results">
                 <Search size={64} />
                 <h2>No products found</h2>
@@ -305,11 +270,13 @@ function SearchContent() {
                 </div>
               </div>
             ) : (
-              <div className={`products-grid ${viewMode}`}>
-                {searchResults.map(product => (
-                  <ProductListCard key={product.id} product={product} viewMode={viewMode} />
-                ))}
-              </div>
+              <ProductGrid
+                products={pageResults}
+                viewMode={viewMode}
+                page={page}
+                totalPages={totalPages}
+                onPageChange={setPage}
+              />
             )}
           </main>
         </div>

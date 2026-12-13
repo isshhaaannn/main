@@ -44,7 +44,10 @@ export default function Ads({ items = [], bgColor = 'primary', speed = 30, textC
           
           {/* Category items - links or plain text depending on prop */}
           {duplicatedCategories.map((item, index) => {
-            const path = `/products/category/${item.toLowerCase().replace(/\s+/g, '-')}`;
+            // collections have their own page; everything else is a subcategory listing
+            const path = item === 'Premium Collection'
+              ? '/premium-collection'
+              : `/products/category/${item.toLowerCase().replace(/\s+/g, '-')}`;
             if (renderLinks) {
               return (
                 <Link

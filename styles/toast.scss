@@ -21,7 +21,8 @@
   box-shadow: 0 8px 32px rgba($dark-green, 0.15),
               0 4px 16px rgba($teal, 0.1) !important;
   border: 2px solid rgba($teal, 0.2) !important;
-  padding: 1rem 1.25rem !important;
+  // extra room on the right so the close button never sits on the message
+  padding: 1rem 2.75rem 1rem 1.25rem !important;
   min-height: 70px !important;
   margin-bottom: 1rem !important;
   overflow: hidden;

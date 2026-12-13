@@ -217,7 +217,7 @@
     margin-top: 2rem;
     text-align: center;
     font-size: 0.85rem;
-    color: $text-secondary;
+    color: rgba(255, 255, 255, 0.72);
     border-top: 1px solid rgba($text-secondary, 0.2);
     padding-top: 1rem;
   }
@@ -261,3 +261,15 @@
     }
   }
 
+// keep the last lines clear of the floating buttons and the home page dock
+@media (max-width: 768px) {
+  footer .footer-bottom {
+    padding-bottom: 5rem;
+  }
+}
+
+@media (min-width: 769px) {
+  body:has(.home-sidebar) footer .footer-bottom {
+    padding-bottom: 7rem;
+  }
+}

@@ -108,7 +108,7 @@ export default function CartModal({ isOpen, onClose }) {
               </div>
               {ONLINE_PAYMENTS_ENABLED ? (
                 <>
-                  <Link href="/checkout" className="vv-btn vv-btn--stone breathe" onClick={onClose}>
+                  <Link href="/checkout" className="vv-btn vv-btn--stone" onClick={onClose}>
                     <CreditCard size={18} aria-hidden="true" /> Checkout
                   </Link>
                   <a className="vv-btn vv-btn--whatsapp" href={cart.whatsappUrl} target="_blank" rel="noopener noreferrer">
@@ -117,7 +117,7 @@ export default function CartModal({ isOpen, onClose }) {
                 </>
               ) : (
                 <>
-                  <a className="vv-btn vv-btn--whatsapp breathe" href={cart.whatsappUrl} target="_blank" rel="noopener noreferrer">
+                  <a className="vv-btn vv-btn--whatsapp" href={cart.whatsappUrl} target="_blank" rel="noopener noreferrer">
                     <WhatsAppGlyph /> Order on WhatsApp
                   </a>
                   <p className="vv-drawer__note">

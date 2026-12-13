@@ -8,63 +8,16 @@
   padding: 2.5rem 1.75rem;
   margin: 1.5rem auto;
   position: relative;
-  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), 
-              box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1), 
-              background 0.4s ease;
   box-shadow: 0 8px 24px rgba($primary-bg, 0.12);
-  -webkit-backdrop-filter: blur(5px);
-  backdrop-filter: blur(5px);
   border: 2px solid rgb(130, 150, 1);
   max-width: 1500px;
   width: 100%;
   overflow: hidden;
-  --glow-x: 0px;
-  --glow-y: 0px;
 
   /* Keep content above overlays */
   & > * {
     position: relative;
     z-index: 2;
-  }
-
-  &::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 1;
-    border-radius: 24px;
-    opacity: 0;
-    transition: opacity 0.28s ease, transform 0.45s ease;
-    filter: blur(36px);
-    background: radial-gradient(
-      circle 220px at var(--glow-x) var(--glow-y),
-      rgba(160, 160, 160, 0.46) 0%,
-      rgba(160, 160, 160, 0.12) 38%,
-      transparent 68%
-    );
-
-    @media (max-width: 768px) {
-      display: none;
-    }
-  }
-
-  &:hover::after {
-    opacity: 1;
-
-    @media (max-width: 768px) {
-      opacity: 0;
-    }
-  }
-
-  &:hover {
-    transform: translateY(-6px) scale(1.01);
-    box-shadow: 0 20px 50px rgba($primary-bg, 0.25), 
-                0 0 40px rgba($accent-primary, 0.2);
-    border-color: rgba(255, 255, 255, 0.6);
   }
 
   @media (max-width: 1024px) {
@@ -75,8 +28,6 @@
   @media (max-width: 768px) {
     padding: 1.75rem 1.25rem;
     margin: 1rem auto;
-    backdrop-filter: blur(5px);
-    -webkit-backdrop-filter: blur(5px);
     border-radius: 16px;
   }
 
@@ -128,10 +79,9 @@
   }
 
   @media (max-width: 768px) {
-    &::before {
-      -webkit-backdrop-filter: blur(10px);
-      backdrop-filter: blur(10px);
-    }
+    background-image:
+      linear-gradient(135deg, rgba(8, 37, 20, 0.5) 0%, rgba(8, 37, 20, 0.28) 55%, rgba(8, 37, 20, 0.45) 100%),
+      url('/featuredBackground-soft.webp');
   }
 }
 
@@ -143,7 +93,7 @@
       rgba(26, 92, 58, 0.18) 50%,
       rgba(7, 59, 34, 0.22) 100%
     ),
-    url('/newArrivalsBackground.webp');
+    url('/newArrivalsBackground-soft.webp'); // blurred in the file, not per frame
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -163,19 +113,10 @@
     background-repeat: no-repeat, repeat;
     background-position: center, center;
     background-blend-mode: soft-light;
-    -webkit-backdrop-filter: blur(14px);
-    backdrop-filter: blur(14px);
     border: 1px solid rgba(255, 255, 255, 0.12);
     box-shadow: inset 0 1px 0 rgba(255,255,255,0.03), 0 8px 28px rgba(0,0,0,0.08);
     z-index: 0;
     pointer-events: none;
-  }
-
-  @media (max-width: 768px) {
-    &::before {
-      -webkit-backdrop-filter: blur(10px);
-      backdrop-filter: blur(10px);
-    }
   }
 }
 
@@ -481,3 +422,18 @@
   }
 }
 
+
+// Placeholder cards with the same footprint as real ones, so nothing jumps when
+// the products arrive.
+.featured-products .shelf-skeleton {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.featured-products .shelf-empty {
+  padding: 3rem 0;
+  text-align: center;
+  color: $text-primary;
+}

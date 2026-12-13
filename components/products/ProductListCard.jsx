@@ -11,7 +11,7 @@ import { priceWithOffer } from '@/lib/offers';
 import { defaultOptions } from '@/lib/cartItems';
 import { getReviewSummary } from '@/lib/reviews';
 import { parseCareDetails } from '@/lib/productCare';
-import { motion, AnimatePresence } from 'framer-motion';
+import CloudImage from '@/components/general/CloudImage';
 
 const getImageSrc = (img) => {
   if (!img) return '';
@@ -27,9 +27,10 @@ const getReferencePrice = (product, currentPrice) => {
   return Number.isFinite(ref) && ref > currentPrice ? ref : null;
 };
 
-export default function ProductListCard({ product, viewMode = 'grid' }) {
+export default function ProductListCard({ product, viewMode = 'grid', eager = false }) {
   const [isWishlisted, setIsWishlisted] = useState(false);
-  const [isHovering, setIsHovering] = useState(false);
+  // the second photo is only downloaded once someone actually hovers the card
+  const [hasHovered, setHasHovered] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const dispatch = useDispatch();
 
@@ -132,41 +133,26 @@ export default function ProductListCard({ product, viewMode = 'grid' }) {
         setIsModalOpen(true);
       }}
     >
-      <motion.div 
-        className="product-image-wrapper"
-        onMouseEnter={() => setIsHovering(true)}
-        onMouseLeave={() => setIsHovering(false)}
-        whileHover={{ scale: 1.05, rotate: 1 }}
-        transition={{ duration: 0.4, ease: "easeOut" }}
-        style={{ overflow: 'hidden', transformOrigin: 'center center' }} // Ensure overflow hidden for zoom
-      >
+      <div className="product-image-wrapper" onMouseEnter={() => setHasHovered(true)}>
         {primaryImage ? (
-           <>
-            <motion.img 
-              src={primaryImage} 
-              alt={product.name} 
+          <>
+            <CloudImage
+              src={primaryImage}
+              sizes="(max-width: 768px) 45vw, 330px"
+              priority={eager}
+              alt={product.name}
               className="product-image"
-              style={{ position: 'relative', zIndex: 1 }}
-              transition={{ duration: 0.3 }}
             />
-            {/* Secondary Image Cross-fade */}
-            {secondaryImage && secondaryImage !== primaryImage && (
-              <motion.img
-                 src={secondaryImage}
-                 alt={`${product.name} view 2`}
-                 className="product-image"
-                 style={{ 
-                   position: 'absolute', 
-                   top: 0, 
-                   left: 0, 
-                   zIndex: 2,
-                   opacity: 0
-                 }}
-                 animate={{ opacity: isHovering ? 1 : 0 }}
-                 transition={{ duration: 0.4 }}
+            {/* second photo, cross-faded in by CSS on hover */}
+            {hasHovered && secondaryImage && secondaryImage !== primaryImage && (
+              <CloudImage
+                src={secondaryImage}
+                sizes="(max-width: 768px) 45vw, 330px"
+                alt={`${product.name} view 2`}
+                className="product-image product-image--alt"
               />
             )}
-           </>
+          </>
         ) : (
           <div className="product-image-placeholder">
             <span>🌿</span>
@@ -187,7 +173,7 @@ export default function ProductListCard({ product, viewMode = 'grid' }) {
           <div className="new-arrivals-badge">New Arrival</div>
         )}
 
-        {/* Care tags (CSS glow, no per-card JS animation) */}
+        {/* Care tags */}
         {(isPetFriendly || isLowLight) && (
           <div className="card-care-tags">
             {isPetFriendly && <span className="card-care-tag card-care-tag--pet">🐾 Pet friendly</span>}
@@ -202,7 +188,7 @@ export default function ProductListCard({ product, viewMode = 'grid' }) {
         >
           <Heart size={18} fill={isWishlisted ? 'currentColor' : 'none'} />
         </button>
-      </motion.div>
+      </div>
 
       <div className="product-info">
         <div className="product-category">{product.category}</div>

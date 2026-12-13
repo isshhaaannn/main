@@ -1,49 +1,18 @@
 'use client';
 
-import { useEffect, useState, useRef } from 'react';
-import { usePathname } from 'next/navigation';
-import Lottie from 'lottie-react';
-import leavesAnimation from '@/public/leaves.json';
+import dynamic from 'next/dynamic';
 import '@/styles/theLoader.scss';
 
-export default function TheLoader({ fullscreen = false, showOnRouteChange = false }) {
-  const [isLoading, setIsLoading] = useState(fullscreen && !showOnRouteChange);
-  const pathname = usePathname();
-  const isInitialMount = useRef(true);
+const LeavesAnimation = dynamic(() => import('./LeavesAnimation'), {
+  ssr: false,
+  loading: () => <div style={{ width: 200, height: 200 }} />,
+});
 
-  useEffect(() => {
-    if (!showOnRouteChange) return;
-
-    // Skip on initial mount (homepage load)
-    if (isInitialMount.current) {
-      isInitialMount.current = false;
-      return;
-    }
-
-    // Don't show loader on homepage
-    if (pathname === '/') {
-      return;
-    }
-
-    // Show loader for all other pages
-    setIsLoading(true);
-    const timer = setTimeout(() => {
-      setIsLoading(false);
-    }, 1000);
-
-    return () => clearTimeout(timer);
-  }, [pathname, showOnRouteChange]);
-
-  if (!isLoading) return null;
-
+export default function TheLoader({ fullscreen = false }) {
   return (
-    <div className={`the-loader-container ${fullscreen ? 'fullscreen' : ''}`}>
+    <div className={`the-loader-container ${fullscreen ? 'fullscreen' : ''}`} role="status" aria-label="Loading">
       <div className="lottie-loader">
-        <Lottie 
-          animationData={leavesAnimation} 
-          loop={true}
-          style={{ width: 200, height: 200 }}
-        />
+        <LeavesAnimation />
       </div>
     </div>
   );

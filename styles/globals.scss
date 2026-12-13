@@ -31,7 +31,7 @@
 /* Helvetica Font Family */
 @font-face {
   font-family: 'Helvetica';
-  src: url('/fonts/helvetica/Helvetica.ttf') format('truetype');
+  src: url('/fonts/helvetica/Helvetica.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -39,7 +39,7 @@
 
 @font-face {
   font-family: 'Helvetica';
-  src: url('/fonts/helvetica/Helvetica-Bold.ttf') format('truetype');
+  src: url('/fonts/helvetica/Helvetica-Bold.woff2') format('woff2');
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -47,7 +47,7 @@
 
 @font-face {
   font-family: 'Helvetica';
-  src: url('/fonts/helvetica/Helvetica-Oblique.ttf') format('truetype');
+  src: url('/fonts/helvetica/Helvetica-Oblique.woff2') format('woff2');
   font-weight: 400;
   font-style: italic;
   font-display: swap;
@@ -55,7 +55,7 @@
 
 @font-face {
   font-family: 'Helvetica';
-  src: url('/fonts/helvetica/Helvetica-BoldOblique.ttf') format('truetype');
+  src: url('/fonts/helvetica/Helvetica-BoldOblique.woff2') format('woff2');
   font-weight: 700;
   font-style: italic;
   font-display: swap;
@@ -99,6 +99,12 @@ html, body, input, textarea, select, button, a, p, span, li, h1, h2, h3, h4, h5,
   -webkit-text-size-adjust: 100%;
 }
 
+// Sub text sits a touch tighter than the typeface's default spacing. :where()
+// has no specificity, so labels that set their own tracking keep it.
+:where(p, li, dt, dd, figcaption, blockquote, small, label, a, button, input, select, textarea) {
+  letter-spacing: -0.012em;
+}
+
 /* Ensure headings and body text prefer subpixel-antialiasing where available */
 h1,h2,h3,h4,h5,h6, p, a, span, li {
   -webkit-font-smoothing: antialiased;
@@ -132,12 +138,10 @@ html {
   }
 }
 
-html[data-initial-loader='1'] body {
+// no scrolling behind the home intro; the gutter stays so nothing shifts after
+html[data-initial-loader='1'] {
   overflow: hidden;
-}
-
-html[data-initial-loader='1'] #main-content {
-  visibility: hidden;
+  scrollbar-gutter: stable;
 }
 
 /* Hide native scrollbars on mobile for a cleaner UI (touch scrolling preserved) */
@@ -192,21 +196,27 @@ body {
   margin: 0;
   font-family: 'Helvetica', Arial, sans-serif;
   color: var(--fg);
-  background: linear-gradient(rgba(19, 23, 0, 0.703), rgba(0, 0, 0, 0.367)), url('/1.webp?v=2');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
   overflow: visible;
   width: 100%;
   max-width: 100vw;
   position: relative;
   min-height: 100vh;
-  
+
+  // Desktop: the backdrop stays put on its own layer. `background-attachment:
+  // fixed` looks the same but repaints the whole image on every scroll frame.
+  @media (min-width: 769px) {
+    &::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: linear-gradient(rgba(19, 23, 0, 0.703), rgba(0, 0, 0, 0.367)), url('/1.webp?v=3') center / cover no-repeat;
+    }
+  }
+
   @media (max-width: 768px) {
-    background-attachment: scroll; // Better performance on mobile
-    background-size: cover;
-    min-height: 100vh; // Ensure background covers full height on mobile
+    background: linear-gradient(rgba(19, 23, 0, 0.703), rgba(0, 0, 0, 0.367)), url('/1.webp?v=3') center / cover no-repeat;
   }
 }
 
@@ -496,9 +506,21 @@ a:hover {
 
 .img-fade {
   opacity: 0;
-  transition: opacity 0.35s ease;
+  transition: opacity 0.25s ease;
 
-  &.is-loaded {
+  &.is-loaded,
+  &[data-ready] {
+    opacity: 1;
+  }
+}
+
+// CloudImage: the shimmer goes once its photo is decoded
+.img-fade[data-ready] + .img-shimmer {
+  display: none;
+}
+
+@media (scripting: none) {
+  .img-fade {
     opacity: 1;
   }
 }
@@ -525,7 +547,7 @@ a:hover {
 // Below-the-fold homepage sections skip rendering work until they approach
 // the viewport (keeps scrolling smooth on long pages).
 @supports (content-visibility: auto) {
-  #main-content > .scroll-section.home-section:not(#categories):not(#featured) {
+  #main-content > .scroll-section.home-section:not(#categories):not(#featured):not(#about) {
     content-visibility: auto;
     contain-intrinsic-size: auto 900px;
   }

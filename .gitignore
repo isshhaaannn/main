@@ -21,6 +21,7 @@ pnpm-debug.log*
 .env.production.local
 .env.local.example
 .env.template
+.env.example
 
 # firebase credentials
 serviceAccountKey.json

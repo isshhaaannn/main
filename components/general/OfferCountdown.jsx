@@ -11,6 +11,37 @@ function timeLeft(endsAt) {
 
 const pad = (n) => String(n).padStart(2, '0');
 
+/** Invisible stand-in with the same boxes as the real thing. */
+function Placeholder({ variant }) {
+  if (variant === 'ticker') {
+    // an <a> like the real one, so link sizing rules give it the same height
+    return (
+      <a className="offer-ticker offer-pending" aria-hidden="true">
+        <span className="offer-ticker-badge">00% OFF</span>
+        <span className="offer-ticker-title">Offer</span>
+        <strong className="offer-ticker-time">0d 00:00:00</strong>
+      </a>
+    );
+  }
+  if (variant !== 'banner') return null;
+  return (
+    <div className="offer-countdown offer-countdown--banner offer-pending" aria-hidden="true">
+      <p className="offer-title">
+        <span className="offer-badge">00% OFF</span>
+      </p>
+      <div className="offer-clock">
+        {['days', 'hrs', 'min', 'sec'].map((unit) => (
+          <span key={unit} className="offer-unit">
+            <strong>00</strong>
+            <small>{unit}</small>
+          </span>
+        ))}
+      </div>
+      <span className="offer-cta">Shop</span>
+    </div>
+  );
+}
+
 /**
  * Live countdown for a real offer from lib/offers.js.
  *
@@ -19,7 +50,8 @@ const pad = (n) => String(n).padStart(2, '0');
  * Renders nothing when no offer is running, and disappears when it ends.
  */
 export default function OfferCountdown({ offerId, variant = 'banner', label }) {
-  const [state, setState] = useState(null);
+  // undefined = not worked out yet (server HTML and first paint), null = no offer
+  const [state, setState] = useState(undefined);
 
   useEffect(() => {
     const tick = () => {
@@ -32,10 +64,13 @@ export default function OfferCountdown({ offerId, variant = 'banner', label }) {
     return () => clearInterval(id);
   }, [offerId]);
 
+  // Hold the bar's space until the time is known, so the page does not jump
+  if (state === undefined) return <Placeholder variant={variant} />;
   if (!state) return null;
   const { offer, left } = state;
 
   if (variant === 'ticker') {
+    // an <a> like the real one, so link sizing rules give it the same height
     return (
       <Link href={offer.href || '/offers'} className="offer-ticker">
         <span className="offer-ticker-badge">{offer.badge}</span>
@@ -73,7 +108,7 @@ export default function OfferCountdown({ offerId, variant = 'banner', label }) {
         ))}
       </div>
       {variant === 'banner' && (
-        <Link href={offer.href || '/offers'} className="offer-cta breathe">
+        <Link href={offer.href || '/offers'} className="offer-cta">
           Shop<span className="offer-cta-long"> the offer</span>
         </Link>
       )}

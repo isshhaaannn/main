@@ -10,7 +10,7 @@ function optimizeCloudinaryUrl(url) {
   // Inject automatic format + quality so NextImage `sizes` handles responsive mobile/desktop widths.
   const [, rest] = url.split("/image/upload/");
   if (!rest || /^(?:[a-z_]+,|[a-z]{1,2}_)/.test(rest)) return url;
-  return url.replace("/image/upload/", "/image/upload/f_auto,q_auto:good/");
+  return url.replace("/image/upload/", "/image/upload/f_auto,q_auto:good,c_limit,w_1200/");
 }
 
 /**

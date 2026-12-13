@@ -1,23 +1,8 @@
 @use 'variables' as *;
 
 // ============================================
-// Commerce layer: live store status, offer countdowns, the plant-help nudge
-// and the "breathing" primary button. Loaded globally from globals.scss.
+// Commerce layer: live store status, offer countdowns and the plant-help nudge. Loaded globally from globals.scss.
 // ============================================
-
-// ---- Breathing button: a soft halo that pulses every few seconds ----
-.breathe {
-  animation: vvBreathe 2.8s ease-in-out infinite;
-}
-
-@keyframes vvBreathe {
-  0%, 100% {
-    box-shadow: 0 0 0 0 rgba($teal, 0.5);
-  }
-  50% {
-    box-shadow: 0 0 0 10px rgba($teal, 0);
-  }
-}
 
 // ---- Offer countdown (only renders for a real promotion) ----
 .offer-countdown {
@@ -257,7 +242,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .breathe,
   .plant-nudge {
     animation: none !important;
   }
@@ -308,16 +292,15 @@
   font-weight: 700;
   font-size: 0.72rem;
   letter-spacing: 0.05em;
-  animation: vvRibbonTop 2.6s ease-in-out infinite;
-}
-
-@keyframes vvRibbonTop {
-  0%, 100% { box-shadow: 0 0 0 0 rgba($yellow, 0.55); }
-  50% { box-shadow: 0 0 0 5px rgba($yellow, 0); }
 }
 
 .offer-ticker-title {
   font-weight: 700;
+}
+
+// Placeholder before the countdown is known: keeps the space, shows nothing
+.offer-pending > * {
+  visibility: hidden;
 }
 
 .offer-ticker-time {

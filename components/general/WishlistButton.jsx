@@ -4,8 +4,10 @@ import { useRouter } from 'next/navigation';
 import { Heart } from 'lucide-react';
 import { auth } from '@/lib/firebaseConfig';
 import { onAuthStateChanged } from 'firebase/auth';
-import * as userService from '@/lib/services/userService';
 import { showSuccessToast, showErrorToast } from '@/lib/toastHelpers';
+
+// Loaded on demand: only signed-in shoppers need the database for wishlists
+const loadUserService = () => import('@/lib/services/userService');
 
 const WishlistButton = ({ product, className = '' }) => {
   const [isWishlisted, setIsWishlisted] = useState(false);
@@ -21,6 +23,7 @@ const WishlistButton = ({ product, className = '' }) => {
         return;
       }
       setUser(currentUser);
+      const userService = await loadUserService();
       const { data: wishlist } = await userService.getWishlist(currentUser.uid);
       setIsWishlisted(wishlist?.some(item => item.id === product.id));
       setLoading(false);
@@ -37,6 +40,7 @@ const WishlistButton = ({ product, className = '' }) => {
 
     setLoading(true);
     try {
+      const userService = await loadUserService();
       const { error } = await userService.toggleWishlistItem(user.uid, {
         id: product.id,
         name: product.name || product.title,

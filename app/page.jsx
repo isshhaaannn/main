@@ -1,6 +1,6 @@
 import Topbar from "../components/general/Topbar";
 import Navbar from "../components/general/Navbar";
-import LivingShelfHero from "../components/Homepage/LivingShelfHero";
+import PondHero from "../components/Homepage/PondHero";
 import CategoryCircles from "../components/Homepage/CategoryCircles";
 import FeaturedProducts from "../components/Homepage/FeaturedProducts";
 import NewArrivals from "../components/Homepage/NewArrivals";
@@ -42,7 +42,7 @@ export default function Home() {
         id="hero"
         className="scroll-section"
       >
-        <LivingShelfHero />
+        <PondHero />
       </section>
 
       <Ads 

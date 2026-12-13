@@ -123,6 +123,10 @@
   scroll-snap-align: center;
 
   img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
     object-fit: cover;
   }
 }
@@ -176,6 +180,10 @@
   transition: opacity 0.2s ease, border-color 0.2s ease;
 
   img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
     object-fit: cover;
   }
 
@@ -294,12 +302,6 @@
   height: 9px;
   border-radius: 50%;
   background: currentColor;
-  box-shadow: 0 0 0 0 currentColor;
-  animation: pdpPing 2s ease-out infinite;
-
-  .is-out & {
-    animation: none;
-  }
 }
 
 .pdp-desc {
@@ -610,6 +612,120 @@
   }
 }
 
+// ---- Desktop product page: photo and buttons fit the first screen ----
+
+@media (min-width: 901px) {
+  .pdp:not(.pdp--quickview) {
+    // as tall as the screen allows under the header and breadcrumbs
+    --pdp-stage: min(42vw, 560px, max(360px, calc(100svh - 270px)));
+    padding-block: clamp(1rem, 2vw, 1.5rem);
+
+    .pdp-crumbs {
+      margin-bottom: 0.85rem;
+    }
+
+    .pdp-grid {
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: clamp(1.5rem, 3vw, 2.75rem);
+    }
+
+    // thumbnails in a rail to the left of the photo
+    .pdp-gallery {
+      flex-direction: row-reverse;
+      align-items: flex-start;
+    }
+
+    .pdp-stage {
+      width: var(--pdp-stage);
+    }
+
+    .pdp-thumbs {
+      flex-direction: column;
+      max-height: var(--pdp-stage);
+      overflow-y: auto;
+    }
+
+    .pdp-thumb {
+      flex: 0 0 68px;
+      width: 68px;
+      height: 68px;
+      border-radius: 12px;
+    }
+
+    .pdp-info {
+      container-type: inline-size;
+      gap: 0.75rem;
+      padding-top: 0;
+    }
+
+    .pdp-title {
+      font-size: clamp(1.6rem, 2.4vw, 2.15rem);
+    }
+
+    .pdp-price {
+      font-size: 1.75rem;
+    }
+
+    .pdp-desc p {
+      font-size: 0.95rem;
+      line-height: 1.55;
+
+      &.is-clamped {
+        -webkit-line-clamp: 2;
+      }
+    }
+
+    .pdp-facts {
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    }
+
+    .pdp-fact {
+      padding: 0.5rem 0.7rem;
+      font-size: 0.83rem;
+    }
+
+    .pdp-buy {
+      grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr);
+
+      .pdp-cta {
+        padding: 0 1rem;
+      }
+
+      .pdp-cta--cart {
+        grid-column: auto;
+      }
+
+      // quote-only products have no cart button
+      .pdp-cta--whatsapp:last-child {
+        grid-column: 2 / -1;
+      }
+    }
+
+    @container (max-width: 500px) {
+      .pdp-buy .pdp-cta--cart {
+        grid-column: 1 / -1;
+      }
+
+      .pdp-buy .pdp-cta--whatsapp {
+        grid-column: 2 / -1;
+      }
+    }
+
+    .pdp-trust {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem 1rem;
+      padding: 0.75rem 0.9rem;
+      font-size: 0.82rem;
+    }
+  }
+}
+
+.pdp-trust a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 // ---- Details section ----
 
 .pdp-details {
@@ -637,11 +753,62 @@
 
 .pdp-details-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   gap: 1rem;
+  align-items: start;
 
   @media (max-width: 900px) {
     grid-template-columns: 1fr;
+  }
+}
+
+.pdp-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.pdp-more {
+  summary {
+    width: fit-content;
+    color: $teal;
+    font-weight: 700;
+    font-size: 0.92rem;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  &[open] summary {
+    margin-bottom: 0.75rem;
+  }
+}
+
+.pdp-delivery {
+  list-style: none;
+  display: grid;
+  gap: 0.65rem;
+  font-size: 0.92rem;
+  color: rgba($dark-green, 0.85);
+
+  li {
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+  }
+
+  svg {
+    flex: 0 0 auto;
+    color: $deep-green;
+    margin-top: 0.1rem;
+  }
+
+  a {
+    color: inherit;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 }
 
@@ -666,6 +833,7 @@
   }
 
   p {
+    max-width: 68ch;
     line-height: 1.65;
     color: rgba($dark-green, 0.85);
     margin-bottom: 0.75rem;
@@ -715,7 +883,13 @@
 .pdp-care {
   list-style: none;
   display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
   gap: 0.55rem;
+
+  // free-text notes have no label and take the full row
+  li.is-note {
+    grid-column: 1 / -1;
+  }
 
   li {
     display: flex;
@@ -791,20 +965,7 @@
   }
 }
 
-@keyframes pdpPing {
-  0% {
-    box-shadow: 0 0 0 0 rgba($teal, 0.5);
-  }
-  100% {
-    box-shadow: 0 0 0 8px rgba($teal, 0);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .pdp-stock-dot {
-    animation: none;
-  }
-
   .pdp-sticky {
     transition: none;
   }
@@ -921,4 +1082,10 @@
   color: $deep-green;
   font-size: 0.75rem;
   font-weight: 700;
+}
+
+// the site-wide link padding would open gaps inside these sentences
+.pdp-trust a,
+.pdp-delivery a {
+  padding: 0;
 }

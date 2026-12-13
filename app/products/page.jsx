@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import Breadcrumbs from '@/components/general/Breadcrumbs';
 import { getProducts, getPriceRange } from '@/lib/productHelpers';
@@ -8,7 +8,7 @@ import { getCategories } from '@/lib/services/productService';
 import { ChevronDown, X, Grid, List, Search } from 'lucide-react';
 import TheLoader from '@/components/general/TheLoader';
 import Button from '@/components/general/Button';
-import ProductListCard from '@/components/products/ProductListCard';
+import ProductGrid, { PAGE_SIZE } from '@/components/products/ProductGrid';
 import WhyChooseUs from "@/components/products/WhyChooseUs";
 import '@/styles/products.scss';
 
@@ -36,7 +36,8 @@ export default function ProductsPage() {
   const [pageTitle, setPageTitle] = useState('Our Products');
   const [pageSubtitle, setPageSubtitle] = useState('Discover our curated collection');
   const [categories, setCategories] = useState([]);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const request = useRef(0); // only the newest query may update the list
   const [showLoader, setShowLoader] = useState(false);
   const [products, setProducts] = useState([]);
   const [viewMode, setViewMode] = useState('grid');
@@ -70,7 +71,6 @@ export default function ProductsPage() {
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [totalProducts, setTotalProducts] = useState(0);
-  const productsPerPage = 12; // Show 12 products per page
   
   // UI states
   const [showFilters, setShowFilters] = useState(false);
@@ -105,10 +105,11 @@ export default function ProductsPage() {
     }
   }, [filter]);
 
-  // Fetch products when filters change (but NOT currentPage)
+  // Fetch products when the page or any filter changes
   useEffect(() => {
     fetchProducts();
   }, [
+    filter,
     selectedCategory,
     (selectedPlantType || []).join('|'),
     (selectedMaintenance || []).join('|'),
@@ -119,23 +120,8 @@ export default function ProductsPage() {
     sortBy,
     sortOrder,
     searchQuery,
+    currentPage,
   ]);
-
-  // Separate effect for currentPage to control scroll timing
-  useEffect(() => {
-    if (currentPage === 1) {
-      // Initial load, just fetch
-      fetchProducts();
-    } else {
-      // Scroll to top FIRST (instant, no animation)
-      window.scrollTo({ top: 0, behavior: 'instant' });
-      // Then fetch products after a tiny delay to ensure scroll completes
-      const timer = setTimeout(() => {
-        fetchProducts();
-      }, 50);
-      return () => clearTimeout(timer);
-    }
-  }, [currentPage]);
 
   // Delayed loader animation for smooth UX
   useEffect(() => {
@@ -153,6 +139,7 @@ export default function ProductsPage() {
   }, [loading]);
 
   const fetchProducts = async () => {
+    const id = ++request.current;
     setLoading(true);
     const result = await getProducts({
       category: selectedCategory,
@@ -162,12 +149,13 @@ export default function ProductsPage() {
       sortBy,
       sortOrder,
       page: currentPage,
-      limit: productsPerPage,
+      limit: PAGE_SIZE,
       searchQuery: searchQuery.trim() || null,
       featured: filter === 'featured' ? true : null,
       new_arrival: filter === 'new-arrivals' ? true : null,
     });
 
+    if (id !== request.current) return;
     setProducts(result.products);
     setTotalPages(result.totalPages);
     setTotalProducts(result.total);
@@ -262,7 +250,7 @@ export default function ProductsPage() {
         </motion.div>
       </div>
 
-      <div className="main-products-container">
+      <div className="main-products-container has-filters">
         {/* Backdrop Overlay */}
         {showFilters && (
           <div 
@@ -473,7 +461,10 @@ export default function ProductsPage() {
               <input
                 type="checkbox"
                 checked={inStockOnly}
-                onChange={(e) => setInStockOnly(e.target.checked)}
+                onChange={(e) => {
+                  setInStockOnly(e.target.checked);
+                  setCurrentPage(1);
+                }}
               />
               <span>In Stock Only</span>
             </label>
@@ -495,8 +486,13 @@ export default function ProductsPage() {
                 Filters {getActiveFiltersCount() > 0 && `(${getActiveFiltersCount()})`}
               </Button>
               <p className="results-count">
-                Showing <strong>{products.length}</strong> of <strong>{totalProducts}</strong> products
-              </p>
+                  {totalProducts > 0 && (
+                    <>
+                      Showing <strong>{(currentPage - 1) * PAGE_SIZE + 1}–{(currentPage - 1) * PAGE_SIZE + products.length}</strong> of{' '}
+                      <strong>{totalProducts}</strong> products
+                    </>
+                  )}
+                </p>
             </div>
             
             <div className="toolbar-center">
@@ -584,78 +580,20 @@ export default function ProductsPage() {
           </div>
 
           {/* Products Grid/List */}
-          {showLoader ? (
+          {products.length > 0 ? (
+            <div className={showLoader ? 'grid-busy' : undefined}>
+              <ProductGrid
+                products={products}
+                viewMode={viewMode}
+                page={currentPage}
+                totalPages={totalPages}
+                onPageChange={setCurrentPage}
+              />
+            </div>
+          ) : loading ? (
             <div className="products-loading">
               <TheLoader />
             </div>
-          ) : products.length > 0 ? (
-            <>
-              <div className={`products-grid ${viewMode}`}>
-                {products.map((product) => (
-                  <ProductListCard key={product.id} product={product} viewMode={viewMode} />
-                ))}
-              </div>
-
-              {/* Pagination */}
-              {totalPages > 1 && (
-                <div className="pagination">
-                    <Button
-                      variant="outline"
-                      size="md"
-                      onClick={() => {
-                        setCurrentPage(prev => Math.max(1, prev - 1));
-                        window.scrollTo({ top: 0, behavior: 'smooth' });
-                      }}
-                      disabled={currentPage === 1}
-                      className="pagination-button"
-                    >
-                      ‹ Previous
-                    </Button>
-                  
-                  <div className="page-numbers">
-                    {[...Array(totalPages)].map((_, index) => {
-                      const page = index + 1;
-                      if (
-                        page === 1 ||
-                        page === totalPages ||
-                        (page >= currentPage - 1 && page <= currentPage + 1)
-                      ) {
-                        return (
-                          <button
-                            key={page}
-                            onClick={() => {
-                              setCurrentPage(page);
-                              window.scrollTo({ top: 0, behavior: 'smooth' });
-                            }}
-                            className={currentPage === page ? 'active' : ''}
-                            aria-current={currentPage === page ? 'page' : undefined}
-                            aria-label={`Page ${page}`}
-                          >
-                            {page}
-                          </button>
-                        );
-                      } else if (page === currentPage - 2 || page === currentPage + 2) {
-                        return <span key={page}>...</span>;
-                      }
-                      return null;
-                    })}
-                  </div>
-
-                  <Button
-                    variant="outline"
-                    size="md"
-                    onClick={() => {
-                          window.scrollTo({ top: 0, behavior: 'smooth' });
-                          setCurrentPage(prev => Math.min(totalPages, prev + 1));
-                    }}
-                    disabled={currentPage === totalPages}
-                    className="pagination-button"
-                  >
-                    Next ›
-                  </Button>
-                </div>
-              )}
-            </>
           ) : (
             <div className="no-products">
               <p>No products found matching your criteria.</p>
@@ -663,10 +601,10 @@ export default function ProductsPage() {
                 Clear Filters
               </button>
             </div>
-            )}
-            <WhyChooseUs />
+          )}
         </main>
       </div>
+      <WhyChooseUs />
     </div>
     </>
   );

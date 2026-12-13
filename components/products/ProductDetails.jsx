@@ -1,5 +1,6 @@
 import Image from 'next/image';
-import { Droplets, Sun, Thermometer, CloudDrizzle, Shovel, Scissors, Sprout, Leaf, Star } from 'lucide-react';
+import Link from 'next/link';
+import { Droplets, Sun, Thermometer, CloudDrizzle, Shovel, Scissors, Sprout, Leaf, Star, Truck, RotateCcw } from 'lucide-react';
 import { parseCareDetails } from '@/lib/productCare';
 import { getReviews, getReviewSummary } from '@/lib/reviews';
 import '@/styles/pdp.scss';
@@ -14,10 +15,22 @@ const CARE_ICONS = {
   feeding: Sprout,
 };
 
+// Long blocks of copy read as two-sentence paragraphs; no words are changed.
+const toParagraphs = (text) =>
+  text
+    .split(/\n+/)
+    .flatMap((block) => {
+      const sentences = block.trim().split(/(?<=[.!?])\s+/);
+      const out = [];
+      for (let i = 0; i < sentences.length; i += 2) out.push(sentences.slice(i, i + 2).join(' '));
+      return out;
+    })
+    .filter(Boolean);
+
 /**
- * Everything below the buy box: about, care guide, what's in the box, specs
- * and (for plants) the light guide. Server component, no tabs, so all of it is
- * readable and indexable without clicks.
+ * Everything below the buy box: description and care guide on the left,
+ * specifications, box contents and delivery on the right, then reviews and (for
+ * plants) the light guide. Server component; the full text is in the page.
  */
 export default function ProductDetails({ product }) {
   if (!product) return null;
@@ -32,9 +45,10 @@ export default function ProductDetails({ product }) {
   // The short blurb is often the first sentence of the long description: avoid repeating it.
   const blurb = (product.knowAboutProduct || '').trim();
   const longDesc = (product.description || '').trim();
-  const aboutParagraphs = longDesc && blurb && longDesc.startsWith(blurb.slice(0, 60))
+  const aboutText = longDesc && blurb && longDesc.startsWith(blurb.slice(0, 60))
     ? [longDesc]
     : [blurb, longDesc].filter(Boolean);
+  const [lead, ...more] = aboutText.flatMap(toParagraphs);
 
   const specs = [
     ['Category', product.category],
@@ -48,58 +62,93 @@ export default function ProductDetails({ product }) {
   return (
     <section className="pdp-details" aria-labelledby="pdp-details-title">
       <h2 id="pdp-details-title" className="pdp-details-title">
-        Getting to know your {product.name}
+        Product details
       </h2>
 
       <div className="pdp-details-grid">
-        <div className="pdp-card pdp-card--about">
-          <h3>About this {isPlant ? 'plant' : 'product'}</h3>
-          {aboutParagraphs.map((text) => (
-            <p key={text.slice(0, 24)}>{text}</p>
-          ))}
+        <div className="pdp-col">
+          {lead && (
+            <div className="pdp-card pdp-card--about">
+              <h3>About this {isPlant ? 'plant' : 'product'}</h3>
+              <p>{lead}</p>
+              {more.length > 0 && (
+                <details className="pdp-more">
+                  <summary>Read full description</summary>
+                  {more.map((text, i) => (
+                    <p key={i}>{text}</p>
+                  ))}
+                </details>
+              )}
+            </div>
+          )}
 
+          {care.length > 0 && (
+            <div className="pdp-card pdp-card--care">
+              <h3>Care guide</h3>
+              <ul className="pdp-care">
+                {care.map((row, i) => {
+                  const Icon = CARE_ICONS[row.key] || Leaf;
+                  return (
+                    <li key={i} className={row.label ? undefined : 'is-note'}>
+                      <span className="pdp-care-icon"><Icon size={18} aria-hidden="true" /></span>
+                      <div>
+                        {row.label && <strong>{row.label}</strong>}
+                        <span>{row.value}</span>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          )}
+        </div>
+
+        <div className="pdp-col">
           {specs.length > 0 && (
-            <dl className="pdp-specs">
-              {specs.map(([k, v]) => (
-                <div key={k}>
-                  <dt>{k}</dt>
-                  <dd>{v}</dd>
-                </div>
-              ))}
-            </dl>
+            <div className="pdp-card">
+              <h3>Specifications</h3>
+              <dl className="pdp-specs">
+                {specs.map(([k, v]) => (
+                  <div key={k}>
+                    <dt>{k}</dt>
+                    <dd>{v}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
           )}
 
           {box.length > 0 && (
-            <>
-              <h4>What&apos;s in the box</h4>
+            <div className="pdp-card">
+              <h3>What&apos;s in the box</h3>
               <ul className="pdp-box">
                 {box.map((item) => (
                   <li key={item}>{item}</li>
                 ))}
               </ul>
-            </>
+            </div>
           )}
-        </div>
 
-        {care.length > 0 && (
-          <div className="pdp-card pdp-card--care">
-            <h3>Care guide</h3>
-            <ul className="pdp-care">
-              {care.map((row, i) => {
-                const Icon = CARE_ICONS[row.key] || Leaf;
-                return (
-                  <li key={i}>
-                    <span className="pdp-care-icon"><Icon size={18} aria-hidden="true" /></span>
-                    <div>
-                      {row.label && <strong>{row.label}</strong>}
-                      <span>{row.value}</span>
-                    </div>
-                  </li>
-                );
-              })}
+          <div className="pdp-card">
+            <h3>Delivery and returns</h3>
+            <ul className="pdp-delivery">
+              <li>
+                <Truck size={18} aria-hidden="true" />
+                <span>
+                  Free shipping across India. Metro cities 3 to 4 business days, state capitals 4 to 5, other
+                  cities 5 to 7, remote areas 7 to 10. <Link href="/shipping-policies">Shipping policy</Link>
+                </span>
+              </li>
+              <li>
+                <RotateCcw size={18} aria-hidden="true" />
+                <span>
+                  Returns and refunds can be requested within 7 days of delivery. Record an unboxing video in
+                  case of damage. <Link href="/cancellation-refund">Refund policy</Link>
+                </span>
+              </li>
             </ul>
           </div>
-        )}
+        </div>
       </div>
 
       {summary && (

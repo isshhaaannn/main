@@ -23,12 +23,14 @@ $grey-dark: #374151;
     position: relative;
     margin-bottom: 0;
     background-color: $dark-green;
-    background-image: linear-gradient(135deg, #073b22 0%, #0d4a2b 60%, #145a36 100%);
+    background-image: var(--hero, linear-gradient(135deg, #073b22 0%, #0d4a2b 60%, #145a36 100%));
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
     aspect-ratio: 16 / 9;
-    overflow: hidden;
+    // clip, not hidden: hidden makes this box a scroll container and the
+    // sticky title inside it can never stick
+    overflow: clip;
     display: flex;
     align-items: flex-end;
 
@@ -57,6 +59,7 @@ $grey-dark: #374151;
 
     @media (max-width: 768px) {
       aspect-ratio: 69 / 53;
+      background-image: var(--hero-mobile, linear-gradient(135deg, #073b22 0%, #0d4a2b 60%, #145a36 100%));
     }
 
     img {
@@ -73,20 +76,24 @@ $grey-dark: #374151;
     .header-content {
       max-width: 1500px;
       width: 100%;
-      margin: 0 auto;
-      padding: 2rem 2rem;
+      // floats 30px above the bottom of the screen, then comes to rest
+      // 30px above the bottom of the hero once that scrolls into view
+      margin: 0 auto 30px;
+      padding: 0 2rem;
       position: sticky;
-      bottom: 10%;
+      bottom: 30px;
       z-index: 1;
 
       @media (max-width: 768px) {
-        padding: 1.5rem 1.5rem;
-        top: clamp(64px, 16vh, 140px);
+        padding: 0 1.5rem;
       }
 
       @media (max-width: 400px) {
-        padding: 1rem 1rem;
-        top: clamp(56px, 12vh, 120px);
+        padding: 0 1rem;
+      }
+
+      > :last-child {
+        margin-bottom: 0;
       }
 
       .category-icon {
@@ -330,7 +337,9 @@ $grey-dark: #374151;
     z-index: 990;
     overflow-y: auto;
     transform: translateX(-100%);
-    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    // closed means hidden: not focusable, and its contents loading cannot shift the page
+    visibility: hidden;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 0.3s;
 
     // On mobile, hide by default until toggled open
     @media (max-width: 768px) {
@@ -349,6 +358,8 @@ $grey-dark: #374151;
 
     &.show {
       transform: translateX(0);
+      visibility: visible;
+      transition-delay: 0s;
     }
 
     @media (max-width: 400px) {
@@ -1176,13 +1187,37 @@ $grey-dark: #374151;
     aspect-ratio: 1;
     overflow: hidden;
     background: linear-gradient(135deg, rgba($teal, 0.02) 0%, rgba($accent-primary, 0.01) 100%);
+    transition: transform 0.4s ease-out;
+
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      &:hover {
+        transform: scale(1.05) rotate(1deg);
+      }
+    }
 
     .product-image {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.3s ease;
+      transition: transform 0.3s ease, opacity 0.25s ease;
       border-radius: 10px;
+    }
+
+    // second photo: sits on top, shown on hover once decoded
+    .product-image--alt {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 2;
+      opacity: 0;
+
+      + .img-shimmer {
+        display: none;
+      }
+    }
+
+    &:hover .product-image--alt[data-ready] {
+      opacity: 1;
     }
 
     .product-image-placeholder {
@@ -1236,15 +1271,30 @@ $grey-dark: #374151;
       text-transform: uppercase;
       letter-spacing: 0.5px;
       box-shadow: 0 2px 8px rgba($teal, 0.3);
-      animation: pulse-badge 2s ease-in-out infinite;
     }
 
-    @keyframes pulse-badge {
-      0%, 100% {
-        box-shadow: 0 2px 8px rgba($teal, 0.3);
+    // a product can be both: put the second label under the first
+    .featured-badge ~ .new-arrivals-badge {
+      top: 3.25rem;
+    }
+
+    // phone cards are ~140px wide with a 48px heart: smaller labels that wrap
+    // to two lines instead of running underneath it
+    @media (max-width: 768px) {
+      .featured-badge,
+      .new-arrivals-badge {
+        top: 0.5rem;
+        left: 0.5rem;
+        max-width: calc(100% - 4.5rem);
+        padding: 0.25rem 0.4rem;
+        border-radius: 10px;
+        font-size: 0.6rem;
+        line-height: 1.25;
+        letter-spacing: 0.02em;
       }
-      50% {
-        box-shadow: 0 2px 12px rgba($teal, 0.5);
+
+      .featured-badge ~ .new-arrivals-badge {
+        top: 2rem;
       }
     }
 
@@ -1720,45 +1770,29 @@ $grey-dark: #374151;
   }
 }
 
-// Search Results Header
-.search-header {
-  background-image: linear-gradient(135deg, rgba($dark-green, 0.35) 0%, rgba($dark-green, 0.1) 100%), var(--search-hero-desktop, none);
+// Search Results Header: a short band, so results start on the first screen
+.products-page .products-header.search-header {
+  aspect-ratio: auto;
+  min-height: 220px;
+  background-image: linear-gradient(135deg, rgba($dark-green, 0.6) 0%, rgba($dark-green, 0.2) 100%), var(--search-hero-desktop, none);
 
   @media (max-width: 768px) {
-    background-image: linear-gradient(135deg, rgba($dark-green, 0.35) 0%, rgba($dark-green, 0.1) 100%), var(--search-hero-mobile, var(--search-hero-desktop, none));
+    min-height: 170px;
+    background-image: linear-gradient(135deg, rgba($dark-green, 0.6) 0%, rgba($dark-green, 0.2) 100%), var(--search-hero-mobile, none);
   }
 
   .header-content {
-    .search-icon-large {
-      margin-bottom: 1.5rem;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 100px;
-      height: 100px;
-      background: rgba($white, 0.1);
-      border-radius: 50%;
-      animation: float 3s ease-in-out infinite, pulse 2s ease-in-out infinite;
+    position: static;
+    margin-bottom: 1.5rem;
 
-      svg {
-        color: $white;
-        filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.3));
-      }
-
-      @media (max-width: 768px) {
-        width: 80px;
-        height: 80px;
-      }
+    h1 {
+      font-size: clamp(1.7rem, 3vw, 2.5rem);
+      overflow-wrap: anywhere;
     }
-  }
-}
 
-@keyframes pulse {
-  0%, 100% {
-    box-shadow: 0 0 0 0 rgba($white, 0.4);
-  }
-  50% {
-    box-shadow: 0 0 0 15px rgba($white, 0);
+    p {
+      font-size: 1.05rem;
+    }
   }
 }
 
@@ -1933,13 +1967,6 @@ $grey-dark: #374151;
   background: $dark-green !important;
   color: $yellow !important;
   letter-spacing: 0.06em;
-  box-shadow: 0 0 0 0 rgba($yellow, 0.55);
-  animation: vvRibbon 2.6s ease-in-out infinite;
-}
-
-@keyframes vvRibbon {
-  0%, 100% { box-shadow: 0 0 0 0 rgba($yellow, 0.5); }
-  50% { box-shadow: 0 0 0 6px rgba($yellow, 0); }
 }
 
 .card-care-tags {
@@ -1959,29 +1986,13 @@ $grey-dark: #374151;
   font-size: 0.7rem;
   font-weight: 600;
   color: #fff;
-  animation: vvTagGlow 2.4s ease-in-out infinite;
 
   &--pet {
     background: rgba($teal, 0.92);
-    --glow: #{rgba($teal, 0.6)};
   }
 
   &--low {
     background: rgba($dark-green, 0.9);
-    --glow: #{rgba($dark-green, 0.6)};
-    animation-delay: 1.2s;
-  }
-}
-
-@keyframes vvTagGlow {
-  0%, 100% { box-shadow: 0 0 0 0 transparent; }
-  50% { box-shadow: 0 0 10px 0 var(--glow); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .featured-badge.offer-ribbon,
-  .card-care-tag {
-    animation: none;
   }
 }
 
@@ -2111,7 +2122,7 @@ html .product-list-card {
 
     .product-image {
       border-radius: 0;
-      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
     }
   }
 
@@ -2178,5 +2189,125 @@ html .product-list-card {
     width: auto;
     padding: 0 1rem;
     border-radius: 999px;
+  }
+}
+
+// ============================================
+// Listing pages: filters stay beside the products on desktop (three to a row);
+// phones and narrow windows keep the slide-in panel.
+// ============================================
+.products-page .main-products-container.has-filters {
+  scroll-margin-top: 110px; // pagination returns to the first row, under the header
+}
+
+.products-page .filter-links {
+  list-style: none;
+  display: grid;
+  gap: 0.15rem;
+
+  a {
+    display: block;
+    padding: 0.45rem 0.6rem;
+    border-radius: 8px;
+    color: $dark-green;
+    font-size: 0.92rem;
+
+    &:hover {
+      background: rgba($teal, 0.1);
+    }
+
+    &[aria-current='page'] {
+      background: $dark-green;
+      color: $white;
+    }
+  }
+}
+
+.products-page .grid-sentinel {
+  height: 1px;
+}
+
+// a filter is applying: keep the old cards, slightly faded
+.products-page .grid-busy {
+  opacity: 0.55;
+  transition: opacity 0.2s ease;
+}
+
+@media (min-width: 1024px) {
+  .products-page .main-products-container.has-filters {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+
+    > .filters-backdrop {
+      display: none;
+    }
+
+    > .filters-sidebar {
+      position: sticky;
+      top: 110px;
+      width: auto;
+      height: auto;
+      max-height: calc(100vh - 126px);
+      padding: 1.25rem;
+      border-right: 0;
+      border-radius: 16px;
+      overscroll-behavior: contain;
+      transform: none;
+      visibility: visible;
+      transition: none;
+      z-index: 1;
+    }
+
+    .filters-sidebar .filters-header .toggle-filters-mobile,
+    .products-toolbar .toolbar-left .mobile-filter-toggle {
+      display: none;
+    }
+
+    .products-main {
+      min-width: 0;
+    }
+
+    .products-main .products-toolbar {
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .products-main .products-grid.grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+  }
+}
+
+// the site-wide 44px touch-target rule stretches checkboxes; the whole row is the target here
+.products-page .filters-sidebar input[type="checkbox"] {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+}
+
+.products-page .filters-sidebar .category-item,
+.products-page .filters-sidebar .checkbox-label {
+  min-height: 44px;
+}
+
+// below the desktop sidebar breakpoint the filters are a panel over the whole screen,
+// above the header and breadcrumbs, so its title and close button stay reachable
+@media (max-width: 1023px) {
+  .products-page .main-products-container.has-filters > .filters-backdrop {
+    top: 0;
+    z-index: 2990;
+  }
+
+  .products-page .main-products-container.has-filters > .filters-sidebar {
+    top: 0;
+    height: 100vh;
+    height: 100dvh;
+    z-index: 3000;
   }
 }

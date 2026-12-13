@@ -231,7 +231,6 @@ export default function PlantDoctor() {
       <section className="pd-hero">
         <div className="pd-hero__glow" aria-hidden="true" />
         <div className="pd-hero__copy">
-          <p className="pd-eyebrow">Expert Plant Care Solutions</p>
           <h1>
             Meet <span>Dr. Vriksh</span>
           </h1>
@@ -255,7 +254,7 @@ export default function PlantDoctor() {
           </ul>
 
           <div className="pd-hero__actions">
-            <button type="button" className="pd-btn pd-btn--stone breathe" onClick={scrollToBooking}>
+            <button type="button" className="pd-btn pd-btn--stone" onClick={scrollToBooking}>
               Book Your Consultation Now
             </button>
             <a
@@ -291,7 +290,6 @@ export default function PlantDoctor() {
       {/* ---- Why ---- */}
       <section className="pd-section">
         <header className="pd-head reveal">
-          <p className="pd-eyebrow">Discover what sets our service apart from the rest</p>
           <h2>Why Choose Dr. Vriksh?</h2>
         </header>
         <ul className="pd-features">
@@ -308,30 +306,39 @@ export default function PlantDoctor() {
       {/* ---- What a session covers ---- */}
       <section className="pd-covers reveal">
         <div className="pd-covers__image">
-          <Image src="/PlantDoctorDesktop/(3).webp" alt="" fill sizes="(max-width: 900px) 90vw, 520px" />
+          <Image
+            src="/PlantDoctorDesktop/covers-photo.webp"
+            alt="A plant owner photographing a calathea for the consultation"
+            fill
+            sizes="(max-width: 820px) 92vw, 540px"
+          />
         </div>
         <div className="pd-covers__copy">
-          <p className="pd-eyebrow">₹{PRICE} for {MINUTES} mins</p>
-          <h2>What Dr. Vriksh covers in {MINUTES} mins</h2>
+          <h2>What Dr. Vriksh covers in {MINUTES}&nbsp;mins</h2>
           <ul>
             {COVERS.map((c) => (
               <li key={c}><Check size={18} aria-hidden="true" /> {c}</li>
             ))}
           </ul>
+          <div className="pd-covers__cta">
+            <p><strong>₹{PRICE}</strong> for {MINUTES} mins</p>
+            <button type="button" className="pd-btn pd-btn--stone" onClick={scrollToBooking}>
+              Book a slot
+            </button>
+          </div>
         </div>
       </section>
 
       {/* ---- How it works ---- */}
       <section className="pd-section">
         <header className="pd-head reveal">
-          <p className="pd-eyebrow">Simple steps to plant wellness</p>
           <h2>How It Works</h2>
         </header>
         <ol className="pd-steps">
           {STEPS.map(({ icon: Icon, title, text }, i) => (
             <li key={title} className="pd-step reveal" style={{ "--reveal-delay": `${i * 0.08}s` }}>
               <span className="pd-step__num">{i + 1}</span>
-              <Icon size={22} aria-hidden="true" className="pd-step__icon" />
+              <span className="pd-feature__icon"><Icon size={22} aria-hidden="true" /></span>
               <h3>{title}</h3>
               <p>{text}</p>
             </li>
@@ -342,48 +349,10 @@ export default function PlantDoctor() {
       {/* ---- Booking ---- */}
       <section className="pd-book" id="book" aria-labelledby="pd-book-title">
         <form className="pd-form" onSubmit={book}>
-          <p className="pd-eyebrow">Book a slot</p>
           <h2 id="pd-book-title">Schedule Your Consultation</h2>
           <p className="pd-form__lead">Ready to give your plants the expert care they deserve? Book your appointment now!</p>
 
-          <div className="pd-row">
-            <label className="pd-field">
-              <span>Your Name</span>
-              <input value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" placeholder="Full name" required />
-            </label>
-            <label className="pd-field">
-              <span>Email{ONLINE_PAYMENTS_ENABLED ? "" : " (optional)"}</span>
-              <input
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                type="email"
-                autoComplete="email"
-                placeholder="you@example.com"
-                required={ONLINE_PAYMENTS_ENABLED}
-              />
-            </label>
-          </div>
-
-          <label className="pd-field">
-            <span>Phone (optional)</span>
-            <input value={phone} onChange={(e) => setPhone(e.target.value)} type="tel" autoComplete="tel" inputMode="tel" placeholder="Mobile number" />
-          </label>
-
-          <label className="pd-field">
-            <span>Which plant? (optional)</span>
-            <input value={plant} onChange={(e) => setPlant(e.target.value)} placeholder="e.g. Monstera, money plant" />
-          </label>
-
-          <label className="pd-field">
-            <span>What is happening? (optional)</span>
-            <textarea
-              value={problem}
-              onChange={(e) => setProblem(e.target.value)}
-              rows={3}
-              placeholder="Yellow leaves, drooping, pests, new plant advice…"
-            />
-          </label>
-
+          <h3 className="pd-form__step"><span>1</span> Pick a slot</h3>
           <fieldset className="pd-choices">
             <legend>Preferred Date</legend>
             <div className="pd-chips">
@@ -421,10 +390,48 @@ export default function PlantDoctor() {
               ))}
             </div>
           </fieldset>
+
+          <h3 className="pd-form__step"><span>2</span> Your details</h3>
+          <div className="pd-row">
+            <label className="pd-field">
+              <span>Your Name</span>
+              <input value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" placeholder="Full name" required />
+            </label>
+            <label className="pd-field">
+              <span>Email{ONLINE_PAYMENTS_ENABLED ? "" : " (optional)"}</span>
+              <input
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                type="email"
+                autoComplete="email"
+                placeholder="you@example.com"
+                required={ONLINE_PAYMENTS_ENABLED}
+              />
+            </label>
+          </div>
+
+          <label className="pd-field">
+            <span>Phone (optional)</span>
+            <input value={phone} onChange={(e) => setPhone(e.target.value)} type="tel" autoComplete="tel" inputMode="tel" placeholder="Mobile number" />
+          </label>
+
+          <label className="pd-field">
+            <span>Which plant? (optional)</span>
+            <input value={plant} onChange={(e) => setPlant(e.target.value)} placeholder="e.g. Monstera, money plant" />
+          </label>
+
+          <label className="pd-field">
+            <span>What is happening? (optional)</span>
+            <textarea
+              value={problem}
+              onChange={(e) => setProblem(e.target.value)}
+              rows={3}
+              placeholder="Yellow leaves, drooping, pests, new plant advice…"
+            />
+          </label>
         </form>
 
         <aside className="pd-ticket" aria-label="Booking summary">
-          <p className="pd-eyebrow">Your session</p>
           <h3>Dr. Vriksh consultation</h3>
           <dl>
             <div><dt>Length</dt><dd>{MINUTES}-min video call</dd></div>
@@ -455,13 +462,17 @@ export default function PlantDoctor() {
               </p>
             </>
           )}
+          <ul className="pd-ticket__trust">
+            <li><Video size={17} aria-hidden="true" /> Video call with a certified horticulturist</li>
+            <li><CalendarDays size={17} aria-hidden="true" /> Free rescheduling up to 24 hours before</li>
+            <li><IndianRupee size={17} aria-hidden="true" /> Full refund within 48 hours of booking</li>
+          </ul>
         </aside>
       </section>
 
       {/* ---- FAQ ---- */}
       <section className="pd-section pd-faq">
         <header className="pd-head reveal">
-          <p className="pd-eyebrow">Everything you need to know about Dr. Vriksh</p>
           <h2>Frequently Asked Questions</h2>
         </header>
         <div className="pd-faq__list">

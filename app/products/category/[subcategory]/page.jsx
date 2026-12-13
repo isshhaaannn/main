@@ -1,18 +1,19 @@
 'use client';
 
-import { useState, useEffect, useLayoutEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useParams } from 'next/navigation';
 import Breadcrumbs from '@/components/general/Breadcrumbs';
-import { getProducts } from '@/lib/productHelpers';
+import { getProducts, getPriceRange } from '@/lib/productHelpers';
 import { ChevronDown, X, Grid, List, Search } from 'lucide-react';
 import TheLoader from '@/components/general/TheLoader';
-import ProductListCard from '@/components/products/ProductListCard';
+import ProductGrid, { PAGE_SIZE } from '@/components/products/ProductGrid';
 import WhyChooseUs from "@/components/products/WhyChooseUs";
 import '@/styles/products.scss';
 
 export default function SubcategoryPage() {
   const params = useParams();
-  const subcategory = params.subcategory?.replace(/-/g, ' ') || '';
+  const slug = params.subcategory || '';
+  const subcategory = slug.replace(/-/g, ' '); // for display; queries match on the slug
   
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -24,29 +25,29 @@ export default function SubcategoryPage() {
   const [totalPages, setTotalPages] = useState(1);
   const [totalProducts, setTotalProducts] = useState(0);
   const [searchQuery, setSearchQuery] = useState('');
-  const productsPerPage = 12;
+  const [showFilters, setShowFilters] = useState(false);
+  const [inStockOnly, setInStockOnly] = useState(false);
+  const [maxPossiblePrice, setMaxPossiblePrice] = useState(10000);
+  const [maxPrice, setMaxPrice] = useState(null); // null: no price limit chosen
+
+  useEffect(() => {
+    getPriceRange(null, slug).then((range) => setMaxPossiblePrice(range.max));
+  }, [slug]);
 
   useEffect(() => {
     fetchProducts();
-  }, [subcategory, sortBy, sortOrder, currentPage, searchQuery]);
-
-  // Scroll to top on page change
-  useLayoutEffect(() => {
-    if (currentPage > 1) {
-      document.documentElement.scrollTop = 0;
-      document.body.scrollTop = 0;
-      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-    }
-  }, [currentPage]);
+  }, [slug, sortBy, sortOrder, currentPage, searchQuery, inStockOnly, maxPrice]);
 
   const fetchProducts = async () => {
     setLoading(true);
     const result = await getProducts({
-      subcategory: subcategory,
+      subcategory: slug,
       sortBy,
       sortOrder,
       page: currentPage,
-      limit: productsPerPage,
+      limit: PAGE_SIZE,
+      maxPrice,
+      inStock: inStockOnly ? true : null,
       searchQuery: searchQuery.trim() || null,
     });
 
@@ -85,6 +86,13 @@ export default function SubcategoryPage() {
     return labels[sortBy] || 'Sort By';
   };
 
+  const activeFilters = (maxPrice !== null) + inStockOnly;
+  const clearFilters = () => {
+    setMaxPrice(null);
+    setInStockOnly(false);
+    setCurrentPage(1);
+  };
+
   return (
     <>
       <div className="products-page">
@@ -110,14 +118,81 @@ export default function SubcategoryPage() {
           </div>
         </div>
 
-        <div className="main-products-container">
+        <div className="main-products-container has-filters">
+          {showFilters && <div className="filters-backdrop" onClick={() => setShowFilters(false)} />}
+
+          <aside className={`filters-sidebar ${showFilters ? 'show' : 'hide'}`}>
+            <div className="filters-header">
+              <h3>
+                <img src="/icons/hamMenu.webp" alt="" width={16} height={16} />
+                Filters
+              </h3>
+              <button type="button" className="toggle-filters-mobile" onClick={() => setShowFilters(false)} aria-label="Close filters">
+                <X size={20} />
+              </button>
+            </div>
+
+            {activeFilters > 0 && (
+              <div className="active-filters">
+                <div className="active-filters-header">
+                  <span>{activeFilters} active filter{activeFilters > 1 ? 's' : ''}</span>
+                  <button type="button" onClick={clearFilters} className="clear-all">
+                    Clear all
+                  </button>
+                </div>
+              </div>
+            )}
+
+            <div className="filter-section">
+              <h4>Price</h4>
+              <input
+                type="range"
+                min="0"
+                max={maxPossiblePrice}
+                value={maxPrice ?? maxPossiblePrice}
+                onChange={(e) => {
+                  const value = Number(e.target.value);
+                  setMaxPrice(value >= maxPossiblePrice ? null : value);
+                  setCurrentPage(1);
+                }}
+                className="price-slider"
+                aria-label="Highest price"
+              />
+              <div className="price-range-display">Up to ₹{maxPrice ?? maxPossiblePrice}</div>
+            </div>
+
+            <div className="filter-section">
+              <h4>Availability</h4>
+              <label className="checkbox-label">
+                <input
+                  type="checkbox"
+                  checked={inStockOnly}
+                  onChange={(e) => {
+                    setInStockOnly(e.target.checked);
+                    setCurrentPage(1);
+                  }}
+                />
+                <span>In Stock Only</span>
+              </label>
+            </div>
+          </aside>
+
           {/* Main Content */}
-          <main className="products-main" style={{ maxWidth: '100%', margin: '0 auto' }}>
+          <main className="products-main">
             {/* Toolbar */}
             <div className="products-toolbar">
               <div className="toolbar-left">
+                <button type="button" className="mobile-filter-toggle" onClick={() => setShowFilters(true)}>
+                  <img src="/icons/hamMenu.webp" alt="" width={18} height={18} />
+                  Filters {activeFilters > 0 && `(${activeFilters})`}
+                </button>
                 <p className="results-count">
-                  Showing <strong>{products.length}</strong> of <strong>{totalProducts}</strong> products
+                  {totalProducts > 0 && (
+                    <>
+                      Showing <strong>{(currentPage - 1) * PAGE_SIZE + 1}–{(currentPage - 1) * PAGE_SIZE + products.length}</strong> of{' '}
+                      <strong>{totalProducts}</strong> products
+                    </>
+                  )}
                 </p>
               </div>
               
@@ -202,74 +277,20 @@ export default function SubcategoryPage() {
             </div>
 
             {/* Products Grid/List */}
-            {loading ? (
+            {products.length > 0 ? (
+              <div className={loading ? 'grid-busy' : undefined}>
+                <ProductGrid
+                  products={products}
+                  viewMode={viewMode}
+                  page={currentPage}
+                  totalPages={totalPages}
+                  onPageChange={setCurrentPage}
+                />
+              </div>
+            ) : loading ? (
               <div className="products-loading">
                 <TheLoader />
               </div>
-            ) : products.length > 0 ? (
-              <>
-                <div className={`products-grid ${viewMode}`}>
-                  {products.map((product) => (
-                    <ProductListCard key={product.id} product={product} viewMode={viewMode} />
-                  ))}
-                </div>
-
-                {/* Pagination */}
-                {totalPages > 1 && (
-                  <div className="pagination">
-                    <button
-                      onClick={() => {
-                        setCurrentPage(prev => Math.max(1, prev - 1));
-                        window.scrollTo({ top: 0, behavior: 'smooth' });
-                      }}
-                      disabled={currentPage === 1}
-                      className="pagination-button"
-                    >
-                      ‹ Previous
-                    </button>
-                    
-                    <div className="page-numbers">
-                      {[...Array(totalPages)].map((_, index) => {
-                        const page = index + 1;
-                        if (
-                          page === 1 ||
-                          page === totalPages ||
-                          (page >= currentPage - 1 && page <= currentPage + 1)
-                        ) {
-                          return (
-                            <button
-                              key={page}
-                              onClick={() => {
-                                setCurrentPage(page);
-                                window.scrollTo({ top: 0, behavior: 'smooth' });
-                              }}
-                              className={currentPage === page ? 'active' : ''}
-                            aria-current={currentPage === page ? 'page' : undefined}
-                            aria-label={`Page ${page}`}
-                            >
-                              {page}
-                            </button>
-                          );
-                        } else if (page === currentPage - 2 || page === currentPage + 2) {
-                          return <span key={page}>...</span>;
-                        }
-                        return null;
-                      })}
-                    </div>
-
-                    <button
-                      onClick={() => {
-                          window.scrollTo({ top: 0, behavior: 'smooth' });
-                          setCurrentPage(prev => Math.min(totalPages, prev + 1));
-                      }}
-                      disabled={currentPage === totalPages}
-                      className="pagination-button"
-                    >
-                      Next ›
-                    </button>
-                  </div>
-                )}
-              </>
             ) : (
               <div className="no-products">
                 <p>No products found in this category.</p>
@@ -278,9 +299,9 @@ export default function SubcategoryPage() {
                 </a>
               </div>
             )}
-            <WhyChooseUs />
           </main>
         </div>
+        <WhyChooseUs />
       </div>
     </>
   );

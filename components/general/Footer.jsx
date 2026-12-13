@@ -208,6 +208,7 @@ export default function Footer() {
         transition={{ duration: 0.6, delay: 0.4 }}
       >
         <p>© {new Date().getFullYear()} Vriksh Valley. All rights reserved.</p>
+        <p>Run and managed by Vryks Studios</p>
       </motion.div>
     </footer>
   );

@@ -189,37 +189,55 @@
   }
 }
 
+// The box keeps this height while loading; Instagram's own measurement
+// replaces it once the post has painted.
 .ig-embed {
+  position: relative;
+  height: 640px;
   border-radius: 20px;
   overflow: hidden;
-  min-height: 520px; // reserve space so the card never collapses while Instagram loads
+  background: #fff;
 
-  // Instagram's own embed styles: let it fill the card
-  .instagram-media,
   iframe {
-    width: 100% !important;
-    min-width: 0 !important;
-    max-width: 100% !important;
-    margin: 0 !important;
-    border: 0 !important;
-    border-radius: 18px !important;
-    box-shadow: none !important;
-  }
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    opacity: 0;
+    transition: opacity 0.3s ease;
 
-  // Shown before the embed script loads (or if it is blocked)
-  blockquote.instagram-media:not(iframe) {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 420px;
-    padding: 1.5rem;
-    background: linear-gradient(160deg, rgba($teal, 0.12), rgba($dark-green, 0.06));
-
-    a {
-      font-weight: 700;
-      color: $dark-green;
-      text-decoration: underline;
-      text-underline-offset: 3px;
+    &.is-loaded {
+      opacity: 1;
     }
   }
+}
+
+.ig-embed__placeholder {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: $dark-green;
+}
+
+.ig-embed__head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.9rem 1rem;
+  font-weight: 700;
+}
+
+.ig-embed__photo {
+  position: relative;
+  flex: 1;
+  background: rgba($teal, 0.08);
+}
+
+.ig-embed__foot {
+  padding: 1rem;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }

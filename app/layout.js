@@ -1,10 +1,8 @@
-import Script from "next/script";
 import "../styles/globals.scss";
 import "../styles/initialLoader.scss";
 import Providers from "./providers";
 import AutoLogoutProvider from "@/components/general/AutoLogoutProvider";
 import InitialLoader from "@/components/general/InitialLoader";
-import TheLoader from "@/components/general/TheLoader";
 import GlobalCartModal from "@/components/cart/GlobalCartModal";
 import ToastContainer from "@/components/general/ToastContainer";
 import ScrollToTop from "@/components/general/ScrollToTop";
@@ -12,6 +10,50 @@ import SkipLink from "@/components/general/SkipLink";
 import HomeSidebar from "@/components/general/HomeSidebar";
 import PlantHelpNudge from "@/components/general/PlantHelpNudge";
 import RevealObserver from "@/components/general/RevealObserver";
+
+// Runs before the first paint: decides whether the home intro plays (once per
+// browser session, not with reduced motion) and reports when it has finished.
+const INTRO_SCRIPT = `(function () {
+  var root = document.documentElement, seen = false;
+  try { seen = sessionStorage.getItem('vv-intro-seen') === '1'; } catch (e) {}
+  if (location.pathname !== '/' || seen || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    root.setAttribute('data-skip-intro', '1');
+    return;
+  }
+  root.setAttribute('data-initial-loader', '1');
+  var timer = setTimeout(done, 6000);
+  function ended(e) { if (e.animationName === 'vvIntroOut') done(); }
+  function skip(e) { if (e.type === 'click' || e.key === 'Escape') done(); }
+  function done() {
+    clearTimeout(timer);
+    removeEventListener('animationend', ended, true);
+    removeEventListener('click', skip, true);
+    removeEventListener('keydown', skip, true);
+    root.setAttribute('data-skip-intro', '1');
+    root.removeAttribute('data-initial-loader');
+    try { sessionStorage.setItem('vv-intro-seen', '1'); } catch (e) {}
+    dispatchEvent(new Event('vv:intro-done'));
+  }
+  addEventListener('animationend', ended, true);
+  addEventListener('click', skip, true);
+  addEventListener('keydown', skip, true);
+})();`;
+
+// Photos marked data-fade stay hidden until fully decoded (see CloudImage).
+// Registered before any image is parsed, so it does not wait for React.
+const IMAGE_SCRIPT = `(function () {
+  function show(img) { img.setAttribute('data-ready', ''); }
+  document.addEventListener('load', function (e) {
+    var img = e.target;
+    if (!img || !img.hasAttribute || !img.hasAttribute('data-fade')) return;
+    if (img.decode) img.decode().then(function () { show(img); }, function () { show(img); });
+    else show(img);
+  }, true);
+  document.addEventListener('error', function (e) {
+    var img = e.target;
+    if (img && img.hasAttribute && img.hasAttribute('data-fade')) show(img);
+  }, true);
+})();`;
 
 export const viewport = {
   width: "device-width",
@@ -182,9 +224,14 @@ export default function RootLayout({ children }) {
       crxlauncher=""
     >
       <head suppressHydrationWarning>
+        <script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: IMAGE_SCRIPT }} />
         <meta name="apple-mobile-web-app-title" content="Vriksh Valley" />
+        {/* The two weights every page paints with first */}
+        <link rel="preload" href="/fonts/helvetica/Helvetica.woff2" as="font" type="font/woff2" crossOrigin="" />
+        <link rel="preload" href="/fonts/helvetica/Helvetica-Bold.woff2" as="font" type="font/woff2" crossOrigin="" />
         {/* Product photos come from Cloudinary: open the connection early */}
-        <link rel="preconnect" href="https://res.cloudinary.com" crossOrigin="" />
+        <link rel="preconnect" href="https://res.cloudinary.com" />
         <link rel="dns-prefetch" href="https://res.cloudinary.com" />
         <meta name="theme-color" content="#073b22" />
         <link
@@ -199,9 +246,6 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body>
-        <Script id="vv-skip-intro" strategy="beforeInteractive">
-          {`try{if(sessionStorage.getItem('vv-intro-seen')==='1')document.documentElement.setAttribute('data-skip-intro','1')}catch(e){}`}
-        </Script>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
@@ -223,7 +267,6 @@ export default function RootLayout({ children }) {
           }}
         />
         <InitialLoader />
-        <TheLoader fullscreen showOnRouteChange />
         <Providers>
           <AutoLogoutProvider>
             <GlobalCartModal />
