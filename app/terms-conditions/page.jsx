@@ -5,6 +5,7 @@ import Breadcrumbs from '@/components/general/Breadcrumbs';
 import { setStickyHeaderData } from '@/lib/stickyHeaderStore';
 import { useSplitType } from '@/lib/hooks/useSplitType';
 import '@/styles/pages.scss';
+import { RETURN_RULE, RETURN_REMEDY } from '@/lib/policy';
 
 export default function TermsConditions() {
   const bannerRef = useSplitType('.hero-banner h1', { delay: 0.1, stagger: 0.05, duration: 0.7 });
@@ -74,7 +75,7 @@ export default function TermsConditions() {
 
           <h2>Returns and Replacements</h2>
           <p>
-            Due to the perishable nature of plants, returns are accepted only in cases of transit damage or incorrect delivery. Customers must report such issues within 48 hours of receiving the product with photographic proof. Replacement or store credit will be offered at our discretion.
+            {RETURN_RULE} {RETURN_REMEDY} Details are in our <a href="/cancellation-refund">returns policy</a>.
           </p>
 
           <h2>Intellectual Property</h2>

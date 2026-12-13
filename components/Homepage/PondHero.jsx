@@ -28,7 +28,7 @@ const PADS = [
 
 const PROMISES = [
   { icon: Truck, title: 'Free shipping', text: 'Across India' },
-  { icon: RotateCcw, title: 'Easy returns', text: 'Within 7 days' },
+  { icon: RotateCcw, title: 'Arrives damaged?', text: 'Report it in 48 hours' },
   { icon: ShieldCheck, title: 'Healthy plants', text: 'Checked before dispatch' },
   { icon: Leaf, title: 'Eco packaging', text: 'Sustainable planters' },
 ];
@@ -109,7 +109,7 @@ export default function PondHero() {
           <Link prefetch={false} href="/products" className="heroButton heroButton--primary">
             Shop Now <ArrowRight size={18} aria-hidden="true" />
           </Link>
-          <Link href="/plant-doctor" className="heroButton">
+          <Link href="#featured" className="heroButton">
             <Sparkles size={18} aria-hidden="true" /> Get Personalised Picks
           </Link>
         </div>

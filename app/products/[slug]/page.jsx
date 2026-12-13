@@ -1,8 +1,10 @@
 import { cache } from 'react';
 import { breadcrumbData, jsonLd as toJsonLd } from "@/lib/jsonLd";
 import { notFound } from 'next/navigation';
-import { getProductBySlug } from '@/lib/services/productService';
+import { readProductBySlug } from '@/lib/server/productStore';
 import { getCards } from '@/lib/server/catalogue';
+import { loadOffers } from '@/lib/server/offersStore';
+import { COUNTRY_OF_ORIGIN } from '@/lib/policy';
 import ProductPage from '@/components/products/ProductPage';
 import ProductDetails from '@/components/products/ProductDetails';
 import RelatedProducts from '@/components/products/RelatedProducts';
@@ -20,14 +22,10 @@ export async function generateStaticParams() {
 
 const SITE = 'https://www.vrikshvalley.com';
 
-// One Firestore read per request, shared by generateMetadata and the page.
-const loadProduct = cache(async (slug) => {
-  const { data: product, error } = await getProductBySlug(slug);
-  // A database hiccup must not be cached as "not found": failing keeps the last good page.
-  if (error && error.message !== 'Product not found') throw error;
-  // Firestore data must be plain JSON before it is handed to client components.
-  return product ? JSON.parse(JSON.stringify(product)) : null;
-});
+// One Firestore read per request, shared by generateMetadata and the page. A
+// database hiccup throws, so it is never cached as "not found" and the last good
+// page stays up.
+const loadProduct = cache(readProductBySlug);
 
 const firstImage = (p) => {
   const img = p?.images?.[0];
@@ -74,6 +72,7 @@ export default async function ProductDetailPage({ params }) {
     .slice(0, 8);
 
   const stock = Number(product.stock ?? product.quantity ?? 0);
+  await loadOffers();
   const { price: salePrice, offer } = priceWithOffer(product);
   const summary = getReviewSummary(slug);
   const jsonLd = {
@@ -88,6 +87,7 @@ export default async function ProductDetailPage({ params }) {
     ...(product.priceOnCustomization
       ? {}
       : {
+          countryOfOrigin: { '@type': 'Country', name: COUNTRY_OF_ORIGIN },
           offers: {
             '@type': 'Offer',
             priceCurrency: 'INR',

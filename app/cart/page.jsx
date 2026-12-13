@@ -14,6 +14,7 @@ import WhatsAppGlyph from "@/components/general/WhatsAppGlyph";
 import OfferCountdown from "@/components/general/OfferCountdown";
 import { useCartLines, formatINR } from "@/lib/hooks/useCartLines";
 import "@/styles/cart.scss";
+import { RETURN_SHORT } from '@/lib/policy';
 
 /**
  * Cart page: item rows on the left and a sticky order summary on the right (a
@@ -155,7 +156,7 @@ export default function CartPage() {
                   <li><Truck size={18} aria-hidden="true" /> Free shipping, 3 to 10 business days across India</li>
                   <li>
                     <RotateCcw size={18} aria-hidden="true" />
-                    <span><Link href="/cancellation-refund">Returns</Link> within 7 days of delivery</span>
+                    <span>{RETURN_SHORT}. <Link href="/cancellation-refund">Returns policy</Link></span>
                   </li>
                   <li><MessageCircle size={18} aria-hidden="true" /> Order and get help on WhatsApp</li>
                   <li><Sprout size={18} aria-hidden="true" /> Checked before it leaves us</li>

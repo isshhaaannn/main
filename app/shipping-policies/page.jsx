@@ -87,7 +87,7 @@ export default function ShippingPolicies() {
             <li>Our delivery partners will call before delivery</li>
             <li>Please ensure someone is available to receive the order</li>
             <li>Inspect the package before accepting delivery</li>
-            <li>Report any visible damage immediately</li>
+            <li>If anything arrives damaged, send us your unboxing video on WhatsApp within 48 hours (<a href="/cancellation-refund">returns policy</a>)</li>
           </ul>
 
           <h3>Non-Delivery Scenarios</h3>

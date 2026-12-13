@@ -17,6 +17,7 @@ import CloudImage from '@/components/general/CloudImage';
 import OfferCountdown from '@/components/general/OfferCountdown';
 import '@/styles/pdp.scss';
 import '@/styles/wishlistButton.scss';
+import { RETURN_SHORT } from '@/lib/policy';
 
 const WHATSAPP_NUMBER = '919204745612';
 const LOW_STOCK_THRESHOLD = 10;
@@ -391,7 +392,7 @@ export default function ProductPage({ product, variant = 'page' }) {
               {!isQuickview && (
                 <>
                   <li><Truck size={18} aria-hidden="true" /> Free shipping across India, delivered in 3 to 10 business days</li>
-                  <li><RotateCcw size={18} aria-hidden="true" /> <span><Link href="/cancellation-refund">Returns</Link> within 7 days of delivery</span></li>
+                  <li><RotateCcw size={18} aria-hidden="true" /> <span>{RETURN_SHORT}. <Link href="/cancellation-refund">Returns policy</Link></span></li>
                 </>
               )}
               <li><Leaf size={18} aria-hidden="true" /> Handpicked and checked before dispatch</li>

@@ -23,6 +23,7 @@
   }
 
   .testimonials-subtitle {
+    display: block; // AnimatedText is inline-block, which auto margins cannot centre
     text-align: center;
     font-size: 1.1rem;
     color: rgba($white, 0.85);

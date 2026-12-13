@@ -38,3 +38,12 @@ test("an address that does not exist says so", async ({ page }) => {
   const response = await page.goto("/products/no-such-product");
   expect(response.status()).toBe(404);
 });
+
+test("a product whose id has spaces can be read on its own", async ({ request }) => {
+  const { products } = await (await request.get("/api/products")).json();
+  const spaced = products.find((p) => p.id.includes(" "));
+  test.skip(!spaced, "no such id in this catalogue");
+  const res = await request.get(`/api/products?id=${encodeURIComponent(spaced.id)}`);
+  expect(res.status()).toBe(200);
+  expect((await res.json()).product.name).toBe(spaced.name);
+});

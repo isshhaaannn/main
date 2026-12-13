@@ -1,33 +1,20 @@
-import { NextResponse } from "next/server";
-import { requireAdmin } from "@/lib/serverAuth";
+import { adminRoute } from "@/lib/server/adminRoute";
 import { getOrderForAdmin, runAdminAction } from "@/lib/server/adminOrders";
-import { handleRouteError, jsonError } from "@/lib/server/http";
+import { CheckoutError } from "@/lib/server/orders";
 
 export const dynamic = "force-dynamic";
 
-export async function GET(request, { params }) {
-  const auth = await requireAdmin(request);
-  if (auth.response) return auth.response;
-  try {
-    const { orderId } = await params;
-    const order = await getOrderForAdmin(orderId);
-    if (!order) return jsonError("Order not found", 404);
-    return NextResponse.json({ order }, { headers: { "Cache-Control": "no-store" } });
-  } catch (error) {
-    return handleRouteError(error, "admin-order");
-  }
-}
+export const GET = adminRoute("order", async ({ params }) => {
+  const order = await getOrderForAdmin(params.orderId);
+  if (!order) throw new CheckoutError("Order not found", 404);
+  return { order };
+});
 
-/** POST { action, note }  actions: retry_shipment, resend_email, cancel_refund, resolve_attention, add_note */
-export async function POST(request, { params }) {
-  const auth = await requireAdmin(request);
-  if (auth.response) return auth.response;
-  try {
-    const { orderId } = await params;
-    const { action, note } = (await request.json().catch(() => ({}))) || {};
-    const result = await runAdminAction(orderId, String(action || ""), { note }, auth.user.email || auth.user.uid);
-    return NextResponse.json({ success: true, ...result });
-  } catch (error) {
-    return handleRouteError(error, "admin-order-action");
-  }
-}
+/**
+ * POST { action, note, to, waybill, courier }  actions: set_status, mark_paid, mark_refunded,
+ * retry_shipment, resend_email, cancel_refund, resolve_attention, add_note
+ */
+export const POST = adminRoute("order-action", async ({ params, body, actor }) => {
+  const { action, note, to, waybill, courier } = body;
+  return { success: true, ...(await runAdminAction(params.orderId, String(action || ""), { note, to, waybill, courier }, actor)) };
+});

@@ -1,18 +1,13 @@
-import { NextResponse } from "next/server";
-import { requireAdmin } from "@/lib/serverAuth";
-import { listOrdersAdmin } from "@/lib/server/adminOrders";
-import { handleRouteError } from "@/lib/server/http";
+import { adminRoute } from "@/lib/server/adminRoute";
+import { createManualOrder, listOrdersAdmin } from "@/lib/server/adminOrders";
 
 export const dynamic = "force-dynamic";
 
-/** GET /api/admin/orders?filter=attention  (store staff only) */
-export async function GET(request) {
-  const auth = await requireAdmin(request);
-  if (auth.response) return auth.response;
-  try {
-    const filter = new URL(request.url).searchParams.get("filter") || "all";
-    return NextResponse.json(await listOrdersAdmin(filter), { headers: { "Cache-Control": "no-store" } });
-  } catch (error) {
-    return handleRouteError(error, "admin-orders");
-  }
-}
+/** GET ?filter=attention&q=&before=  (store staff only) */
+export const GET = adminRoute("orders", ({ request }) => {
+  const params = new URL(request.url).searchParams;
+  return listOrdersAdmin(params.get("filter") || "all", { q: (params.get("q") || "").slice(0, 80), before: params.get("before") });
+});
+
+/** Records a WhatsApp or phone order. */
+export const POST = adminRoute("order-add", ({ body, actor }) => createManualOrder(body, actor));

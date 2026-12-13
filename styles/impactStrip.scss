@@ -1,15 +1,29 @@
 @use './variables' as *;
 
+// A white band across the page, then a gap before the next sections.
+#impact {
+  margin-bottom: 2.5rem;
+  background: $white;
+
+  * {
+    text-shadow: none; // the site-wide shadow reads as a smudge on white
+  }
+
+  @media (max-width: 768px) {
+    margin-bottom: 1.5rem;
+  }
+}
+
 .impactStrip {
   max-width: 720px;
   margin: 0 auto;
-  padding: 2rem 1rem 0.5rem;
+  padding: 2.25rem 1rem 2rem;
   text-align: center;
 
   h2 {
     margin: 0 0 1rem;
     font-size: 1.35rem;
-    color: $white;
+    color: $dark-green;
   }
 
   ul {
@@ -27,7 +41,7 @@
     gap: 0.3rem;
     padding: 1rem 0.5rem;
     border-radius: 18px;
-    background: $white;
+    background: #eef5f0;
   }
 
   &__icon {
@@ -64,7 +78,7 @@
     display: inline-block;
     font-size: 0.9rem;
     font-weight: 600;
-    color: $white;
+    color: $dark-green;
     text-underline-offset: 4px;
     text-decoration: underline;
   }

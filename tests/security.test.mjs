@@ -21,11 +21,10 @@ test("JSON-LD cannot break out of its script tag", () => {
   assert.deepEqual(JSON.parse(out), { name: 'Fern </script><script>alert(1)</script> & co', note: "a b" });
 });
 
-test("returns are open for 7 days after delivery, per the published policy", () => {
+test("damage can be reported for 48 hours after delivery, per the published policy", () => {
   const delivered = "2026-11-20T10:00:00.000Z";
-  assert.equal(returnWindowStatus({ delivered_date: delivered }, new Date("2026-11-26T10:00:00.000Z")).open, true);
-  assert.equal(returnWindowStatus({ delivered_date: delivered }, new Date("2026-11-28T10:00:00.000Z")).open, false);
-  // no courier delivery date: the team verifies, so the request is accepted
+  assert.equal(returnWindowStatus({ delivered_date: delivered }, new Date("2026-11-22T09:00:00.000Z")).open, true);
+  assert.equal(returnWindowStatus({ delivered_date: delivered }, new Date("2026-11-22T11:00:00.000Z")).open, false);
   const unknown = returnWindowStatus({}, new Date());
   assert.equal(unknown.open, true);
   assert.equal(unknown.verified, false);

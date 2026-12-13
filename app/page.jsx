@@ -24,6 +24,7 @@ import ParallaxDivider from "@/components/general/ParallaxDivider";
 import Reveal from "@/components/general/Reveal";
 import OfferCountdown from "@/components/general/OfferCountdown";
 import { getCards } from "@/lib/server/catalogue";
+import { loadOffers } from "@/lib/server/offersStore";
 import { HOME_SHELVES, selectProducts } from "@/lib/catalogue";
 
 // Canonical for the homepage only (not inherited by other routes).
@@ -35,7 +36,7 @@ export const metadata = {
 export const revalidate = 300;
 
 export default async function Home() {
-  const cards = await getCards().catch(() => []);
+  const [cards] = await Promise.all([getCards().catch(() => []), loadOffers()]);
   const shelf = (name) => selectProducts(cards, HOME_SHELVES[name]).data;
 
   return (

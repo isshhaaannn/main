@@ -1,12 +1,23 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { GoogleAuthProvider, signInWithPopup, signOut } from "firebase/auth";
 import { auth } from "@/lib/firebaseConfig";
 import { useAuth } from "@/lib/AuthContext";
 
 /** Staff sign-in. The server decides who is staff; this only collects the login. */
+const PAGES = [
+  ["/admin", "Orders"],
+  ["/admin/products", "Products"],
+  ["/admin/categories", "Categories"],
+  ["/admin/offers", "Offers"],
+  ["/admin/log", "Changes"],
+];
+
 export default function AdminGate({ children }) {
+  const path = usePathname();
   const { user, loading } = useAuth();
   const [error, setError] = useState("");
 
@@ -41,6 +52,16 @@ export default function AdminGate({ children }) {
         <span className="adm-bar__user">{user.email}</span>
         <button className="adm-btn" onClick={() => signOut(auth)}>Sign out</button>
       </header>
+      <nav className="adm-nav" aria-label="Admin sections">
+        {PAGES.map(([href, label]) => {
+          const on = href === "/admin" ? path === href || path.startsWith("/admin/orders") : path.startsWith(href);
+          return (
+            <Link key={href} href={href} prefetch={false} aria-current={on ? "page" : undefined}>
+              {label}
+            </Link>
+          );
+        })}
+      </nav>
       <main className="adm-main">{children}</main>
     </>
   );

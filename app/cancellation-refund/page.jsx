@@ -5,6 +5,7 @@ import Breadcrumbs from '@/components/general/Breadcrumbs';
 import { setStickyHeaderData } from '@/lib/stickyHeaderStore';
 import { useSplitType } from '@/lib/hooks/useSplitType';
 import '@/styles/pages.scss';
+import { RETURN_RULE, RETURN_REMEDY, RETURN_WINDOW_HOURS, damageReportLink } from '@/lib/policy';
 
 export default function CancellationReturn() {
   const bannerRef = useSplitType('.hero-banner h1', { delay: 0.1, stagger: 0.05, duration: 0.7 });
@@ -45,51 +46,39 @@ export default function CancellationReturn() {
         </div>
 
         <div className="content-section">
-          <h2>Refund Eligibility</h2>
+          <h2>What we take back</h2>
           <p>
-            Refunds are eligible for all Vriksh Valley live plants, planters, tools, and accessories if requested within <strong>7 days of delivery. Approved refunds will be credited to the original payment method within 7-10 working days.</strong>.
+            <strong>{RETURN_RULE}</strong> This covers live plants, planters, tools and accessories. {RETURN_REMEDY}
           </p>
 
-          <h2>Refund Process</h2>
-          <p>
-            Refunds are issued via reversal to the original payment method. Once approved, the refund will be processed within 7-10 working days.
-          </p>
-           <h2>Return Period</h2>
-          <p>
-            Customers must request a return or refund within <strong>7 days of delivery</strong>. Requests made after this period will not be eligible.
-          </p>
-
-          <h2>Replacement Policy</h2>
-          <p>
-            Replacements are provided only if you share an <strong>unboxing video</strong> showing the item&apos;s damage or defect. This helps us verify the condition of the product at the time of delivery and process your request promptly.
-          </p>
-
-          <h2>Important Guidelines</h2>
+          <h2>How to report damage</h2>
           <ul>
-            <li>Inspect your order immediately upon delivery</li>
-            <li>Record an unboxing video for high-value or fragile items</li>
-            <li>Report any damage or defect within 48 hours of delivery</li>
-            <li>Contact our support team with photographic or video evidence</li>
+            <li>Record a video while you open the package</li>
+            <li>Within {RETURN_WINDOW_HOURS} hours of delivery, send the video and your order number to us on <a href={damageReportLink()} target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+            <li>Keep the item and its packaging until we reply</li>
           </ul>
 
-          <h2>Non-Refundable Items</h2>
+          <h2>Refunds</h2>
           <p>
-            The following items are not eligible for refund or replacement:
+            Approved refunds go back to the original payment method within 7-10 working days.
           </p>
+
+          <h2>Not covered</h2>
           <ul>
-            <li>Plants damaged due to improper care after delivery</li>
-            <li>Products not reported within the stipulated timeframe</li>
-            <li>Items without proper documentation (photos/videos)</li>
+            <li>Items that arrive in good condition, including a change of mind</li>
+            <li>Damage reported more than {RETURN_WINDOW_HOURS} hours after delivery</li>
+            <li>Claims without an unboxing video</li>
+            <li>Plants damaged by care after delivery</li>
           </ul>
 
           <h2>Order Cancellation</h2>
           <p>
-            You can cancel your order before it has been dispatched by contacting our customer support team. Once the order is shipped, cancellation is not possible. However, you may initiate a return as per our return policy.
+            You can cancel your order before it has been dispatched by contacting our customer support team. Once the order is shipped, cancellation is not possible. If it arrives damaged, report it as described above.
           </p>
 
           <h2>Contact for Cancellations and Returns</h2>
           <p>
-            For all cancellation and return queries, reach us at:<br />
+            For cancellations and damaged items, reach us at:<br />
             <strong>Phone:</strong> +91 92047 45612<br />
             <strong>Email:</strong> contact@vrikshvalley.com<br />
             Our team is available to assist you with your concerns.

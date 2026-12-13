@@ -9,6 +9,8 @@ import SkipLink from "@/components/general/SkipLink";
 import HomeSidebar from "@/components/general/HomeSidebar";
 import PlantHelpNudge from "@/components/general/PlantHelpNudge";
 import RevealObserver from "@/components/general/RevealObserver";
+import OffersSync from "@/components/general/OffersSync";
+import { loadOffers } from "@/lib/server/offersStore";
 
 // Runs before the first paint: decides whether the home intro plays (once per
 // browser session, not with reduced motion) and reports when it has finished.
@@ -145,7 +147,8 @@ export const metadata = {
   manifest: "/manifest.json",
 };
 
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children }) {
+  const offers = await loadOffers();
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -269,6 +272,7 @@ export default function RootLayout({ children }) {
           }}
         />
         <InitialLoader />
+        <OffersSync offers={offers}>
         <Providers>
             <GlobalCartModal />
             <ToastContainer />
@@ -280,6 +284,7 @@ export default function RootLayout({ children }) {
               {children}
             </div>
         </Providers>
+        </OffersSync>
       </body>
     </html>
   );

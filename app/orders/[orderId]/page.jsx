@@ -10,6 +10,8 @@ import { toast } from 'react-toastify';
 import Image from 'next/image';
 import { Check, Package, Truck, MapPin, X, RotateCcw } from 'lucide-react';
 import '@/styles/orders.scss';
+import { RETURN_RULE, damageReportLink } from '@/lib/policy';
+import { returnWindowStatus } from '@/lib/payments/returns';
 
 const STATUS_LABELS = {
   pending: 'Pending',
@@ -133,7 +135,7 @@ export default function OrderDetailsPage() {
 
   const handleRequestReturn = async () => {
     if (!returnReason.trim()) {
-      toast.error('Please provide a return reason');
+      toast.error('Please tell us what arrived damaged');
       return;
     }
 
@@ -151,7 +153,7 @@ export default function OrderDetailsPage() {
         return;
       }
 
-      toast.success('Return request submitted successfully');
+      toast.success('Sent. Please also send the unboxing video on WhatsApp.');
       setShowReturnModal(false);
       fetchOrderDetails(); // Refresh order data
     } catch (error) {
@@ -259,7 +261,7 @@ export default function OrderDetailsPage() {
 
   const timelineSteps = getTimelineSteps();
   const canCancel = ['pending', 'pending_payment', 'confirmed'].includes(order.status);
-  const canReturn = order.status === 'delivered';
+  const canReturn = order.status === 'delivered' && returnWindowStatus(order).open;
 
   return (
     <div className="order-details-page">
@@ -440,7 +442,7 @@ export default function OrderDetailsPage() {
                   disabled={actionLoading}
                 >
                   <RotateCcw size={18} />
-                  Request Return
+                  Report damage
                 </Button>
               )}
               <Button
@@ -504,12 +506,16 @@ export default function OrderDetailsPage() {
         {showReturnModal && (
           <div className="modal-overlay" onClick={() => setShowReturnModal(false)}>
             <div className="modal-content" onClick={(e) => e.stopPropagation()}>
-              <h2>Request Return</h2>
-              <p>Please provide a reason for return:</p>
+              <h2>Report damage</h2>
+              <p>
+                {RETURN_RULE}{' '}
+                <a href={damageReportLink(order.order_id)} target="_blank" rel="noopener noreferrer">Send the video on WhatsApp</a>
+              </p>
               <textarea
                 value={returnReason}
                 onChange={(e) => setReturnReason(e.target.value)}
-                placeholder="Enter return reason..."
+                placeholder="What arrived damaged?"
+                aria-label="What arrived damaged"
                 rows={4}
               />
               <div className="modal-actions">
@@ -525,7 +531,7 @@ export default function OrderDetailsPage() {
                   onClick={handleRequestReturn}
                   disabled={actionLoading}
                 >
-                  {actionLoading ? 'Submitting...' : 'Submit Return Request'}
+                  {actionLoading ? 'Sending...' : 'Send report'}
                 </button>
               </div>
             </div>

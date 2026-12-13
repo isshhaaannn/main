@@ -4,6 +4,7 @@ import { Droplets, Sun, Thermometer, CloudDrizzle, Shovel, Scissors, Sprout, Lea
 import { parseCareDetails } from '@/lib/productCare';
 import { getReviews, getReviewSummary } from '@/lib/reviews';
 import '@/styles/pdp.scss';
+import { RETURN_RULE, COUNTRY_OF_ORIGIN } from '@/lib/policy';
 
 const CARE_ICONS = {
   water: Droplets,
@@ -57,6 +58,7 @@ export default function ProductDetails({ product }) {
     ['Colour', product.color],
     ['Maintenance', product.maintenanceLevel],
     ['Pets', product.petFriendly],
+    ['Country of origin', COUNTRY_OF_ORIGIN],
   ].filter(([, v]) => v);
 
   return (
@@ -142,8 +144,7 @@ export default function ProductDetails({ product }) {
               <li>
                 <RotateCcw size={18} aria-hidden="true" />
                 <span>
-                  Returns and refunds can be requested within 7 days of delivery. Record an unboxing video in
-                  case of damage. <Link href="/cancellation-refund">Refund policy</Link>
+                  {RETURN_RULE} <Link href="/cancellation-refund">Returns policy</Link>
                 </span>
               </li>
             </ul>

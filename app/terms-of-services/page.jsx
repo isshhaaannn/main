@@ -5,6 +5,7 @@ import Breadcrumbs from '@/components/general/Breadcrumbs';
 import { setStickyHeaderData } from '@/lib/stickyHeaderStore';
 import { useSplitType } from '@/lib/hooks/useSplitType';
 import '@/styles/pages.scss';
+import { RETURN_RULE } from '@/lib/policy';
 
 export default function TermsOfServices() {
   const bannerRef = useSplitType('.hero-banner h1', { delay: 0.1, stagger: 0.05, duration: 0.7 });
@@ -81,7 +82,7 @@ export default function TermsOfServices() {
             <li>Provide accurate delivery information</li>
             <li>Inspect plants upon delivery</li>
             <li>Follow care instructions provided</li>
-            <li>Report any issues within 24 hours of delivery</li>
+            <li>{RETURN_RULE}</li>
           </ul>
 
           <h3>7. Limitation of Liability</h3>
