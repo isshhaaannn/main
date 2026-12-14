@@ -1,0 +1,248 @@
+// Flora Plates: the header and the floating chrome, set over the older navbar styles.
+@use '../variables' as *;
+
+.navbar {
+  background: rgba($white, 0.94) !important;
+  backdrop-filter: saturate(1.1) blur(8px);
+  box-shadow: none !important;
+  border-bottom: 1px solid var(--rule) !important;
+  color: var(--ink) !important;
+}
+
+.navbar .nav-container {
+  max-width: none;
+  max-height: none;
+  padding: 0.7rem var(--gutter);
+  gap: 1.5rem;
+}
+
+.nav-wordmark img {
+  display: block;
+  height: 28px;
+  width: auto;
+}
+
+.navbar .nav-categories {
+  gap: clamp(1rem, 2.2vw, 2.25rem);
+
+  .category-link {
+    font-family: var(--font-body) !important;
+    font-size: 0.9rem !important;
+    font-weight: 450;
+    letter-spacing: 0.005em;
+    color: var(--ink) !important;
+    padding: 0.4rem 0;
+    position: relative;
+
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0.1rem;
+      height: 1px;
+      background: var(--ink);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.35s var(--ease-out);
+    }
+    &:hover::after,
+    &.is-active::after { transform: scaleX(1); }
+  }
+
+  .dropdown-menu {
+    background: var(--paper) !important;
+    border: 1px solid var(--ink) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+  .dropdown-item {
+    font-family: var(--font-body) !important;
+    font-size: 0.88rem !important;
+    color: var(--ink) !important;
+    border-radius: 0 !important;
+    &:hover, &.is-active { background: var(--paper-2) !important; }
+  }
+}
+
+.navbar .nav-actions {
+  gap: 0.25rem;
+
+  .nav-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.5rem;
+    padding: 0 0.55rem;
+    color: var(--ink) !important;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    text-decoration: none;
+    flex-direction: row !important;
+  }
+
+  .icon-wrapper {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: auto !important;
+    height: auto !important;
+    background: none !important;
+    color: var(--ink);
+  }
+
+  .nav-action-label {
+    font-family: var(--font-body) !important;
+    font-size: 0.85rem !important;
+    color: var(--ink) !important;
+  }
+
+  .cart-count {
+    position: absolute;
+    top: -6px;
+    right: -9px;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    border-radius: 0;
+    background: var(--madder) !important;
+    color: var(--paper) !important;
+    font: 600 0.65rem/17px var(--font-body);
+    text-align: center;
+  }
+
+  .hamburger {
+    color: var(--ink);
+    background: none;
+    border: 0;
+    display: grid;
+    place-items: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    @media (min-width: 1025px) { display: none !important; }
+  }
+}
+
+@media (max-width: 1100px) {
+  .navbar .nav-actions .nav-action-label { display: none; }
+}
+
+// mobile menu, as a contents page
+.mobile-menu {
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+  border-top: 1px solid var(--rule);
+
+  .mobile-category-text,
+  .mobile-category-link,
+  .mobile-nav-item,
+  .mobile-subcategory-item {
+    color: var(--ink) !important;
+  }
+  .mobile-category-text {
+    font-family: var(--font-heading) !important;
+    font-size: 1.5rem !important;
+    font-weight: 400 !important;
+  }
+  .mobile-category,
+  .mobile-nav-item {
+    border-color: var(--rule) !important;
+    border-radius: 0 !important;
+    background: none !important;
+  }
+  .mobile-nav-title {
+    font-family: var(--font-caption) !important;
+    font-style: italic;
+    color: var(--ink-soft) !important;
+  }
+}
+
+// --- the offer strip: one madder line, not a banner of pills
+.offer-countdown--banner,
+.offer-countdown {
+  background: var(--ink) !important;
+  color: var(--paper) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+
+  .offer-badge,
+  .offer-ticker-badge {
+    background: var(--madder) !important;
+    color: var(--paper) !important;
+    border-radius: 0 !important;
+    font-family: var(--font-body);
+  }
+  .offer-title,
+  .offer-title-text,
+  .offer-ticker-title {
+    font-family: var(--font-caption) !important;
+    font-style: italic;
+    font-weight: 400 !important;
+    color: var(--paper) !important;
+  }
+  .offer-unit,
+  .offer-clock > * {
+    background: transparent !important;
+    border: 1px solid rgba($white, 0.3) !important;
+    border-radius: 0 !important;
+    color: var(--paper) !important;
+    font-variant-numeric: tabular-nums;
+  }
+  .offer-cta {
+    background: var(--paper) !important;
+    color: var(--ink) !important;
+    border-radius: 0 !important;
+  }
+}
+
+// --- floating help: square, ruled, quiet
+.plant-nudge {
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--ink) !important;
+  border-radius: 0 !important;
+  box-shadow: 0 18px 40px -20px rgba(13, 26, 18, 0.35) !important;
+
+  .plant-nudge-eyebrow { display: none; }
+  .plant-nudge-cta {
+    background: var(--ink) !important;
+    color: var(--paper) !important;
+    border-radius: 0 !important;
+  }
+  .plant-nudge-close { color: var(--ink) !important; background: none !important; }
+}
+
+.whatsapp-float {
+  background: var(--ink) !important;
+  color: var(--paper) !important;
+  box-shadow: none !important;
+  .pulse-ring { display: none !important; }
+}
+
+// utility bar: plain Geist, not the old faux-bold serif
+.topbar .topbar-links a,
+.topbar .topbar-links .separator {
+  font-family: var(--font-body);
+  font-weight: 450;
+  font-size: 0.8rem;
+  letter-spacing: 0.01em;
+}
+.topbar .topbar-links .separator { opacity: 0.4; }
+
+// floating buttons live in the bottom-right corner, WhatsApp below, back-to-top above it
+.whatsapp-float {
+  left: auto !important;
+  right: 30px !important;
+  border-radius: 0 !important;
+  @media (max-width: 768px) { right: 20px !important; }
+}
+.scroll-to-top {
+  bottom: 96px !important;
+  border-radius: 0 !important;
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--ink) !important;
+  box-shadow: none !important;
+  @media (max-width: 768px) { bottom: 84px !important; right: 20px !important; }
+}

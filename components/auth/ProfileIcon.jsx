@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import Image from '@/components/general/ImgWithLoader';
+import { UserRound } from 'lucide-react';
 import { auth } from '@/lib/firebaseConfig';
 import { onAuthStateChanged } from 'firebase/auth';
 import "@/styles/profileIcon.scss";
@@ -27,13 +27,7 @@ export default function ProfileIcon() {
       aria-label={user ? 'Profile' : 'Login'}
     >
       <span className="icon-wrapper">
-        <Image
-          src={user ? "/icons/profile.webp" : "/icons/login.webp"}
-          alt=""
-          width={24}
-          height={24}
-          showLoader={false}
-        />
+        <UserRound size={20} strokeWidth={1.4} aria-hidden="true" />
       </span>
       <span className="profile-text nav-action-label">{user ? 'Profile' : 'Login'}</span>
     </Link>

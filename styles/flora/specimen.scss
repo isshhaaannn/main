@@ -1,0 +1,97 @@
+// Flora Plates — a specimen (Blender poster + live three.js model) and its callouts.
+@use '../variables' as *;
+
+// --- the specimen and its callouts
+.specimen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+
+  &__poster {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    height: 100%;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: bottom;
+    transform: translateX(-50%);
+    pointer-events: none;
+    transition: opacity 0.8s var(--ease-out);
+  }
+  &.is-ready &__poster { opacity: 0; }
+
+  &__hint {
+    position: absolute;
+    right: 0.9rem;
+    bottom: 0.7rem;
+    z-index: 3;
+    font-family: var(--font-caption);
+    font-style: italic;
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.6s var(--ease-out) 0.6s;
+  }
+  &.is-ready &__hint { opacity: 1; }
+  &--night &__hint { color: rgba($white, 0.6); }
+}
+
+.specimen-canvas {
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+  touch-action: pan-y;
+  opacity: 0;
+  transition: opacity 0.9s var(--ease-out);
+  &:active { cursor: grabbing; }
+  &:focus-visible { outline: 1px dashed var(--leaf); outline-offset: -6px; }
+  canvas { display: block; }
+}
+.specimen.is-ready .specimen-canvas { opacity: 1; }
+
+.specimen-callout { pointer-events: none; }
+.specimen-callout__body {
+  position: relative;
+  display: flex;
+  align-items: center;
+  transition: opacity 0.25s linear;
+  white-space: nowrap;
+}
+.specimen-callout__dot {
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 1.5px solid var(--ink);
+  flex: none;
+}
+.specimen-callout__rule {
+  width: clamp(2.5rem, 5vw, 4.5rem);
+  height: 1px;
+  background: var(--ink);
+  flex: none;
+}
+.specimen-callout__text {
+  display: grid;
+  margin-left: 0.35rem;
+  padding: 0.3rem 0.5rem 0.32rem;
+  background: rgba($white, 0.92);
+  border: 1px solid var(--rule);
+  font-size: 0.78rem;
+  line-height: 1.3;
+  color: var(--ink);
+  em {
+    font-family: var(--font-caption);
+    font-size: 0.85rem;
+  }
+}
+
+
+// phones: no room beside the plant for labels; the caption under the plate carries the facts
+@media (max-width: 600px) {
+  .specimen-callout { display: none; }
+}

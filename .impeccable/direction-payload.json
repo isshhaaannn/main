@@ -1,0 +1,88 @@
+{
+  "title": "Vriksh Valley: choose the visual world",
+  "question": "Your refs pin the mood (light bone pages, deep green, isolated living objects, a few dark moments). The roll picked how that mood is organised. Keep it, take the alternate, or re-roll.",
+  "options": [
+    {
+      "id": "assigned",
+      "label": "The Flora Plates",
+      "kicker": "THE ROLL",
+      "lineage": "Company School botanical paintings for Roxburgh's Flora Indica (Calcutta, 1790s); numbered plates on laid paper",
+      "thesis": "The nursery's catalogue published as a living flora: every plant is a numbered plate, drawn alone on bone paper and captioned with its Latin, common and Hindi names, price and care. Refuses the green-gradient hero over a grid of rounded product cards.",
+      "palette": ["#EFEBE2", "#14321F", "#0D1A12", "#B9502E", "#C9C2B2"],
+      "materials": ["bone laid paper", "hairline plate borders", "pigment-green ink", "plate numbers and captions", "one madder-red mark"],
+      "viewport": "Title page of a flora: VRIKSH VALLEY set enormous in a sharp high-contrast serif across the top, the hero plant isolated on paper in a ruled plate at right (Pl. 01, its names and price beneath, Add to cart / Order on WhatsApp on the caption), a short line on the nursery at left and a category index (Plants, Seeds, Planters, Care, Decor) as a numbered contents list.",
+      "risk": "Product photos on busy backgrounds will break the plate illusion; plates need a consistent paper mat behind each photo, and the serif display must stay sharp, not antique.",
+      "raised": [
+        {"from": "challenger-handbill", "raise": "One word big enough to win: the wordmark owns the full width of the first viewport, everything else stays small and calm."},
+        {"from": "challenger-signal-grid", "raise": "A visible modular plate grid with coordinates: every plate carries its number and category code, and the grid never breaks."},
+        {"from": "challenger-cutting-bench", "raise": "State is a mark, not a colour: in cart is a stamped tick on the plate corner, sold out a struck plate number, offer a madder-red tag."}
+      ]
+    },
+    {
+      "id": "model-pick",
+      "label": "The Herbarium Sheet",
+      "kicker": "IMPECCABLE'S PICK",
+      "lineage": "pressed-specimen herbarium sheets with collector's label slips",
+      "thesis": "Every plant mounted like a specimen: strapped to the sheet, a typed label slip in the corner with accession number, collector (the nursery), date checked.",
+      "palette": ["#F2EFE6", "#1C2B1F", "#8A7F66", "#2F6B3F"],
+      "materials": ["mount board", "typed label slips", "linen tape straps", "stamp ink"],
+      "viewport": "A large specimen sheet with the hero plant mounted, its label slip carrying name, price and the order action.",
+      "risk": "Close to the plates direction and the most expected answer for 'botanical'; pressed and dried can read as dead, which is wrong for a living-plant store."
+    },
+    {
+      "id": "challenger-handbill",
+      "label": "Fly-posted festival hoarding",
+      "verdict": "declined",
+      "lineage": "screenprinted street-fair flyers",
+      "palette": ["#F3EDE0", "#111111", "#FF6A00", "#EE1F8A"],
+      "materials": ["gouache flats", "riso grain", "torn paper"],
+      "case": "Fights the pinned refs (calm, editorial) and drops photography, which a plant store needs.",
+      "kept": "One word big enough to win the first viewport.",
+      "hero": "https://impeccable.style/worlds/cards/fly-posted-festival-hoarding-built-hero.webp"
+    },
+    {
+      "id": "challenger-signal-grid",
+      "label": "Man-machine signal grid",
+      "verdict": "declined",
+      "lineage": "electronic band identity, neon line diagrams",
+      "palette": ["#0B0B0B", "#E2231A", "#F5F2EA"],
+      "materials": ["neon rules", "modular grid"],
+      "case": "No connection to plants or nurseries; loses on audience and clarity.",
+      "kept": "A strict visible modular grid with coordinates.",
+      "hero": "https://impeccable.style/worlds/cards/kraftwerk-man-machine-hero.webp"
+    },
+    {
+      "id": "challenger-cutting-bench",
+      "label": "Film cutting bench",
+      "verdict": "declined",
+      "lineage": "film editor's select rail",
+      "palette": ["#0A0A0A", "#F26B1D"],
+      "materials": ["film grain", "punched frames"],
+      "case": "An editing tool's grammar for a plant shop; loses both axes.",
+      "kept": "State as a mark (stamp, strike, tag) rather than a colour change.",
+      "hero": "https://impeccable.style/worlds/cards/operate-a-cutting-bench-select-rail-hero.webp"
+    },
+    {
+      "id": "challenger-plankton",
+      "label": "Bioluminescent night sea",
+      "verdict": "declined",
+      "lineage": "glowing plankton wakes",
+      "palette": ["#02040A", "#2E7DFF", "#6FF3FF"],
+      "materials": ["GPU particles", "light trails"],
+      "case": "Dark, blue and abstract; contradicts the light-pages choice.",
+      "kept": "Nothing structural; the dark sections borrow only its patience (one moving thing at a time).",
+      "hero": "https://impeccable.style/worlds/cards/reefs-bioluminescent-nocturnal-plankton-wake-stars-hero.webp"
+    }
+  ],
+  "reroll": {"registers": ["safer", "bolder"]},
+  "canon": true,
+  "canonCard": {
+    "label": "The category standard",
+    "thesis": "A clean premium plant store, executed at full craft.",
+    "palette": ["#FFFFFF", "#1F3A2B", "#E9EFE6"],
+    "materials": ["clean grid", "lifestyle plant photography"],
+    "viewport": "Full-bleed lifestyle photo, headline and shop button, category tiles below.",
+    "risk": "Looks like every other plant shop."
+  },
+  "steer": true
+}

@@ -1,0 +1,266 @@
+// Flora Plates — product page. Loaded after styles/pdp.scss.
+// The product sits on the page like a catalogue plate: ruled, square, no floating card.
+
+.pdp.pdp,
+.pdp-details.pdp-details {
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  color: var(--ink);
+}
+
+.pdp.pdp:not(.pdp--quickview) {
+  max-width: 1500px;
+  margin-top: 0;
+  padding: clamp(1rem, 2.5vw, 2rem) var(--gutter);
+  border-bottom: 1px solid var(--rule);
+}
+
+.pdp-details.pdp-details {
+  max-width: 1500px;
+  margin-top: 0;
+  padding: clamp(2rem, 4vw, 3.5rem) var(--gutter);
+}
+
+.pdp .pdp-crumbs {
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  a { color: var(--ink-soft); &:hover { color: var(--ink); } }
+}
+
+// ---------- gallery: the plate window ----------
+.pdp .pdp-stage {
+  border-radius: 0;
+  background: var(--paper-2);
+  outline: 1px solid var(--rule);
+  outline-offset: 0.6rem;
+}
+
+.pdp .pdp-thumb {
+  border-radius: 0;
+  border: 1px solid var(--rule);
+  background: var(--paper-2);
+  &.is-active { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+}
+
+.pdp .pdp-dots {
+  border-radius: 0;
+  background: rgba(20, 50, 31, 0.55);
+}
+
+// ---------- info column ----------
+.pdp .pdp-badges { gap: 0 0.9rem; }
+
+// badges read as plate captions, not chips
+.pdp .pdp-badge {
+  border-radius: 0;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: var(--ink-soft);
+  font-family: var(--font-caption);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1rem;
+  letter-spacing: 0;
+  text-transform: none;
+
+  &--new { color: var(--ink); background: transparent; }
+  &--hot { color: var(--madder); background: transparent; }
+}
+
+.pdp .pdp-title {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: clamp(2.6rem, 5vw, 4.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.pdp .pdp-price {
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  &--custom { font-family: var(--font-caption); font-style: italic; font-weight: 400; }
+}
+
+.pdp .pdp-mrp { color: var(--ink-soft); }
+
+.pdp .pdp-save {
+  border-radius: 0;
+  background: var(--madder);
+  color: var(--paper);
+}
+
+.pdp .pdp-stock {
+  &.is-in { color: var(--leaf); }
+  &.is-out { color: var(--madder); }
+}
+
+.pdp .pdp-desc p { color: var(--ink-soft); }
+
+.pdp .pdp-link-btn {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+  &:hover { color: var(--madder); }
+}
+
+.pdp .pdp-fact {
+  border-radius: 0;
+  background: transparent;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink);
+
+  &--petWarn {
+    background: transparent;
+    border-top-color: var(--madder);
+    svg { color: var(--madder); }
+  }
+}
+
+.pdp .pdp-option legend {
+  font-family: var(--font-caption);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.pdp .pdp-chip {
+  border-radius: 0;
+  background: transparent;
+  border: 1px solid var(--rule);
+  color: var(--ink);
+  &:hover { border-color: var(--ink); }
+  &.is-active { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+}
+
+.pdp .pdp-qty {
+  border-radius: 0;
+  border: 1px solid var(--ink);
+  background: transparent;
+  button { border-radius: 0; }
+}
+
+.pdp-cta.pdp-cta,
+.pdp-sticky .pdp-cta {
+  border-radius: 0;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
+  box-shadow: none;
+  &:hover:not(:disabled) { transform: none; }
+  &:focus-visible { outline: 2px solid var(--leaf); outline-offset: 3px; }
+}
+
+.pdp-cta.pdp-cta--whatsapp {
+  background: var(--ink);
+  color: var(--paper);
+  &:hover:not(:disabled) { background: var(--night); }
+}
+
+.pdp-cta.pdp-cta--cart {
+  background: transparent;
+  background-image: none;
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  text-shadow: none;
+  &::before, &::after { display: none; }
+  &:hover:not(:disabled) { background: var(--paper-2); }
+}
+
+.pdp .pdp-trust {
+  border-radius: 0;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--rule);
+  padding-left: 0;
+  padding-right: 0;
+  color: var(--ink-soft);
+  svg { color: var(--leaf); }
+}
+
+.pdp-info .offer-countdown--card {
+  border-radius: 0;
+  background: var(--night);
+}
+
+.pdp-sticky.pdp-sticky {
+  border-radius: 0;
+  background: var(--paper);
+  border-top: 1px solid var(--ink);
+  box-shadow: 0 -12px 32px -16px rgba(13, 26, 18, 0.25);
+}
+
+// ---------- details below the fold ----------
+.pdp-details .pdp-details-title {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  color: var(--ink);
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--ink);
+}
+
+.pdp-details .pdp-card,
+.pdp-details .pdp-reviews,
+.pdp-details .pdp-light {
+  border-radius: 0;
+  background: transparent;
+  border-top: 1px solid var(--rule);
+  padding-left: 0;
+  padding-right: 0;
+
+  h3 {
+    font-family: var(--font-caption);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.3rem;
+    color: var(--ink);
+  }
+}
+
+.pdp-details .pdp-specs {
+  dt { color: var(--ink-soft); }
+  dd { color: var(--ink); font-variant-numeric: tabular-nums; }
+  > div { border-bottom: 1px dotted var(--rule); }
+}
+
+.pdp-details .pdp-box li,
+.pdp-details .pdp-care li {
+  border-radius: 0;
+  background: transparent;
+  border: 1px solid var(--rule);
+}
+
+.pdp-details .pdp-care-icon {
+  border-radius: 0;
+  background: transparent;
+  color: var(--leaf);
+}
+
+.pdp-details .pdp-light .pdp-light-img { border-radius: 0; }
+
+.pdp-details .pdp-review {
+  border-radius: 0;
+  background: transparent;
+  border-bottom: 1px solid var(--rule);
+}
+
+.pdp-details .pdp-review-source { border-radius: 0; }
+
+.pdp-trust a,
+.pdp-delivery a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media (max-width: 768px) {
+  .pdp.pdp:not(.pdp--quickview) { margin: 0; padding: 0.75rem var(--gutter) 1.5rem; }
+  .pdp-details.pdp-details { margin: 0; }
+  .pdp .pdp-stage { outline-offset: 0.35rem; }
+}

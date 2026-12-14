@@ -1,0 +1,133 @@
+@use '../variables' as *;
+
+.colophon {
+  background: var(--night);
+  color: var(--paper);
+  padding: clamp(3.5rem, 7vw, 6rem) var(--gutter) 2rem;
+
+  a { color: inherit; text-decoration: none; }
+  a:hover { text-decoration: underline; text-decoration-color: rgba($white, 0.4); }
+
+  &__top {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(2.5rem, 6vw, 6rem);
+    @media (max-width: 960px) { grid-template-columns: 1fr; }
+  }
+
+  &__title {
+    font-family: var(--font-heading);
+    font-weight: 400;
+    font-size: clamp(2rem, 3.6vw, 3.2rem);
+    line-height: 1;
+    letter-spacing: -0.015em;
+  }
+
+  &__note {
+    margin-top: 0.9rem;
+    font-family: var(--font-caption);
+    font-style: italic;
+    color: rgba($white, 0.7);
+    max-width: 40ch;
+  }
+
+  &__field {
+    display: flex;
+    margin-top: 1.5rem;
+    border-bottom: 1px solid rgba($white, 0.5);
+    max-width: 30rem;
+
+    input {
+      flex: 1;
+      min-width: 0;
+      padding: 0.85rem 0;
+      background: none;
+      border: 0;
+      color: var(--paper);
+      font: 400 1rem var(--font-body);
+      &::placeholder { color: rgba($white, 0.55); }
+      &:focus { outline: none; }
+    }
+    &:focus-within { border-bottom-color: var(--paper); }
+
+    button {
+      padding: 0 0 0 1rem;
+      background: none;
+      border: 0;
+      color: var(--paper);
+      font: 500 0.9rem var(--font-body);
+      cursor: pointer;
+      &:disabled { opacity: 0.6; cursor: wait; }
+    }
+  }
+
+  &__index {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2rem 1.5rem;
+    @media (max-width: 700px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  &__col {
+    h3 {
+      font-family: var(--font-caption);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 0.9rem;
+      color: rgba($white, 0.6);
+      padding-bottom: 0.6rem;
+      margin-bottom: 0.6rem;
+      border-bottom: 1px solid rgba($white, 0.18);
+    }
+    ul { list-style: none; display: grid; gap: 0.5rem; margin: 0; padding: 0; }
+    li { margin: 0; padding: 0; }
+    li { font-size: 0.88rem; line-height: 1.35; overflow-wrap: anywhere; }
+  }
+
+  &__base {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 1rem 2rem;
+    margin-top: clamp(3rem, 6vw, 5rem);
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba($white, 0.18);
+    @media (max-width: 700px) { grid-template-columns: 1fr; }
+  }
+
+  &__logo {
+    height: 24px;
+    width: auto;
+    filter: brightness(0) invert(0.93) sepia(0.12);
+  }
+
+  &__social {
+    list-style: none;
+    display: flex;
+    gap: 0.25rem;
+    a {
+      display: grid;
+      place-items: center;
+      width: 2.5rem;
+      height: 2.5rem;
+      color: rgba($white, 0.75);
+      &:hover { color: var(--paper); }
+    }
+  }
+
+  &__small {
+    font-size: 0.78rem;
+    color: rgba($white, 0.55);
+    text-align: right;
+    @media (max-width: 700px) { text-align: left; }
+  }
+}
+
+// links sit flush with their column labels (a global rule pads bare links for tap size)
+.colophon .colophon__col a { display: inline-block; padding: 0.3rem 0; }
+
+@media (max-width: 560px) {
+  // the contact column holds the email address; give it the full width
+  .colophon .colophon__col:last-child { grid-column: 1 / -1; }
+  .colophon .colophon__col li { overflow-wrap: normal; }
+}

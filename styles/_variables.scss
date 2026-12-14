@@ -6,11 +6,18 @@
 // ============================================
 
 // Primary Colors (4 core colors only)
-$dark-green: #073b22;        // Dark Green - Primary backgrounds
-$deep-green: #1a5c3a;        // Deep Green - Secondary backgrounds & text on white
-$white: #f9f5f1;             // White/Off-white - Text on dark, light backgrounds
-$teal: #399663;              // Teal - Highlights & important elements
-$yellow: #fbbf24;            // Yellow - Rare accent, CTAs
+// Flora Plates (2026-12 redesign): bone paper, pigment-green ink, night green, one madder mark.
+$dark-green: #14321f;        // Pigment green: ink on paper, dark plates
+$deep-green: #24472f;        // Second green: hover ink, secondary dark surfaces
+$white: #efebe2;             // Bone paper: the page
+$teal: #3d6b45;              // Leaf: links, active marks
+$yellow: #b9502e;            // Madder: offers, stamps, the one warm mark (name kept for legacy imports)
+
+// New roles
+$night: #0d1a12;             // Night house: the dark moments
+$paper-2: #e6e1d5;           // Mat behind photographs
+$rule: #c9c2b2;              // Hairline plate rules
+$ink-soft: #4a5a4c;          // Secondary text on paper (5.9:1 on bone)
 
 // ============================================
 // SEMANTIC COLOR ASSIGNMENTS
@@ -57,9 +64,9 @@ $warm-gradient: $gradient-yellow;
 // SHADOWS
 // ============================================
 
-$shadow-light: 0 2px 8px rgba($dark-green, 0.15);
-$shadow-medium: 0 4px 16px rgba($dark-green, 0.25);
-$shadow-strong: 0 8px 32px rgba($dark-green, 0.35);
+$shadow-light: 0 1px 2px rgba($dark-green, 0.08), 0 4px 12px rgba($dark-green, 0.06);
+$shadow-medium: 0 2px 4px rgba($dark-green, 0.08), 0 12px 28px rgba($dark-green, 0.1);
+$shadow-strong: 0 4px 8px rgba($dark-green, 0.1), 0 24px 48px rgba($dark-green, 0.14);
 
 // Legacy shadow alias for compatibility
 $shadow-glow: 0 0 20px rgba($teal, 0.3);
@@ -68,10 +75,11 @@ $shadow-glow: 0 0 20px rgba($teal, 0.3);
 // TYPOGRAPHY
 // ============================================
 
-$font-primary: 'Helvetica', Arial, sans-serif;
-$font-secondary: 'Helvetica', 'Helvetica Neue', Arial, sans-serif;
-$font-heading: 'Helvetica', Arial, sans-serif; // Alias for headings
-$font-cursive: 'Helvetica', 'Helvetica Neue', Arial, sans-serif; // section eyebrow labels (no script fonts)
+$font-primary: var(--font-geist), 'Helvetica Neue', Arial, sans-serif;
+$font-secondary: var(--font-geist), 'Helvetica Neue', Arial, sans-serif;
+$font-heading: var(--font-caslon-display), 'Libre Caslon Display', Georgia, serif;
+$font-cursive: var(--font-caslon-text), 'Libre Caslon Text', Georgia, serif; // plate captions (italic)
+$font-caption: $font-cursive;
 
 // ============================================
 // UTILITY COLORS

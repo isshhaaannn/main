@@ -14,6 +14,7 @@ import { searchProducts } from '@/lib/searchService';
 import { getCategories } from '@/lib/services/productService';
 import { Search, X, Grid, List } from 'lucide-react';
 import '@/styles/products.scss';
+import PlateHeader from '@/components/flora/PlateHeader';
 
 function SearchContent() {
   const searchParams = useSearchParams();
@@ -109,18 +110,10 @@ function SearchContent() {
       
       <div className="products-page">
         {/* Search Header */}
-        <div
-          className="products-header search-header"
-          style={{
-            '--search-hero-desktop': 'url("/pages/ProductsDesktop.webp")',
-            '--search-hero-mobile': 'url("/pages/ProductsDesktop.webp")',
-          }}
-        >
-          <div className="header-content">
-            <h1>Results for “{query}”</h1>
-            <p>{loading ? 'Searching…' : `${searchResults.length} ${searchResults.length === 1 ? 'product' : 'products'}`}</p>
-          </div>
-        </div>
+        <PlateHeader
+          title={<>Results for “{query}”</>}
+          description={loading ? 'Searching…' : `${searchResults.length} ${searchResults.length === 1 ? 'product' : 'products'}`}
+        />
 
         <div className="main-products-container has-filters">
           {/* Backdrop Overlay */}

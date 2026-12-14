@@ -878,3 +878,194 @@ $mint: #35e498;
 .vv-summary__trust a {
   padding: 0;
 }
+
+// ============================================
+// Flora Plates layer: square, ruled, flat on the page.
+// Sits last so it wins over the softer card look above.
+// ============================================
+.vv-btn {
+  border-radius: 0;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
+
+  &--whatsapp { @include stone($dark-green); }
+  &--ghost { border-radius: 0; border-color: var(--rule); }
+  &:focus-visible { outline: 2px solid var(--leaf); outline-offset: 3px; }
+}
+
+.vv-drawer__panel {
+  background: var(--paper);
+  color: var(--ink);
+  border-left: 1px solid var(--ink);
+  box-shadow: -24px 0 60px -20px rgba(13, 26, 18, 0.35);
+  @media (min-width: 641px) { border-radius: 0; }
+}
+
+.vv-drawer__eyebrow {
+  font-family: var(--font-caption);
+  font-style: italic;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.vv-drawer__savings,
+.vv-cartpage__list .vv-drawer__savings {
+  border-radius: 0;
+  background: transparent;
+  border: 1px solid var(--madder);
+  color: var(--madder);
+  box-shadow: none;
+  strong { color: var(--madder); }
+}
+
+.vv-line,
+.vv-line--roomy {
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.vv-line__media,
+.vv-line--roomy .vv-line__media {
+  border-radius: 0;
+  background: var(--paper-2);
+  outline: 1px solid var(--rule);
+  outline-offset: 3px;
+}
+
+.vv-line__badge {
+  border-radius: 0;
+  background: var(--madder);
+  color: var(--paper);
+}
+
+.vv-line__name {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: 1.3rem;
+  color: var(--ink);
+}
+
+.vv-line__details { font-family: var(--font-caption); font-style: italic; }
+
+.vv-line__total,
+.vv-line__unit { font-variant-numeric: tabular-nums; }
+
+.vv-stepper {
+  border-radius: 0;
+  border: 1px solid var(--ink);
+  background: transparent;
+  button { border-radius: 0; }
+}
+
+.vv-line__remove { color: var(--ink-soft); &:hover { color: var(--madder); } }
+
+.vv-cartpanel,
+.vv-suggest {
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  padding-left: 0;
+  padding-right: 0;
+  @media (max-width: 768px) { border-radius: 0; padding-left: 0; padding-right: 0; }
+}
+
+.vv-suggest { border-top: 1px solid var(--rule); }
+
+.vv-cartpage { padding-inline: var(--gutter); }
+
+.vv-cartpage__head {
+  border-bottom: 1px solid var(--ink);
+
+  h1 {
+    font-family: var(--font-heading);
+    font-weight: 400;
+    font-size: clamp(2.6rem, 6vw, 5rem);
+    line-height: 0.95;
+    letter-spacing: -0.015em;
+  }
+}
+
+.vv-cartpage__count {
+  font-family: var(--font-caption);
+  font-style: italic;
+  font-variant-numeric: tabular-nums;
+}
+
+.vv-cartpage__back {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+  &:hover { color: var(--madder); }
+}
+
+.vv-cartpage__list .offer-countdown { border-radius: 0; background: var(--night); }
+
+.vv-summary {
+  border-radius: 0;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--ink);
+  padding-left: 0;
+  padding-right: 0;
+
+  h2 {
+    font-family: var(--font-caption);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.4rem;
+  }
+
+  dd { font-variant-numeric: tabular-nums; }
+}
+
+.vv-summary__total {
+  border-top: 1px solid var(--rule);
+  font-variant-numeric: tabular-nums;
+}
+
+.vv-summary__trust {
+  border-radius: 0;
+  background: transparent;
+  border-top: 1px solid var(--rule);
+  padding-left: 0;
+  padding-right: 0;
+  svg { color: var(--leaf); }
+}
+
+.vv-free {
+  border-radius: 0;
+  background: transparent;
+  color: var(--leaf);
+  border: 1px solid currentColor;
+}
+
+.vv-cartpage__bar {
+  border-radius: 0;
+  background: var(--paper);
+  border-top: 1px solid var(--ink);
+}
+
+.vv-cart-empty__halo { display: none; }
+
+.vv-cart-empty--page h2,
+.vv-cart-empty h2 {
+  font-family: var(--font-heading);
+  font-weight: 400;
+}
+
+.vv-suggest h2 {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: clamp(2rem, 4vw, 3rem);
+  letter-spacing: -0.01em;
+}
+
+// the shipping note now sits under the drawer title, as a caption
+.vv-drawer__head .vv-drawer__eyebrow { margin: 0.25rem 0 0; color: var(--ink-soft); }

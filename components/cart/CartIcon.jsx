@@ -2,7 +2,7 @@
 
 import { useSelector } from 'react-redux';
 import { selectCount } from '@/lib/slices/cartSlice';
-import Image from '@/components/general/ImgWithLoader';
+import { ShoppingBag } from 'lucide-react';
 
 export default function CartIcon({ onCartClick }) {
   const count = useSelector(selectCount);
@@ -15,7 +15,7 @@ export default function CartIcon({ onCartClick }) {
       aria-label={count > 0 ? `Cart, ${count} item${count === 1 ? '' : 's'}` : 'Cart'}
     >
       <span className="icon-wrapper">
-        <Image src="/icons/cart.webp" alt="" width={24} height={24} showLoader={false} />
+        <ShoppingBag size={20} strokeWidth={1.4} aria-hidden="true" />
         {/* keyed by count so the badge "pops" every time an item is added */}
         {count > 0 && (
           <span key={count} className="cart-count" aria-hidden="true">

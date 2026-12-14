@@ -1,12 +1,11 @@
+import { Libre_Caslon_Display, Libre_Caslon_Text, Geist } from "next/font/google";
 import "../styles/globals.scss";
 import "../styles/initialLoader.scss";
 import Providers from "./providers";
-import InitialLoader from "@/components/general/InitialLoader";
 import GlobalCartModal from "@/components/cart/GlobalCartModal";
 import ToastContainer from "@/components/general/ToastContainer";
 import ScrollToTop from "@/components/general/ScrollToTop";
 import SkipLink from "@/components/general/SkipLink";
-import HomeSidebar from "@/components/general/HomeSidebar";
 import PlantHelpNudge from "@/components/general/PlantHelpNudge";
 import RevealObserver from "@/components/general/RevealObserver";
 import OffersSync from "@/components/general/OffersSync";
@@ -14,7 +13,14 @@ import { loadOffers } from "@/lib/server/offersStore";
 
 // Runs before the first paint: decides whether the home intro plays (once per
 // browser session, not with reduced motion) and reports when it has finished.
+const caslonDisplay = Libre_Caslon_Display({ weight: "400", subsets: ["latin"], variable: "--font-caslon-display", display: "swap" });
+const caslonText = Libre_Caslon_Text({ weight: ["400", "700"], style: ["normal", "italic"], subsets: ["latin"], variable: "--font-caslon-text", display: "swap" });
+const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
+
+// The old animated intro is retired with the 2026-12 redesign: the page itself is the opening.
 const INTRO_SCRIPT = `(function () {
+  document.documentElement.setAttribute('data-skip-intro', '1');
+  return;
   var root = document.documentElement, seen = false;
   try { seen = sessionStorage.getItem('vv-intro-seen') === '1'; } catch (e) {}
   // a refresh plays it again; coming back to home inside the site does not
@@ -64,7 +70,7 @@ export const viewport = {
   initialScale: 1,
   maximumScale: 5,
   userScalable: true,
-  themeColor: "#073b22",
+  themeColor: "#efebe2",
 };
 
 export const metadata = {
@@ -226,19 +232,16 @@ export default async function RootLayout({ children }) {
       suppressHydrationWarning
       lang="en"
       data-scroll-behavior="smooth"
-      crxlauncher=""
+      className={`${caslonDisplay.variable} ${caslonText.variable} ${geist.variable}`}
     >
       <head suppressHydrationWarning>
         <script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: IMAGE_SCRIPT }} />
         <meta name="apple-mobile-web-app-title" content="Vriksh Valley" />
-        {/* The two weights every page paints with first */}
-        <link rel="preload" href="/fonts/helvetica/Helvetica.woff2" as="font" type="font/woff2" crossOrigin="" />
-        <link rel="preload" href="/fonts/helvetica/Helvetica-Bold.woff2" as="font" type="font/woff2" crossOrigin="" />
         {/* Product photos come from Cloudinary: open the connection early */}
         <link rel="preconnect" href="https://res.cloudinary.com" />
         <link rel="dns-prefetch" href="https://res.cloudinary.com" />
-        <meta name="theme-color" content="#073b22" />
+        <meta name="theme-color" content="#efebe2" />
         <link
           rel="icon"
           type="image/x-icon"
@@ -271,13 +274,11 @@ export default async function RootLayout({ children }) {
         `,
           }}
         />
-        <InitialLoader />
         <OffersSync offers={offers}>
         <Providers>
             <GlobalCartModal />
             <ToastContainer />
             <ScrollToTop />
-            <HomeSidebar />
             <PlantHelpNudge />
             <RevealObserver />
             <div className="container" id="main-content">

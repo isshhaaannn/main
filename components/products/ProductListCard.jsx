@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { Star, ShoppingCart, Heart } from 'lucide-react';
+import { Star, ShoppingCart, Heart, X } from 'lucide-react';
 import { useState, useEffect, useRef } from 'react';
 import { useDispatch } from 'react-redux';
 import { addItem } from '@/lib/slices/cartSlice';
@@ -12,6 +12,7 @@ import { defaultOptions } from '@/lib/cartItems';
 import { getReviewSummary } from '@/lib/reviews';
 import { parseCareDetails } from '@/lib/productCare';
 import CloudImage from '@/components/general/CloudImage';
+import '@/styles/flora/plateCard.scss';
 
 const getImageSrc = (img) => {
   if (!img) return '';
@@ -27,7 +28,17 @@ const getReferencePrice = (product, currentPrice) => {
   return Number.isFinite(ref) && ref > currentPrice ? ref : null;
 };
 
-export default function ProductListCard({ product, viewMode = 'grid', eager = false }) {
+const CATEGORY_CODES = { plants: 'PLT', seeds: 'SED', planters: 'POT', 'plant care': 'CAR', decor: 'DEC', accessories: 'ACC' };
+const categoryCode = (c) => CATEGORY_CODES[String(c || '').toLowerCase()] || 'VV';
+const toRoman = (n) => {
+  const map = [[1000, 'M'], [900, 'CM'], [500, 'D'], [400, 'CD'], [100, 'C'], [90, 'XC'], [50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']];
+  let out = '';
+  for (const [v, r] of map) while (n >= v) { out += r; n -= v; }
+  return out;
+};
+
+export default function ProductListCard({ product, viewMode = 'grid', eager = false, index = null }) {
+  const plateNo = index === null ? null : `Pl. ${toRoman(index + 1)}`;
   const [isWishlisted, setIsWishlisted] = useState(false);
   // the second photo is only downloaded once someone actually hovers the card
   const [hasHovered, setHasHovered] = useState(false);
@@ -162,114 +173,85 @@ export default function ProductListCard({ product, viewMode = 'grid', eager = fa
     <>
     <Link
       href={`/products/${product.slug}`}
-      className={`product-list-card ${viewMode}`}
+      className={`plate-card plate-card--${viewMode}${product.stock > 0 ? '' : ' is-sold-out'}`}
       onClick={(e) => {
         e.preventDefault();
         setIsModalOpen(true);
       }}
     >
-      <div className="product-image-wrapper" onMouseEnter={() => setHasHovered(true)}>
-        {primaryImage ? (
-          <>
-            <CloudImage
-              src={primaryImage}
-              sizes="(max-width: 768px) 45vw, 330px"
-              eager={eager}
-              alt={product.name}
-              className="product-image"
-            />
-            {/* second photo, cross-faded in by CSS on hover */}
-            {hasHovered && secondaryImage && secondaryImage !== primaryImage && (
+      <div className="plate-card__mat" onMouseEnter={() => setHasHovered(true)}>
+        <div className="plate-card__head" aria-hidden="true">
+          <span className="plate-card__no">{plateNo}</span>
+          <span className="plate-card__code">{categoryCode(product.category)}</span>
+        </div>
+        <div className="plate-card__window">
+          {primaryImage ? (
+            <>
               <CloudImage
-                src={secondaryImage}
-                sizes="(max-width: 768px) 45vw, 330px"
-                alt={`${product.name} view 2`}
-                className="product-image product-image--alt"
+                src={primaryImage}
+                alt={product.name || ''}
+                className="plate-card__img"
+                sizes="(max-width: 640px) 50vw, (max-width: 1100px) 33vw, 25vw"
+                eager={eager}
               />
-            )}
-          </>
-        ) : (
-          <div className="product-image-placeholder">
-            <span>🌿</span>
-          </div>
-        )}
-        
-        {product.stock === 0 && (
-          <div className="out-of-stock-badge">Out of Stock</div>
-        )}
-        
-        {offer && product.stock > 0 ? (
-          <div className="featured-badge offer-ribbon">{offer.badge}</div>
-        ) : (
-          product.featured && product.stock > 0 && <div className="featured-badge">Featured</div>
-        )}
-
-        {product.new_arrivals && product.stock > 0 && (
-          <div className="new-arrivals-badge">New Arrival</div>
-        )}
-
-        {/* Care tags */}
-        {(isPetFriendly || isLowLight) && (
-          <div className="card-care-tags">
-            {isPetFriendly && <span className="card-care-tag card-care-tag--pet">🐾 Pet friendly</span>}
-            {isLowLight && <span className="card-care-tag card-care-tag--low">🌑 Low light</span>}
-          </div>
-        )}
-
-        <button 
-          className={`wishlist-button ${isWishlisted ? 'active' : ''}`}
+              {hasHovered && secondaryImage !== primaryImage && (
+                <CloudImage
+                  src={secondaryImage}
+                  alt=""
+                  className="plate-card__img plate-card__img--alt"
+                  sizes="(max-width: 640px) 50vw, (max-width: 1100px) 33vw, 25vw"
+                />
+              )}
+            </>
+          ) : (
+            <div className="plate-card__img plate-card__img--empty" />
+          )}
+        </div>
+        {offer?.badge && product.stock > 0 && <span className="plate-card__tag">{offer.badge}</span>}
+        {!offer?.badge && product.new_arrivals && product.stock > 0 && <span className="plate-card__tag plate-card__tag--ink">New</span>}
+        {product.stock <= 0 && <span className="plate-card__stamp">Sold out</span>}
+        <button
+          className={`plate-card__keep${isWishlisted ? ' is-on' : ''}`}
           onClick={toggleWishlist}
-          title={isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
+          aria-label={isWishlisted ? `Remove ${product.name} from wishlist` : `Save ${product.name} to wishlist`}
+          aria-pressed={isWishlisted}
         >
-          <Heart size={18} fill={isWishlisted ? 'currentColor' : 'none'} />
+          <Heart size={16} strokeWidth={1.5} fill={isWishlisted ? 'currentColor' : 'none'} />
         </button>
       </div>
 
-      <div className="product-info">
-        <div className="product-category">{product.category}</div>
-        <h3 className="product-name">{product.name}</h3>
-        <p className="product-description">{product.description}</p>
-
-        {reviewSummary && (
-          <div className="product-rating" aria-label={`Rated ${reviewSummary.average} out of 5 from ${reviewSummary.count} reviews`}>
-            <div className="stars">{renderStars(reviewSummary.average)}</div>
-            <span className="rating-text">
-              {reviewSummary.average.toFixed(1)} ({reviewSummary.count})
-            </span>
-          </div>
+      <div className="plate-card__caption">
+        <h3 className="plate-card__name">{product.name}</h3>
+        <p className="plate-card__meta">
+          {[product.subcategories?.[0] || product.category, isPetFriendly && 'pet friendly', isLowLight && 'low light']
+            .filter(Boolean)
+            .join(' · ')}
+        </p>
+        {viewMode === 'list' && product.description && <p className="plate-card__desc">{product.description}</p>}
+        {reviewSummary?.count > 0 && (
+          <p className="plate-card__rating" aria-label={`Rated ${reviewSummary.average} out of 5 from ${reviewSummary.count} reviews`}>
+            <Star size={12} fill="currentColor" strokeWidth={0} /> {reviewSummary.average} <span>({reviewSummary.count})</span>
+          </p>
         )}
-
-        <div className="product-footer">
-          <div className="product-price">
-            {product.priceOnCustomization ? (
-              <span className="price-label">Price on Customization</span>
-            ) : (
-              <>
-                {(() => {
-                  // Strikethrough = real regular price when an offer applies,
-                  // otherwise a catalogue MRP if the product record has one.
-                  const mrp = getReferencePrice(product, regularPrice);
-                  const strike = offer ? regularPrice : mrp;
-                  const pct = strike ? Math.round((1 - offerPrice / strike) * 100) : 0;
-
-                  return (
-                    <div className="price-container">
-                      <div className="price-row">
-                        <span className="current-price">₹{offerPrice}</span>
-                        {strike && strike > offerPrice && <span className="original-price">₹{strike}</span>}
-                        {pct > 0 && <span className="discount-badge">{pct}% OFF</span>}
-                      </div>
-                      {product.variants && product.variants.length > 1 && <span className="price-suffix">onwards</span>}
-                    </div>
-                  );
-                })()}
-              </>
-            )}
-          </div>
-
+        <div className="plate-card__foot">
+          {product.priceOnCustomization ? (
+            <span className="plate-card__price plate-card__price--ask">Price on request</span>
+          ) : (
+            (() => {
+              const mrp = getReferencePrice(product, regularPrice);
+              const strike = offer ? regularPrice : mrp;
+              return (
+                <span className="plate-card__price" data-price>
+                  ₹{offerPrice}
+                  {strike && strike > offerPrice && <s>₹{strike}</s>}
+                  {product.variants && product.variants.length > 1 && <small>onwards</small>}
+                </span>
+              );
+            })()
+          )}
           {product.priceOnCustomization ? (
             <button
-              className="contact-customize-button"
+              className="plate-card__add"
               onClick={(e) => {
                 e.preventDefault();
                 e.stopPropagation();
@@ -278,65 +260,19 @@ export default function ProductListCard({ product, viewMode = 'grid', eager = fa
                 )}`;
                 window.open(url, '_blank', 'noopener');
               }}
-              aria-label={`Contact to customize ${product.name || ''}`}
+              aria-label={`Ask about customising ${product.name || ''} on WhatsApp`}
             >
-              Contact for Customization
+              Ask
             </button>
           ) : product.stock > 0 ? (
-            <button 
-              className="add-to-cart-button"
-              onClick={handleAddToCart}
-              title="Add to cart"
-            >
-              <ShoppingCart size={18} />
-              {viewMode === 'list' && <span>Add to Cart</span>}
+            <button className="plate-card__add" onClick={handleAddToCart} aria-label={`Add ${product.name} to cart`}>
+              <ShoppingCart size={15} strokeWidth={1.6} aria-hidden="true" />
+              <span>Add</span>
             </button>
           ) : (
-            <button className="add-to-cart-button disabled" disabled>
-              Out of Stock
-            </button>
+            <button className="plate-card__add" disabled>Sold out</button>
           )}
         </div>
-
-        {viewMode === 'list' && (
-          <div className="product-meta">
-            {product.maintenanceLevel && (
-              <div className="meta-item">
-                <strong>Maintenance:</strong> {product.maintenanceLevel}
-              </div>
-            )}
-            {product.petFriendly && (
-              <div className="meta-item">
-                <strong>Pet-Friendly:</strong> {product.petFriendly}
-              </div>
-            )}
-            {product.size && (
-              <div className="meta-item">
-                <strong>Size:</strong> {product.size}
-              </div>
-            )}
-            {product.color && (
-              <div className="meta-item">
-                <strong>Color:</strong> {product.color}
-              </div>
-            )}
-            {product.colors && product.colors.length > 0 && (
-              <div className="meta-item">
-                <strong>Colors:</strong> {product.colors.join(', ')}
-              </div>
-            )}
-            {product.sizes && product.sizes.length > 0 && (
-              <div className="meta-item">
-                <strong>Sizes:</strong> {product.sizes.join(', ')}
-              </div>
-            )}
-            {product.stock > 0 && product.stock < 10 && (
-              <div className="meta-item stock-warning">
-                Only {product.stock} left in stock!
-              </div>
-            )}
-          </div>
-        )}
       </div>
     </Link>
 
@@ -356,7 +292,7 @@ export default function ProductListCard({ product, viewMode = 'grid', eager = fa
             onClick={() => setIsModalOpen(false)}
             aria-label="Close product details"
           >
-            ✕
+            <X size={20} strokeWidth={1.5} aria-hidden="true" />
           </button>
           <div className="product-modal-content">
             <div className="product-modal-header">

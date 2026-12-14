@@ -1,0 +1,273 @@
+@use '../variables' as *;
+
+// --- shelves of plates
+.flora-shelf,
+.flora-journal {
+  padding: clamp(4rem, 8vw, 7.5rem) var(--gutter) 0;
+  color: var(--ink);
+}
+
+.flora-shelf__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 0.5rem 2rem;
+  padding-bottom: 1rem;
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  border-bottom: 1px solid var(--ink);
+}
+
+.flora-shelf__title {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: clamp(2.4rem, 5.6vw, 5.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.flora-shelf__note {
+  grid-column: 1;
+  font-family: var(--font-caption);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--ink-soft);
+  max-width: 52ch;
+}
+
+.flora-shelf__all {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.9rem;
+  color: var(--ink);
+  white-space: nowrap;
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  &:hover { text-decoration-color: var(--ink); }
+}
+
+.flora-shelf__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(2rem, 3.5vw, 3rem) clamp(1rem, 2vw, 1.75rem);
+
+  @media (max-width: 1100px) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 760px) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 0.75rem; }
+}
+
+// a horizontal run of plates that scrolls, for new arrivals
+.flora-shelf--strip .flora-shelf__grid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-columns: none;
+  grid-auto-columns: clamp(13rem, 22vw, 19rem);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 1.25rem;
+  margin-inline: calc(-1 * var(--gutter));
+  padding-inline: var(--gutter);
+  scroll-padding-inline: var(--gutter);
+  > * { scroll-snap-align: start; }
+  @media (max-width: 760px) { grid-auto-columns: 62vw; }
+}
+
+// --- the night house
+.night-house {
+  margin-top: clamp(5rem, 10vw, 9rem);
+  background: var(--night);
+  color: var(--paper);
+  padding: clamp(4rem, 8vw, 7rem) var(--gutter);
+
+  &__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: center;
+    max-width: 1500px;
+    margin: 0 auto;
+    @media (max-width: 900px) { grid-template-columns: 1fr; }
+  }
+
+  &__title {
+    font-family: var(--font-heading);
+    font-weight: 400;
+    font-size: clamp(2.5rem, 5.2vw, 5rem);
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  &__lede {
+    margin-top: 1.5rem;
+    font-family: var(--font-caption);
+    font-size: clamp(1.05rem, 1.3vw, 1.2rem);
+    line-height: 1.6;
+    color: rgba($white, 0.82);
+    max-width: 44ch;
+  }
+
+  &__facts {
+    list-style: none;
+    margin-top: 2rem;
+    border-top: 1px solid rgba($white, 0.22);
+    li {
+      display: grid;
+      grid-template-columns: 7.5rem 1fr;
+      gap: 1rem;
+      padding: 0.7rem 0;
+      border-bottom: 1px solid rgba($white, 0.12);
+      font-size: 0.92rem;
+      color: rgba($white, 0.75);
+    }
+    span {
+      font-family: var(--font-caption);
+      font-style: italic;
+      color: var(--paper);
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 2rem;
+  }
+
+  &__plate { margin: 0; }
+
+  &__frame {
+    position: relative;
+    height: clamp(24rem, 48vw, 42rem);
+    border: 1px solid rgba($white, 0.28);
+  }
+
+  figcaption {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 0.7rem;
+    font-family: var(--font-caption);
+    font-style: italic;
+    font-size: 0.88rem;
+    color: rgba($white, 0.6);
+    span:first-child { color: var(--paper); }
+  }
+
+  .specimen-canvas { cursor: crosshair; }
+}
+
+.flora-btn--paper {
+  background: var(--paper);
+  color: var(--night);
+  border-color: var(--paper);
+  &:hover { background: transparent; color: var(--paper); }
+}
+
+// --- the journal
+.flora-journal__list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.5vw, 2.5rem);
+  @media (max-width: 860px) { grid-template-columns: 1fr; }
+}
+
+.flora-journal__item {
+  display: grid;
+  gap: 0.5rem;
+  color: var(--ink);
+  text-decoration: none;
+  &:hover .flora-journal__title { text-decoration: underline; text-decoration-color: var(--rule); }
+  &:hover img { transform: scale(1.03); }
+}
+
+.flora-journal__img {
+  display: block;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  padding: 0.5rem;
+  background: var(--paper);
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1s var(--ease-out);
+  }
+}
+
+.flora-journal__meta {
+  margin-top: 0.4rem;
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+
+.flora-journal__title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.3rem, 1.9vw, 1.65rem);
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.flora-journal__by {
+  font-family: var(--font-caption);
+  font-style: italic;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+}
+
+// --- the visit
+.flora-visit {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  margin: clamp(5rem, 9vw, 8rem) var(--gutter) 0;
+  padding: clamp(2rem, 4vw, 3rem) 0 clamp(4rem, 7vw, 6rem);
+  border-top: 1px solid var(--ink);
+  color: var(--ink);
+  @media (max-width: 860px) { grid-template-columns: 1fr; }
+
+  &__place { display: grid; gap: 1.5rem; justify-items: start; }
+
+  &__title {
+    font-family: var(--font-heading);
+    font-weight: 400;
+    font-size: clamp(2.2rem, 4.6vw, 4.4rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  &__note {
+    font-family: var(--font-caption);
+    font-size: 1.1rem;
+    line-height: 1.6;
+    max-width: 48ch;
+    color: var(--ink-soft);
+  }
+
+  &__hours {
+    align-self: end;
+    div {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1rem;
+      padding: 0.85rem 0;
+      border-bottom: 1px solid var(--rule);
+      &:first-child { border-top: 1px solid var(--rule); }
+    }
+    dt { font-family: var(--font-caption); font-style: italic; color: var(--ink-soft); }
+    dd { font-variant-numeric: tabular-nums; text-align: right; }
+    a { color: var(--ink); }
+  }
+}
+
+// phones: the shelf head stacks, so the title gets the full measure
+@media (max-width: 640px) {
+  .flora-shelf__head { grid-template-columns: minmax(0, 1fr); }
+  .flora-shelf__all { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 0.4rem; }
+}

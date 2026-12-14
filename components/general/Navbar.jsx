@@ -5,7 +5,7 @@ import { useRouter, usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { useSelector } from 'react-redux';
 import { selectCount } from '@/lib/slices/cartSlice';
-import { X, ChevronDown, ChevronRight } from 'lucide-react';
+import { X, ChevronDown, ChevronRight, Menu } from 'lucide-react';
 import Image from '@/components/general/ImgWithLoader';
 import { motion, AnimatePresence } from 'framer-motion';
 import { createPortal } from 'react-dom';
@@ -15,6 +15,7 @@ import SearchBar from '@/components/general/SearchBar';
 import { getCategories, getProducts } from '@/lib/services/productService';
 import { useCart } from '@/lib/CartContext';
 import "@/styles/navbar.scss";
+import "@/styles/flora/chrome.scss";
 
 export default function Navbar() {
   const { openCart } = useCart();
@@ -175,8 +176,9 @@ export default function Navbar() {
       <div className="nav-container">
         {/* Left: Logo */}
         <div className="nav-logo">
-          <Link href="/">
-            <Image src="/big-logo-nav.webp" alt="Logo" width={204} height={40} style={{ width: 'auto', height: 'auto' }} />
+          <Link href="/" className="nav-wordmark">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/big-logo-nav.webp" alt="Vriksh Valley, home" width={204} height={40} />
           </Link>
         </div>
 
@@ -267,11 +269,13 @@ export default function Navbar() {
           <button
             className="hamburger mobile-only"
             onClick={() => setMenuOpen(!menuOpen)}
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={menuOpen}
           >
             {menuOpen ? (
               <X size={24} />
             ) : (
-              <img src="/icons/hamMenu.webp" alt="Menu" width={24} height={24} />
+              <Menu size={22} strokeWidth={1.4} aria-hidden="true" />
             )}
           </button>
         </div>

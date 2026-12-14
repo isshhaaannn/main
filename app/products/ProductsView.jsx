@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, useEffect, useLayoutEffect, useRef } from 'react';
-import { motion } from 'framer-motion';
 import Breadcrumbs from '@/components/general/Breadcrumbs';
 import { getProducts, getPriceRange } from '@/lib/productHelpers';
 import { getCategories } from '@/lib/services/productService';
@@ -11,6 +10,7 @@ import Button from '@/components/general/Button';
 import ProductGrid, { PAGE_SIZE } from '@/components/products/ProductGrid';
 import WhyChooseUs from "@/components/products/WhyChooseUs";
 import '@/styles/products.scss';
+import PlateHeader from '@/components/flora/PlateHeader';
 
 export default function ProductsView({ initial }) {
   // Read `filter` query param from `window.location.search` on the client
@@ -244,24 +244,7 @@ export default function ProductsView({ initial }) {
       <div className="products-page">
         <Breadcrumbs items={[{ label: 'Products' }]} />
       {/* Page Header */}
-        <div className="products-header">
-          <picture>
-            <source media="(max-width: 768px)" srcSet="/pages/ProductsMobile.webp" />
-            <img
-              src="/pages/ProductsDesktop.webp"
-              alt=""
-              fetchPriority="high"
-              decoding="async"
-            />
-          </picture>
-        <motion.div 
-          className="header-content"
-          
-        >
-          <h1>{pageTitle}</h1>
-          <p>{pageSubtitle}</p>
-        </motion.div>
-      </div>
+        <PlateHeader title={pageTitle} description={pageSubtitle} />
 
       <div className="main-products-container has-filters">
         {/* Backdrop Overlay */}

@@ -36,10 +36,10 @@ export default function CartModal({ isOpen, onClose }) {
       <aside className="vv-drawer__panel" ref={panelRef} tabIndex={-1}>
         <header className="vv-drawer__head">
           <div>
-            <p className="vv-drawer__eyebrow">Free shipping on every order</p>
             <h2>
               Your Cart ({count} {count === 1 ? 'item' : 'items'})
             </h2>
+            <p className="vv-drawer__eyebrow">Free shipping on every order</p>
           </div>
           <button type="button" className="vv-drawer__close" onClick={onClose} aria-label="Close cart">
             <X size={20} />

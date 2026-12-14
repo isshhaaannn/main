@@ -55,3 +55,11 @@ products_converted.json
 # browser test output
 /test-results
 /playwright-report
+
+# Blender build intermediates (regenerate with: blender -b -P 3d/build_specimens.py)
+/3d/textures/
+# design-review scratch (screenshots, contact sheets, caches)
+/.impeccable/review/
+/.impeccable/*.jpg
+/.impeccable/hook.cache.json
+/.impeccable/questions/

@@ -17,6 +17,7 @@ import CloudImage from '@/components/general/CloudImage';
 import OfferCountdown from '@/components/general/OfferCountdown';
 import '@/styles/pdp.scss';
 import '@/styles/wishlistButton.scss';
+import '@/styles/flora/pdp.scss';
 import { RETURN_SHORT } from '@/lib/policy';
 
 const WHATSAPP_NUMBER = '919204745612';

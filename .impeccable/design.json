@@ -1,0 +1,366 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-15T00:00:00Z",
+  "title": "Design System: Vriksh Valley — Flora Plates",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "primary",
+        "displayName": "Pigment Green Ink",
+        "canonical": "#14321f",
+        "tonalRamp": [
+          "#060d08",
+          "#192a1e",
+          "#2f4937",
+          "#4b6a54",
+          "#6b8c75",
+          "#8daf97",
+          "#b5d2bd",
+          "#e0f5e6"
+        ]
+      },
+      "ink-deep": {
+        "role": "primary",
+        "displayName": "Second Green",
+        "canonical": "#24472f",
+        "tonalRamp": [
+          "#050e07",
+          "#172a1d",
+          "#2c4a35",
+          "#476b51",
+          "#688d72",
+          "#8ab094",
+          "#b2d3ba",
+          "#def6e4"
+        ]
+      },
+      "madder": {
+        "role": "secondary",
+        "displayName": "Madder",
+        "canonical": "#b9502e",
+        "tonalRamp": [
+          "#1c0300",
+          "#470f00",
+          "#761f00",
+          "#a23b17",
+          "#c95e3c",
+          "#f0825f",
+          "#ffac8e",
+          "#ffdcc6"
+        ]
+      },
+      "leaf": {
+        "role": "tertiary",
+        "displayName": "Leaf",
+        "canonical": "#3d6b45",
+        "tonalRamp": [
+          "#040e05",
+          "#122b17",
+          "#254c2c",
+          "#406e47",
+          "#609068",
+          "#83b38a",
+          "#acd6b1",
+          "#daf8de"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Bone Paper",
+        "canonical": "#efebe2",
+        "tonalRamp": [
+          "#0c0b09",
+          "#272521",
+          "#45423b",
+          "#646159",
+          "#86827a",
+          "#a8a59c",
+          "#ccc9c1",
+          "#f1eee9"
+        ]
+      },
+      "paper-2": {
+        "role": "neutral",
+        "displayName": "Mat",
+        "canonical": "#e6e1d5",
+        "tonalRamp": [
+          "#0c0b08",
+          "#27251f",
+          "#454239",
+          "#656156",
+          "#868277",
+          "#a9a599",
+          "#cdc9bf",
+          "#f1eee7"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Plate Rule",
+        "canonical": "#c9c2b2",
+        "tonalRamp": [
+          "#0d0b07",
+          "#28251d",
+          "#474136",
+          "#676152",
+          "#888273",
+          "#aba495",
+          "#cfc9bb",
+          "#f2eee4"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "#4a5a4c",
+        "tonalRamp": [
+          "#080c09",
+          "#1f2820",
+          "#39463a",
+          "#566658",
+          "#778879",
+          "#99ab9b",
+          "#becec0",
+          "#e7f2e8"
+        ]
+      },
+      "night": {
+        "role": "neutral",
+        "displayName": "Night House",
+        "canonical": "#0d1a12",
+        "tonalRamp": [
+          "#080c0a",
+          "#1f2722",
+          "#39463d",
+          "#56665c",
+          "#77877c",
+          "#99aa9f",
+          "#bfcdc4",
+          "#e7f2eb"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Home wordmark title only, full width, nowrap."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Shelf part-titles over a 1px ink rule."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Plate card names, contents entries, cart lines."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "One-paragraph introductions in Caslon Text roman."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Caslon Text italic: plate numbers, Latin names, meta, section labels. Replaces tracked caps."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Geist descriptions."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Geist 500 buttons and nav."
+      },
+      "price": {
+        "displayName": "Price",
+        "purpose": "Tabular lining figures for every price, count and time."
+      }
+    },
+    "shadows": [
+      {
+        "name": "specimen-contact",
+        "value": "three.js ContactShadows: opacity 0.42 #14321f (day) / 0.7 #000000 (night), blur 2.6",
+        "purpose": "The specimen's own ground shadow; the only shadow in the world."
+      },
+      {
+        "name": "overlay-lift",
+        "value": "0 12px 32px -12px rgba(13, 26, 18, 0.25)",
+        "purpose": "Detached floating surfaces only (search suggestions; mirrored -12px upward on the sticky PDP bar; drawer uses -24px 0 60px -20px rgba(13,26,18,0.35))."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "All state transitions (CSS var --ease-out)."
+      },
+      {
+        "name": "ui",
+        "value": "0.2s–0.4s",
+        "purpose": "Hover fills, borders, underline draw, contents step-in."
+      },
+      {
+        "name": "image",
+        "value": "1–1.1s",
+        "purpose": "Photo scale 1.035 on plate hover."
+      },
+      {
+        "name": "specimen-reveal",
+        "value": "0.8s poster out / 0.9s canvas in",
+        "purpose": "Live model fades over the Blender poster."
+      },
+      {
+        "name": "press",
+        "value": "translateY(1px) 0.15s ease",
+        "purpose": "Button press."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone-sm",
+        "value": "560px"
+      },
+      {
+        "name": "callouts-off",
+        "value": "600px"
+      },
+      {
+        "name": "shelf-2col",
+        "value": "760px"
+      },
+      {
+        "name": "tablet",
+        "value": "768px"
+      },
+      {
+        "name": "hero-stack",
+        "value": "900px"
+      },
+      {
+        "name": "shelf-3col",
+        "value": "1100px"
+      }
+    ],
+    "specimen": {
+      "pipeline": "3d/build_specimens.py (Blender 5.2 headless, procedural) -> public/3d/<name>.glb + public/plates/<name>.webp poster",
+      "live": "@react-three/fiber when WebGL present and prefers-reduced-motion is off",
+      "input": "drag with inertia; ArrowLeft/ArrowRight; focusable role=img",
+      "night": "ambient 0.05, pointer-following spotLight, crosshair cursor"
+    },
+    "groundRule": "html/body default to ink ground with paper text; :has(.flora-hero, .products-page, .pdp-page, .vv-cartpage) switches to bone paper with ink text."
+  },
+  "components": [
+    {
+      "name": "Solid Button",
+      "kind": "button",
+      "refersTo": "button-solid",
+      "description": "Primary action: Shop plants, Add to cart.",
+      "html": "<button class=\"ds-btn ds-btn--solid\">Shop plants</button>",
+      "css": ":host{--paper:#efebe2;--paper-2:#e6e1d5;--ink:#14321f;--ink-soft:#4a5a4c;--night:#0d1a12;--rule:#c9c2b2;--madder:#b9502e;--leaf:#3d6b45;--ease-out:cubic-bezier(0.16,1,0.3,1);--font-heading:'Libre Caslon Display',Georgia,serif;--font-caption:'Libre Caslon Text',Georgia,serif;--font-body:Geist,'Helvetica Neue',Arial,sans-serif;} .ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:2.9rem;padding:0 1.35rem;border:1px solid var(--ink);border-radius:0;color:var(--ink);background:transparent;font:500 .9rem/1 var(--font-body);letter-spacing:.01em;cursor:pointer;transition:background-color .25s var(--ease-out),color .25s var(--ease-out);} .ds-btn:focus-visible{outline:2px solid var(--leaf);outline-offset:3px;} .ds-btn--solid{background:var(--ink);color:var(--paper);} .ds-btn--solid:hover{background:#24472f;} .ds-btn--solid:active{transform:translateY(1px);}"
+    },
+    {
+      "name": "Ruled Button",
+      "kind": "button",
+      "refersTo": "button-ruled",
+      "description": "Secondary action on paper; fills with ink on hover.",
+      "html": "<button class=\"ds-btn\">Order on WhatsApp</button>",
+      "css": ":host{--paper:#efebe2;--paper-2:#e6e1d5;--ink:#14321f;--ink-soft:#4a5a4c;--night:#0d1a12;--rule:#c9c2b2;--madder:#b9502e;--leaf:#3d6b45;--ease-out:cubic-bezier(0.16,1,0.3,1);--font-heading:'Libre Caslon Display',Georgia,serif;--font-caption:'Libre Caslon Text',Georgia,serif;--font-body:Geist,'Helvetica Neue',Arial,sans-serif;} .ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:2.9rem;padding:0 1.35rem;border:1px solid var(--ink);border-radius:0;color:var(--ink);background:transparent;font:500 .9rem/1 var(--font-body);letter-spacing:.01em;cursor:pointer;transition:background-color .25s var(--ease-out),color .25s var(--ease-out);} .ds-btn:focus-visible{outline:2px solid var(--leaf);outline-offset:3px;} .ds-btn:hover{background:var(--ink);color:var(--paper);} .ds-btn:active{transform:translateY(1px);}"
+    },
+    {
+      "name": "Paper Button (night)",
+      "kind": "button",
+      "refersTo": "button-paper",
+      "description": "Primary action on the night ground.",
+      "html": "<div class=\"ds-night\"><button class=\"ds-btn ds-btn--paper\">Book the plant doctor</button></div>",
+      "css": ":host{--paper:#efebe2;--paper-2:#e6e1d5;--ink:#14321f;--ink-soft:#4a5a4c;--night:#0d1a12;--rule:#c9c2b2;--madder:#b9502e;--leaf:#3d6b45;--ease-out:cubic-bezier(0.16,1,0.3,1);--font-heading:'Libre Caslon Display',Georgia,serif;--font-caption:'Libre Caslon Text',Georgia,serif;--font-body:Geist,'Helvetica Neue',Arial,sans-serif;} .ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:2.9rem;padding:0 1.35rem;border:1px solid var(--ink);border-radius:0;color:var(--ink);background:transparent;font:500 .9rem/1 var(--font-body);letter-spacing:.01em;cursor:pointer;transition:background-color .25s var(--ease-out),color .25s var(--ease-out);} .ds-btn:focus-visible{outline:2px solid var(--leaf);outline-offset:3px;} .ds-night{background:var(--night);padding:2rem;} .ds-btn--paper{background:var(--paper);color:var(--night);border-color:var(--paper);} .ds-btn--paper:hover{background:transparent;color:var(--paper);}"
+    },
+    {
+      "name": "Plate Card",
+      "kind": "card",
+      "refersTo": "plate-card-mat",
+      "description": "A product as a numbered plate: head, photo window, Caslon caption, ruled foot.",
+      "html": "<a class=\"ds-plate\" href=\"#\"><div class=\"ds-plate__mat\"><div class=\"ds-plate__head\"><span>Pl. IV</span><span class=\"ds-plate__code\">PLT</span></div><div class=\"ds-plate__window\"></div><span class=\"ds-plate__tag\">15% off</span></div><div class=\"ds-plate__cap\"><h3 class=\"ds-plate__name\">Areca Palm</h3><p class=\"ds-plate__meta\">Indoor Plants · pet friendly</p><div class=\"ds-plate__foot\"><span class=\"ds-plate__price\">&#8377;249 <s>&#8377;293</s></span><button class=\"ds-plate__add\">Add</button></div></div></a>",
+      "css": ":host{--paper:#efebe2;--paper-2:#e6e1d5;--ink:#14321f;--ink-soft:#4a5a4c;--night:#0d1a12;--rule:#c9c2b2;--madder:#b9502e;--leaf:#3d6b45;--ease-out:cubic-bezier(0.16,1,0.3,1);--font-heading:'Libre Caslon Display',Georgia,serif;--font-caption:'Libre Caslon Text',Georgia,serif;--font-body:Geist,'Helvetica Neue',Arial,sans-serif;} .ds-plate{display:flex;flex-direction:column;gap:.85rem;width:240px;color:var(--ink);text-decoration:none;} .ds-plate__mat{position:relative;padding:.6rem .6rem .75rem;background:var(--paper);border:1px solid var(--rule);transition:border-color .4s var(--ease-out);} .ds-plate:hover .ds-plate__mat{border-color:var(--ink);} .ds-plate:focus-visible{outline:2px solid var(--leaf);outline-offset:3px;} .ds-plate__head{display:flex;justify-content:space-between;align-items:baseline;padding:0 .15rem .5rem;font:italic .8rem var(--font-caption);color:var(--ink-soft);} .ds-plate__code{font:normal .66rem var(--font-body);font-variant-numeric:tabular-nums;} .ds-plate__window{aspect-ratio:4/5;background:var(--paper-2);outline:1px solid rgba(20,50,31,.12);outline-offset:-1px;} .ds-plate__tag{position:absolute;top:2.4rem;left:0;padding:.28rem .55rem .24rem;background:var(--madder);color:var(--paper);font:500 .68rem var(--font-body);} .ds-plate__cap{display:grid;gap:.3rem;} .ds-plate__name{margin:0;font:400 1.2rem/1.15 var(--font-heading);} .ds-plate__meta{margin:0;font:italic .85rem var(--font-caption);color:var(--ink-soft);} .ds-plate__foot{display:flex;justify-content:space-between;align-items:center;margin-top:.35rem;padding-top:.6rem;border-top:1px solid var(--rule);} .ds-plate__price{font:500 1rem var(--font-body);font-variant-numeric:tabular-nums lining-nums;} .ds-plate__price s{font-weight:400;font-size:.82rem;color:var(--ink-soft);} .ds-plate__add{min-height:2.25rem;padding:0 .9rem;border:1px solid var(--ink);border-radius:0;background:transparent;color:var(--ink);font:500 .8rem/1 var(--font-body);cursor:pointer;transition:background-color .25s var(--ease-out),color .25s var(--ease-out);} .ds-plate__add:hover{background:var(--ink);color:var(--paper);}"
+    },
+    {
+      "name": "Sold-out Stamp",
+      "kind": "custom",
+      "refersTo": "sold-out-stamp",
+      "description": "Sold out as a struck plate: madder strike on the number, rotated italic stamp.",
+      "html": "<div class=\"ds-sold\"><span class=\"ds-sold__no\">Pl. VII</span><div class=\"ds-sold__win\"><span class=\"ds-sold__stamp\">Sold out</span></div></div>",
+      "css": ":host{--paper:#efebe2;--paper-2:#e6e1d5;--ink:#14321f;--ink-soft:#4a5a4c;--night:#0d1a12;--rule:#c9c2b2;--madder:#b9502e;--leaf:#3d6b45;--ease-out:cubic-bezier(0.16,1,0.3,1);--font-heading:'Libre Caslon Display',Georgia,serif;--font-caption:'Libre Caslon Text',Georgia,serif;--font-body:Geist,'Helvetica Neue',Arial,sans-serif;} .ds-sold{width:200px;padding:.6rem;border:1px solid var(--rule);background:var(--paper);} .ds-sold__no{font:italic .8rem var(--font-caption);color:var(--ink-soft);text-decoration:line-through;text-decoration-color:var(--madder);} .ds-sold__win{position:relative;margin-top:.5rem;aspect-ratio:4/5;background:var(--paper-2);} .ds-sold__stamp{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%) rotate(-8deg);padding:.35rem .8rem;border:1.5px solid var(--madder);color:var(--madder);background:rgba(239,235,226,.86);font:italic 1rem var(--font-caption);}"
+    },
+    {
+      "name": "Contents Index",
+      "kind": "nav",
+      "description": "Front-matter list of sections: Roman numeral, Caslon name, dotted leader, tabular count.",
+      "html": "<nav class=\"ds-contents\"><h2>Contents</h2><a class=\"ds-contents__item is-active\" href=\"#\"><span class=\"no\">I</span><span class=\"name\">Plants</span><span class=\"lead\"></span><span class=\"ct\">225</span></a><a class=\"ds-contents__item\" href=\"#\"><span class=\"no\">II</span><span class=\"name\">Seeds</span><span class=\"lead\"></span><span class=\"ct\">35</span></a></nav>",
+      "css": ":host{--paper:#efebe2;--paper-2:#e6e1d5;--ink:#14321f;--ink-soft:#4a5a4c;--night:#0d1a12;--rule:#c9c2b2;--madder:#b9502e;--leaf:#3d6b45;--ease-out:cubic-bezier(0.16,1,0.3,1);--font-heading:'Libre Caslon Display',Georgia,serif;--font-caption:'Libre Caslon Text',Georgia,serif;--font-body:Geist,'Helvetica Neue',Arial,sans-serif;} .ds-contents{width:320px;border-top:1px solid var(--ink);padding-top:.75rem;color:var(--ink);} .ds-contents h2{margin:0 0 .35rem;font:italic 400 .95rem var(--font-caption);color:var(--ink-soft);} .ds-contents__item{display:grid;grid-template-columns:2.4rem auto 1fr auto;align-items:baseline;gap:.5rem;padding:.42rem 0;color:var(--ink);text-decoration:none;border-bottom:1px solid rgba(20,50,31,.1);} .ds-contents__item>*{transition:transform .35s var(--ease-out);} .ds-contents__item:hover>*,.ds-contents__item:focus-visible>*,.ds-contents__item.is-active>*{transform:translateX(.4rem);} .ds-contents__item:focus-visible{outline:2px solid var(--leaf);outline-offset:3px;} .no{font:italic .85rem var(--font-caption);color:var(--ink-soft);} .is-active .no{color:var(--madder);} .name{font:1.3rem/1.1 var(--font-heading);} .lead{align-self:end;margin-bottom:.35em;border-bottom:1px dotted rgba(20,50,31,.35);} .ct{font:.8rem var(--font-body);font-variant-numeric:tabular-nums;color:var(--ink-soft);}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Square ruled field; focus turns the border ink, caret is madder.",
+      "html": "<input class=\"ds-input\" placeholder=\"Search plants\">",
+      "css": ":host{--paper:#efebe2;--paper-2:#e6e1d5;--ink:#14321f;--ink-soft:#4a5a4c;--night:#0d1a12;--rule:#c9c2b2;--madder:#b9502e;--leaf:#3d6b45;--ease-out:cubic-bezier(0.16,1,0.3,1);--font-heading:'Libre Caslon Display',Georgia,serif;--font-caption:'Libre Caslon Text',Georgia,serif;--font-body:Geist,'Helvetica Neue',Arial,sans-serif;} .ds-input{width:260px;padding:.7rem .8rem;background:var(--paper);border:1px solid var(--rule);border-radius:0;color:var(--ink);font:400 .95rem var(--font-body);caret-color:var(--madder);} .ds-input:hover{border-color:var(--ink-soft);} .ds-input:focus,.ds-input:focus-visible{outline:none;border-color:var(--ink);}"
+    },
+    {
+      "name": "Specimen Callout",
+      "kind": "custom",
+      "description": "Label pinned to a point on the 3D model: dot, ink leader, ruled paper label. Hidden at 600px and below.",
+      "html": "<span class=\"ds-callout\"><span class=\"dot\"></span><span class=\"rule\"></span><span class=\"txt\"><em>Light</em>Low to bright, indirect</span></span>",
+      "css": ":host{--paper:#efebe2;--paper-2:#e6e1d5;--ink:#14321f;--ink-soft:#4a5a4c;--night:#0d1a12;--rule:#c9c2b2;--madder:#b9502e;--leaf:#3d6b45;--ease-out:cubic-bezier(0.16,1,0.3,1);--font-heading:'Libre Caslon Display',Georgia,serif;--font-caption:'Libre Caslon Text',Georgia,serif;--font-body:Geist,'Helvetica Neue',Arial,sans-serif;} .ds-callout{display:inline-flex;align-items:center;white-space:nowrap;} .dot{width:7px;height:7px;border-radius:50%;background:var(--paper);border:1.5px solid var(--ink);} .rule{width:4rem;height:1px;background:var(--ink);} .txt{display:grid;margin-left:.35rem;padding:.3rem .5rem .32rem;background:rgba(239,235,226,.92);border:1px solid var(--rule);font:.78rem/1.3 var(--font-body);color:var(--ink);} .txt em{font:italic .85rem var(--font-caption);}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Living Flora",
+    "overview": "The storefront is set as a botanical flora in the Company School / Roxburgh *Flora Indica* tradition: bone laid paper, pigment-green ink, hairline plate rules, and every product a numbered plate with a Caslon italic caption beneath it. The type and the rules make the page. Colour stays almost entirely in the photographs and the 3D specimens. One warm madder mark is kept for offers and stamps.\n\nPages are light, with a few dark \"night house\" moments where a live specimen is lit by a lamp. The hero holds a real 3D specimen (Blender-built, rendered live with three.js) that you can turn. Density is that of a catalogue: generous section breaks, tight ruled grids inside them.\n\nThe world rejects the generic plant-shop look: green-gradient heroes, rounded product cards, pills, soft drop shadows.",
+    "keyCharacteristics": [
+      "Bone paper ground, green ink, 1px plate rules; flat, square corners throughout.",
+      "Caslon Display for titles, Caslon Text italic for captions and Latin names, Geist for interface and prices.",
+      "Products are plates: Roman plate number and category code at the head, caption below.",
+      "State is shown as marks (madder tag, struck number, rotated stamp), never as coloured chips.",
+      "Live 3D specimens with a Blender poster underneath, and callouts pinned to the model."
+    ],
+    "rules": [
+      {
+        "name": "The One Madder Mark Rule",
+        "body": "Madder marks an offer, a loss or a warning. It is never used as decoration or as a button fill.",
+        "section": "colors"
+      },
+      {
+        "name": "The Dark Ground Rule",
+        "body": "Only the redesigned core pages (home `.flora-hero`, listings `.products-page`, product `.pdp-page`, cart `.vv-cartpage`) sit on bone, through a `:has()` rule on `html`/`body`. Every other route was drawn for cream-on-green and keeps an ink ground (`html`, `body` = ink, text = paper) until it is redesigned. A new page joins the bone ground by adding its root class to that `:has()` list. Don't flip the global default.",
+        "section": "colors"
+      },
+      {
+        "name": "The Italic Caption Rule",
+        "body": "Small labels are set in Caslon italic in sentence case, never in tracked capitals. Filter headings, badges, section labels and footer heads all follow it.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Rule",
+        "body": "Numerals that line up (prices, counts, hours, quantities) are always tabular lining figures.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Plate Rule",
+        "body": "Nothing sitting on the page has a shadow. Only surfaces that detach and float over content get one.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do set every product as a plate: Roman plate number, category code, Caslon name, italic meta, tabular price.",
+      "Do show state as a mark: madder tag for offers, struck number and stamp for sold out, tick for added.",
+      "Do load the poster before any 3D, and gate the live model on WebGL and motion preference.",
+      "Do add a redesigned page's root class to the bone-ground `:has()` rule. Leave unredesigned pages on ink.",
+      "Do use `--ease-out` (cubic-bezier(0.16, 1, 0.3, 1)) for state transitions, 0.2–0.4s for UI and about 1s for image scale."
+    ],
+    "donts": [
+      "Don't round corners on any surface. The callout dot is the only circle.",
+      "Don't use gradients: no green-gradient heroes, gradient buttons or gradient text. The `$gradient-*` variables are legacy and unused in Flora.",
+      "Don't put eyebrow or kicker labels above headings. A qualifying line goes under the title in italic, as in \"in Plants\".",
+      "Don't set tracked or uppercase labels. Use Caslon italic captions in sentence case.",
+      "Don't give on-page cards, chips or buttons shadows, and don't use madder as a fill for actions."
+    ]
+  }
+}

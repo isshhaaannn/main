@@ -1,0 +1,4 @@
+{
+  "prompt": "Origin: procedural Blender 5.2 model 'terracotta' built and Cycles-rendered (transparent, 160 samples) by 3d/build_specimens.py in this repo; no AI image generation. Rebuild: blender -b -P 3d/build_specimens.py -- glb renders 160 terracotta",
+  "createdAt": "2026-12-14T20:03:12.243Z"
+}

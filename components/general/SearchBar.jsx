@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
-import { X, Clock, TrendingUp, Trash2 } from 'lucide-react';
+import { X, Search, Clock, TrendingUp, Trash2 } from 'lucide-react';
 import Image from '@/components/general/ImgWithLoader';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useRouter } from 'next/navigation';
@@ -128,14 +128,9 @@ export default function SearchBar() {
       >
         <div className="icon-wrapper">
           {searchOpen ? (
-            <X size={22} />
+            <X size={20} strokeWidth={1.4} />
           ) : (
-            <Image 
-              src="/icons/search-icon.webp" 
-              alt="Search" 
-              width={22} 
-              height={22}
-            />
+            <Search size={20} strokeWidth={1.4} aria-hidden="true" />
           )}
         </div>
         <span className="search-text nav-action-label">Search</span>

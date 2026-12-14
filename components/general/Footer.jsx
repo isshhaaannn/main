@@ -1,20 +1,49 @@
 'use client';
-import { motion } from 'framer-motion';
 import Link from 'next/link';
-import { 
-  siFacebook, 
-  siInstagram, 
-  siX, 
-  siYoutube,
-  siPinterest,
-  siThreads,
-} from 'simple-icons';
-import '@/styles/footer.scss';
 import { useState } from 'react';
+import { siFacebook, siInstagram, siX, siYoutube, siPinterest, siThreads } from 'simple-icons';
 import { showErrorToast, showSuccessToast } from '@/lib/toastHelpers';
+import '@/styles/flora/footer.scss';
+
+const COLUMNS = [
+  {
+    title: 'The nursery',
+    links: [
+      ['Our Story', '/our-story'],
+      ['Plant Doctor', '/plant-doctor'],
+      ['Journal', '/blogs'],
+      ['Contact Us', '/contact-us'],
+    ],
+  },
+  {
+    title: 'Orders',
+    links: [
+      ['Track Order', '/track-order'],
+      ['FAQs', '/faqs'],
+      ['Shipping Policies', '/shipping-policies'],
+      ['Cancellation & Refund Policy', '/cancellation-refund'],
+    ],
+  },
+  {
+    title: 'Terms',
+    links: [
+      ['Terms of Services', '/terms-of-services'],
+      ['Terms and Conditions', '/terms-conditions'],
+      ['Privacy Policy', '/privacy-policy'],
+    ],
+  },
+];
+
+const SOCIAL = [
+  ['Instagram', 'http://www.instagram.com/vrikshvalley/', siInstagram],
+  ['Facebook', 'http://www.facebook.com/people/Vriksh-Valley/61569081213347/', siFacebook],
+  ['YouTube', 'https://youtube.com/@vrikshvalley?si=Bb5SIkCKUsj7u7s8', siYoutube],
+  ['Pinterest', 'https://in.pinterest.com/vrikshvalley/', siPinterest],
+  ['Threads', 'https://www.threads.com/@vrikshvalley', siThreads],
+  ['X', 'http://x.com/VrikshValley', siX],
+];
 
 export default function Footer() {
-  const [openSections, setOpenSections] = useState([]);
   const [subscribing, setSubscribing] = useState(false);
 
   const handleSubscribe = async (e) => {
@@ -39,177 +68,62 @@ export default function Footer() {
     }
   };
 
-  const toggleSection = (key) => {
-    setOpenSections((prev) => (prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key]));
-  };
-
-  const fadeUpVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: { opacity: 1, y: 0 }
-  };
-
   return (
-    <footer className="footer">
-      <div className="footer-container">
-        <motion.div 
-          className="footer-section"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.3 }}
-          variants={fadeUpVariants}
-          transition={{ duration: 0.6 }}
-        >
-          <div className="section-head">
-            <h3>About</h3>
-            <button
-              type="button"
-              className="section-toggle"
-              aria-expanded={openSections.includes('about')}
-              aria-controls="footer-about-body"
-              onClick={() => toggleSection('about')}
-              aria-label="Toggle About"
-            >
-              <svg className="toggle-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
-                <path d="M6 9l6 6 6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-              </svg>
-            </button>
+    <footer className="colophon">
+      <div className="colophon__top">
+        <form className="colophon__letters" onSubmit={handleSubscribe}>
+          <h2 className="colophon__title">Letters from the nursery</h2>
+          <p className="colophon__note">New arrivals, seasonal care and the odd offer. Once or twice a month.</p>
+          <div className="colophon__field">
+            <label htmlFor="footer-email" className="sr-only">Email address</label>
+            <input id="footer-email" name="email" type="email" required autoComplete="email" placeholder="Your email address" />
+            <button type="submit" disabled={subscribing}>{subscribing ? 'Signing up…' : 'Sign up'}</button>
           </div>
-          <div id="footer-about-body" className={`section-body ${openSections.includes('about') ? 'open' : ''}`}>
+        </form>
+
+        <nav className="colophon__index" aria-label="Footer">
+          {COLUMNS.map((col) => (
+            <div key={col.title} className="colophon__col">
+              <h3>{col.title}</h3>
+              <ul>
+                {col.links.map(([label, href]) => (
+                  <li key={href}>
+                    <Link href={href}>{label}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+          <div className="colophon__col">
+            <h3>Get in touch</h3>
             <ul>
-              <li><Link href="/about-us">About Us</Link></li>
-              <li><Link href="/our-story">Our Story</Link></li>
-              <li><Link href="/terms-of-services">Terms of Services</Link></li>
-              <li><Link href="/privacy-policy">Privacy Policy</Link></li>
-              <li><Link href="/contact-us">Contact Us</Link></li>
-              <li><Link href="/cancellation-refund">Cancellation & Refund Policy</Link></li>
+              <li><a href="tel:+919204745612">+91 92047 45612</a></li>
+              <li><a href="https://wa.me/919204745612" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+              <li><a href="mailto:contact@vrikshvalley.com">contact@vrikshvalley.com</a></li>
+              <li><a href="https://wa.me/919204745612?text=I%20am%20interested%20in%20bulk%20orders" target="_blank" rel="noopener noreferrer">Corporate orders</a></li>
             </ul>
           </div>
-        </motion.div>
-
-        <motion.div 
-          className="footer-section"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.3 }}
-          variants={fadeUpVariants}
-          transition={{ duration: 0.6, delay: 0.1 }}
-        >
-          <div className="section-head">
-            <h3>Customer Care</h3>
-            <button
-              type="button"
-              className="section-toggle"
-              aria-expanded={openSections.includes('care')}
-              aria-controls="footer-care-body"
-              onClick={() => toggleSection('care')}
-              aria-label="Toggle Customer Care"
-            >
-              <svg className="toggle-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
-                <path d="M6 9l6 6 6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-              </svg>
-            </button>
-          </div>
-          <div id="footer-care-body" className={`section-body ${openSections.includes('care') ? 'open' : ''}`}>
-            <ul>
-              <li><Link href="/track-order">Track Order</Link></li>
-              <li><Link href="/faqs">FAQs</Link></li>
-              <li><Link href="/shipping-policies">Shipping Policies</Link></li>
-              <li><Link href="/terms-conditions">Terms and Conditions</Link></li>
-            </ul>
-          </div>
-        </motion.div>
-
-        <motion.div 
-          className="footer-section"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.3 }}
-          variants={fadeUpVariants}
-          transition={{ duration: 0.6, delay: 0.2 }}
-        >
-          <div className="section-head">
-            <h3>Get in Touch</h3>
-            <button
-              type="button"
-              className="section-toggle"
-              aria-expanded={openSections.includes('contact')}
-              aria-controls="footer-contact-body"
-              onClick={() => toggleSection('contact')}
-              aria-label="Toggle Get in Touch"
-            >
-              <svg className="toggle-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
-                <path d="M6 9l6 6 6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-              </svg>
-            </button>
-          </div>
-          <div id="footer-contact-body" className={`section-body ${openSections.includes('contact') ? 'open' : ''}`}>
-            <ul>
-              <li><a href="tel:+919204745612">Call: +91 92047 45612</a></li>
-              <li><a href="mailto:contact@vrikshvalley.com">Email: contact@vrikshvalley.com</a></li>
-              <li><a href="https://wa.me/919204745612" target="_blank">WhatsApp: +91 92047 45612</a></li>
-            </ul>
-          </div>
-        </motion.div>
-
-        <motion.div 
-          className="footer-section newsletter"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.3 }}
-          variants={fadeUpVariants}
-          transition={{ duration: 0.6, delay: 0.3 }}
-        >
-          <h3>Sign up for Newsletter</h3>
-          <form onSubmit={handleSubscribe}>
-            <input type="email" name="email" placeholder="Enter your email" required autoComplete="email" />
-            <button type="submit" disabled={subscribing}>{subscribing ? "Subscribing..." : "Subscribe"}</button>
-          </form>
-          <div className="social-icons">
-            <a href="http://www.facebook.com/people/Vriksh-Valley/61569081213347/" aria-label="Facebook">
-              <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-                <path d={siFacebook.path} />
-              </svg>
-            </a>
-            <a href="http://www.instagram.com/vrikshvalley/" aria-label="Instagram">
-              <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-                <path d={siInstagram.path} />
-              </svg>
-            </a>
-            <a href="http://x.com/VrikshValley" aria-label="X (Twitter)">
-              <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-                <path d={siX.path} />
-              </svg>
-            </a>
-            <a href="https://youtube.com/@vrikshvalley?si=Bb5SIkCKUsj7u7s8" aria-label="YouTube">
-              <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-                <path d={siYoutube.path} />
-              </svg>
-            </a>
-            <a href="https://in.pinterest.com/vrikshvalley/" aria-label="Pinterest">
-              <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-                <path d={siPinterest.path} />
-              </svg>
-            </a>
-            <a href="https://www.threads.com/@vrikshvalley" aria-label="Threads">
-              <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-                <path d={siThreads.path} />
-              </svg>
-            </a>
-          </div>
-        </motion.div>
+        </nav>
       </div>
 
-      <motion.div 
-        className="footer-bottom"
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.3 }}
-        variants={fadeUpVariants}
-        transition={{ duration: 0.6, delay: 0.4 }}
-      >
-        <p>© {new Date().getFullYear()} Vriksh Valley. All rights reserved.</p>
-        <p>Run and managed by Vryks Studios</p>
-      </motion.div>
+      <div className="colophon__base">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="colophon__logo" src="/big-logo-nav.webp" alt="Vriksh Valley" width={204} height={40} />
+        <ul className="colophon__social">
+          {SOCIAL.map(([name, href, icon]) => (
+            <li key={name}>
+              <a href={href} target="_blank" rel="noopener noreferrer" aria-label={name}>
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                  <path d={icon.path} fill="currentColor" />
+                </svg>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p className="colophon__small">
+          © {new Date().getFullYear()} Vriksh Valley. All rights reserved. Run and managed by Vryks Studios.
+        </p>
+      </div>
     </footer>
   );
 }

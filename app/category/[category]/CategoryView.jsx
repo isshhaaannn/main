@@ -19,8 +19,8 @@ import ProductGrid, { PAGE_SIZE } from '@/components/products/ProductGrid';
 import 'swiper/css';
 import 'swiper/css/navigation';
 import '@/styles/products.scss';
+import PlateHeader from '@/components/flora/PlateHeader';
 import { subcategoryImage } from '@/lib/subcategoryImages';
-import { heroImageVars } from '@/components/products/heroImage';
 
 export default function CategoryView({ initialCategory, initial }) {
   const params = useParams();
@@ -206,18 +206,12 @@ export default function CategoryView({ initialCategory, initial }) {
           ]} 
         />
         
-        {/* Category Header */}
-        <div 
-          className="products-header"
-          style={heroImageVars(category.imageUrl)}
-        >
-          <div className="header-content">
-            <div className="category-icon">{category.icon}</div>
-            <h1>{category.name}</h1>
-            <p>{category.description || `Browse our collection of ${category.name.toLowerCase()}`}</p>
-            <p className="products-count">{totalProducts} products available</p>
-          </div>
-        </div>
+        <PlateHeader
+          title={category.name}
+          description={category.description || `Browse our collection of ${category.name.toLowerCase()}`}
+          count={totalProducts}
+          category={categorySlug}
+        />
 
        
 

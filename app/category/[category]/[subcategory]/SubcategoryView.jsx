@@ -14,8 +14,7 @@ import { ChevronDown, X, Grid, List, Search } from 'lucide-react';
 import TheLoader from '@/components/general/TheLoader';
 import ProductGrid, { PAGE_SIZE } from '@/components/products/ProductGrid';
 import '@/styles/products.scss';
-import { heroImageVars } from '@/components/products/heroImage';
-import { subcategoryImage } from '@/lib/subcategoryImages';
+import PlateHeader from '@/components/flora/PlateHeader';
 
 export default function SubcategoryView({ initialCategory, initialSubcategory, initial }) {
   const params = useParams();
@@ -212,17 +211,12 @@ export default function SubcategoryView({ initialCategory, initialSubcategory, i
         />
         
         {/* Subcategory Header */}
-        <div 
-          className="products-header"
-          style={heroImageVars(subcategoryImage(subcategory))}
-        >
-          <div className="header-content">
-            <div className="category-icon">{category.icon}</div>
-            <h1>{subcategory.name}</h1>
-            <p>Browse our collection of {subcategory.name.toLowerCase()} in <a href={`/category/${categorySlug}`} style={{color: 'inherit', textDecoration: 'underline', padding: 0}}>{category.name}</a></p>
-            <p className="products-count">{totalProducts} products available</p>
-          </div>
-        </div>
+        <PlateHeader
+          title={subcategory.name}
+          kicker={<>in <Link prefetch={false} href={`/category/${categorySlug}`}>{category.name}</Link></>}
+          count={totalProducts}
+          category={categorySlug}
+        />
 
         <div className="main-products-container has-filters">
           {/* Backdrop Overlay */}
