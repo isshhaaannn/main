@@ -53,7 +53,8 @@ function useLeaves(root) {
 const FIT = 0.86; // every specimen is scaled to stand this tall (or wide) in the plate
 
 function Model({ src, scale, turn, wind, callouts, onReady }) {
-  const { scene } = useGLTF(src);
+  // Our GLBs are uncompressed: skip the Draco/meshopt decoders (their WASM is blocked by the CSP).
+  const { scene } = useGLTF(src, false, false);
   const root = useMemo(() => {
     const r = scene.clone(true);
     // fit: stand it on the ground, centred, at a common size
@@ -301,4 +302,4 @@ export default function SpecimenCanvas({
   );
 }
 
-export const preloadSpecimens = (names) => names.forEach((n) => useGLTF.preload(`/3d/${n}.glb`));
+export const preloadSpecimens = (names) => names.forEach((n) => useGLTF.preload(`/3d/${n}.glb`, false, false));
