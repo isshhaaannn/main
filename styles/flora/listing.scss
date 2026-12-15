@@ -6,6 +6,7 @@
   color: var(--ink);
 
   &__title { position: relative; }
+  .spread { padding-bottom: 0.2em; } // room for descenders above the rule
 
   // the specimen stands on the rule, between the two halves of the line
   &__specimen {
@@ -33,7 +34,7 @@
 
   @media (max-width: 700px) {
     &.has-specimen .spread { min-height: 0; display: grid; gap: 0.1em; justify-items: start; padding-right: 8rem; padding-top: 1rem; font-size: clamp(3rem, calc(64vw / (var(--longest) * 0.46)), 6rem); }
-    &__specimen { left: auto; right: -0.75rem; width: 9.5rem; height: 13rem; transform: none; }
+    &__specimen { left: auto; right: -1rem; width: 12rem; height: 13rem; transform: none; }
   }
 }
 

@@ -135,7 +135,9 @@
   @media (max-width: 700px) {
     flex-wrap: wrap;
     gap: 0 0.3em;
-    font-size: clamp(3rem, calc(84vw / (var(--longest, var(--len)) * 0.48)), 8rem);
+    font-size: clamp(2.1rem, calc(84vw / (var(--longest, var(--len)) * 0.48)), 8rem);
+    line-height: 0.92;
+    > span { white-space: normal; text-wrap: balance; }
   }
 }
 
