@@ -1,81 +1,25 @@
-'use client';
-
-import { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
 import ProductListCard from '@/components/products/ProductListCard';
-import { getProducts } from '@/lib/services/productService';
-import AnimatedText from '@/components/general/AnimatedText';
-import '@/styles/premiumCollection.scss';
+import QuietHero from '@/components/flora/QuietHero';
+import { getCards } from '@/lib/server/catalogue';
+import { selectProducts } from '@/lib/catalogue';
+import '@/styles/products.scss';
 
-export default function PremiumCollectionPage() {
-  const [products, setProducts] = useState([]);
-  const [loading, setLoading] = useState(true);
+export const revalidate = 300;
 
-  useEffect(() => {
-    async function fetchProducts() {
-      try {
-        const { data: premiumProducts } = await getProducts({
-          priceRange: { min: 500 },
-          sortBy: 'price-desc',
-          pageSize: 60
-        });
-        setProducts(premiumProducts || []);
-      } catch (error) {
-        console.error('Error fetching premium products:', error);
-      } finally {
-        setLoading(false);
-      }
-    }
-    fetchProducts();
-  }, []);
+export default async function PremiumCollectionPage() {
+  const cards = await getCards().catch(() => []);
+  const products = selectProducts(cards, { priceRange: { min: 500 }, sortBy: 'price-desc', pageSize: 60 }).data;
 
   return (
-    <div className="premium-collection-page">
-      <motion.div
-        className="premium-hero"
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-      >
-        <div className="hero-content">
-          <p className="cursive-subtitle">Luxury Greens</p>
-          <AnimatedText
-            as="h1"
-            text="Premium Collection"
-            className="hero-title"
-            delay={0.1}
-            stagger={0.05}
-          />
-          <AnimatedText
-            as="p"
-            text="A curated selection of premium plants and planters above ₹500"
-            className="hero-subtitle"
-            delay={0.2}
-            stagger={0.02}
-          />
-        </div>
-      </motion.div>
-
-      <div className="premium-container">
-        {loading ? (
-          <div className="loading">Loading premium products...</div>
-        ) : products.length > 0 ? (
-          <div className="premium-grid">
-            {products.map((product, index) => (
-              <motion.div
-                key={product.id}
-                className="premium-card"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.5, delay: index * 0.05 }}
-              >
-                <ProductListCard product={product} viewMode="grid" />
-              </motion.div>
-            ))}
+    <div className="quiet">
+      <QuietHero title="Premium Collection" subtitle="A curated selection of premium plants and planters above ₹500" still="anthurium" index={false} />
+      <div className="quiet-body">
+        {products.length > 0 ? (
+          <div className="ruled" style={{ '--cols': 4 }}>
+            {products.map((p, i) => <ProductListCard key={p.id} product={p} index={i} />)}
           </div>
         ) : (
-          <div className="no-results">No premium products available</div>
+          <p>No premium products available</p>
         )}
       </div>
     </div>

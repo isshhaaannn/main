@@ -1,14 +1,10 @@
 'use client';
 import { useEffect } from 'react';
-import Image from 'next/image';
-import Breadcrumbs from '@/components/general/Breadcrumbs';
 import { setStickyHeaderData } from '@/lib/stickyHeaderStore';
-import { useSplitType } from '@/lib/hooks/useSplitType';
-import '@/styles/pages.scss';
 import { RETURN_RULE, RETURN_REMEDY, RETURN_WINDOW_HOURS, damageReportLink } from '@/lib/policy';
+import QuietHero from '@/components/flora/QuietHero';
 
 export default function CancellationReturn() {
-  const bannerRef = useSplitType('.hero-banner h1', { delay: 0.1, stagger: 0.05, duration: 0.7 });
 
   useEffect(() => {
     setStickyHeaderData({ title: "Cancellation & Refund Policy", subtitle: "Clear and transparent policies for your peace of mind" });
@@ -16,34 +12,10 @@ export default function CancellationReturn() {
   }, []);
 
   return (
-    <div className="page-container">
-      
-      {/* Hero Banner */}
-      <div className="hero-banner" ref={bannerRef}>
-        <picture>
-          <source media="(max-width: 768px)" srcSet="/pages/CancellationTermsMobile.webp" />
-          <Image
-            src="/pages/CancellationTermsDesktop.webp"
-            alt="Cancellation & Refund Policy - Vriksh Valley"
-            fill
-            priority
-            className="hero-image"
-            style={{ objectFit: 'cover' }}
-          />
-        </picture>
-        <div className="hero-overlay">
-          <h1>Cancellation & Refund Policy</h1>
-          <p>Clear and transparent policies for your peace of mind</p>
-        </div>
-      </div>
+    <div className="quiet">
+      <QuietHero title="Cancellation & Refund Policy" subtitle="Clear and transparent policies for your peace of mind" still="stone" />
 
-      <Breadcrumbs items={[{ label: 'Cancellation & Return Policy' }]} />
-      
-      <div className="page-content">
-        <div className="page-header">
-          <h1>Cancellation and Refund Policy – Vriksh Valley</h1>
-          <p>Clear and transparent policies for your peace of mind</p>
-        </div>
+      <div className="quiet-body">
 
         <div className="content-section">
           <h2>What we take back</h2>

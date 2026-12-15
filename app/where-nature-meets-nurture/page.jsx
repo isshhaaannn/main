@@ -1,47 +1,21 @@
 "use client";
 import React, { useEffect } from "react";
 import Link from "next/link";
-import Image from "next/image";
-import Breadcrumbs from "@/components/general/Breadcrumbs";
 import { setStickyHeaderData } from "@/lib/stickyHeaderStore";
-import { useSplitType } from "@/lib/hooks/useSplitType";
-import "../../styles/pages.scss";
+import QuietHero from '@/components/flora/QuietHero';
 
 export default function WhereNatureMeetsNurturePage() {
-  const bannerRef = useSplitType('.hero-banner h1', { delay: 0.1, stagger: 0.05, duration: 0.7 });
 
   useEffect(() => {
     setStickyHeaderData({ title: "Where Nature Meets Nurture", subtitle: "A Journey Home to Green" });
     return () => setStickyHeaderData({ title: null, subtitle: null });
   }, []);
   return (
-    <div className="page-container">      
+    <div className="quiet">      
       {/* Hero Banner */}
-      {/* Hero Banner */}
-      <div className="hero-banner" ref={bannerRef}>
-        <picture>
-          <source 
-            media="(max-width: 768px)" 
-            srcSet="/sections/bringNature.webp" 
-          />
-          <Image
-            src="/sections/bringNature.webp"
-            alt="Where Nature Meets Nurture - Vriksh Valley"
-            fill
-            priority
-            className="hero-image"
-            style={{ objectFit: 'cover' }}
-          />
-        </picture>
-        <div className="hero-overlay">
-          <h1>Where Nature Meets Nurture</h1>
-          <p>A Journey Home to Green</p>
-        </div>
-      </div>
+      <QuietHero title="Where Nature Meets Nurture" subtitle="A Journey Home to Green" still="calathea" />
 
-      <Breadcrumbs items={[{ label: 'Where Nature Meets Nurture' }]} />
-      
-      <div className="page-content">
+      <div className="quiet-body">
         <section className="content-section">
           <h2>The Beginning</h2>
           <p>

@@ -26,6 +26,8 @@
   --ink-soft: #{$ink-soft};
   --night: #{$night};
   --rule: #{$rule};
+  --line: #7f8f81; // table lines
+  --panel: #d9d6cb; // behind studio stills and product photos
   --madder: #{$yellow};
   --leaf: #{$teal};
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -626,15 +628,13 @@ html body {
 // ============================================================
 // Flora Plates base (2026-12 redesign)
 // ============================================================
-// Pages outside the redesign were drawn for a dark page (cream text on green),
-// so they keep a deep-green ground; the redesigned storefront pages sit on bone.
-html { background: var(--ink); }
-body { background: var(--ink); color: var(--paper); font-family: var(--font-body); }
-html:has(body .flora-hero, body .products-page, body .pdp-page, body .vv-cartpage),
-body:has(.flora-hero, .products-page, .pdp-page, .vv-cartpage) {
+// One paper for every page; the dark moments are scenes, not page grounds.
+html,
+body {
   background: var(--paper);
   color: var(--ink);
 }
+body { font-family: var(--font-body); }
 ::selection { background: var(--ink); color: var(--paper); }
 html { scrollbar-color: var(--ink-soft) var(--paper-2); }
 ::-webkit-scrollbar { width: 10px; height: 10px; }

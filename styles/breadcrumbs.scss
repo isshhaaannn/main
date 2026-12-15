@@ -4,7 +4,7 @@
   background: $white;
   border-bottom: 1px solid rgba($teal, 0.15);
   padding: 0.35rem 2rem;
-  position: sticky;
+  position: static;
   top: 60px;
   z-index: 1000;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);

@@ -1,13 +1,9 @@
 'use client';
 import { useEffect } from 'react';
-import Image from 'next/image';
-import Breadcrumbs from '@/components/general/Breadcrumbs';
 import { setStickyHeaderData } from '@/lib/stickyHeaderStore';
-import { useSplitType } from '@/lib/hooks/useSplitType';
-import '@/styles/pages.scss';
+import QuietHero from '@/components/flora/QuietHero';
 
 export default function OurStory() {
-  const bannerRef = useSplitType('.hero-banner h1', { delay: 0.1, stagger: 0.05, duration: 0.7 });
 
   useEffect(() => {
     setStickyHeaderData({ title: "Our Story", subtitle: "A journey from concrete to green" });
@@ -15,33 +11,10 @@ export default function OurStory() {
   }, []);
 
   return (
-    <div className="page-container">
-      
-      {/* Hero Banner */}
-      <div className="hero-banner" ref={bannerRef}>
-        <picture>
-          <source 
-            media="(max-width: 768px)" 
-            srcSet="/pages/OurStoryDesktop.webp" 
-          />
-          <Image
-            src="/pages/OurStoryDesktop.webp"
-            alt="Our Story - Vriksh Valley"
-            fill
-            priority
-            className="hero-image"
-            style={{ objectFit: 'cover' }}
-          />
-        </picture>
-        <div className="hero-overlay">
-          <h1>Our Story</h1>
-          <p>A journey from concrete to green</p>
-        </div>
-      </div>
+    <div className="quiet">
+      <QuietHero title="Our Story" subtitle="A journey from concrete to green" still="calathea" />
 
-      <Breadcrumbs items={[{ label: 'Our Story' }]} />
-      
-      <div className="page-content">
+      <div className="quiet-body">
 
         <div className="content-section">
           <h2>The Origin</h2>
@@ -58,7 +31,7 @@ export default function OurStory() {
           <p>
             But there was a problem. Every visit to a local nursery felt incomplete. The plants arrived home and slowly faded, their beauty wilting like forgotten promises. The nursery owners couldn&apos;t explain why. They didn&apos;t know how to revive a struggling Monstera or coax life back into browning leaves. Care instructions were vague, prices were steep, and the journey to reach them was exhausting. During those long commutes, a frustration grew—and with it, a spark of an idea:
           </p>
-          <p style={{ fontStyle: 'italic', margin: '1.5rem 0', fontSize: '1.1rem' }}>
+          <p>
             What if there was a different way? What if plants could come with knowledge, with care, with someone who truly understood them?
           </p>
 
@@ -92,10 +65,10 @@ export default function OurStory() {
           <p>
             You&apos;re part of a movement to bring the green back. Vriksh Valley is where the urban dreamer and the nature lover finally meet. It&apos;s where love for plants translates into action. It&apos;s where every customer becomes a caretaker of something living, something growing, something that gives back as much as they give.
           </p>
-          <p style={{ fontWeight: 600, marginTop: '2rem', fontSize: '1.1rem' }}>
+          <p>
             Our story is your story too—of rediscovering nature, of coming home to green, of remembering that we were never meant to live in concrete alone.
           </p>
-          <p style={{ fontWeight: 700, marginTop: '2rem', fontSize: '1.2rem', color: '#2d5016' }}>
+          <p>
             Welcome to Vriksh Valley. Let&apos;s grow together.
           </p>
         </div>

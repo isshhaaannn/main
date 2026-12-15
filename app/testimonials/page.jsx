@@ -1,9 +1,9 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { Star, Quote, Leaf } from 'lucide-react';
+import { Star } from 'lucide-react';
 import WhatsAppGlyph from '@/components/general/WhatsAppGlyph';
 import { TESTIMONIALS } from '@/lib/testimonials';
-import '@/styles/testimonialsPage.scss';
+import QuietHero from '@/components/flora/QuietHero';
 
 // Client-provided figures
 const STATS = [
@@ -33,15 +33,8 @@ export default function TestimonialsPage() {
   const [featured, ...rest] = TESTIMONIALS;
 
   return (
-    <main className="tp">
-      <section className="tp-hero">
-        <div className="tp-hero__glow" aria-hidden="true" />
-        <p className="tp-eyebrow">Community love</p>
-        <h1>
-          What Our <span>Customers Say</span>
-        </h1>
-        <p className="tp-hero__lead">Real stories from real plant lovers who trust Vriksh Valley</p>
-
+    <main className="quiet tp">
+      <QuietHero title="What Our Customers Say" subtitle="Real stories from real plant lovers who trust Vriksh Valley" still="anthurium" index={false}>
         <ul className="tp-stats">
           {STATS.map((s) => (
             <li key={s.label}>
@@ -51,17 +44,16 @@ export default function TestimonialsPage() {
             </li>
           ))}
         </ul>
-      </section>
+      </QuietHero>
+      <div className="quiet-body tp-body">
 
       <p className="tp-intro reveal">
-        <Quote size={28} aria-hidden="true" />
         Don&apos;t just take our word for it—see what our plant lover community has to say. Every review represents a
         home transformed, a plant thriving, and a customer delighted.
       </p>
 
       {featured && (
         <figure className="tp-featured reveal">
-          <Quote className="tp-featured__mark" size={56} aria-hidden="true" />
           <blockquote>{featured.text}</blockquote>
           <figcaption>
             <Image src={featured.avatar} alt="" width={56} height={56} className="tp-avatar" />
@@ -87,18 +79,18 @@ export default function TestimonialsPage() {
       </ul>
 
       <section className="tp-cta reveal">
-        <Leaf size={28} aria-hidden="true" />
         <h2>Join Our Happy Plant Family!</h2>
         <p>Experience the Vriksh Valley difference for yourself</p>
         <div className="tp-cta__actions">
-          <Link prefetch={false} href="/products" className="tp-btn tp-btn--light">
+          <Link prefetch={false} href="/products" className="bracket">
             Shop Now
           </Link>
-          <a href={STORY_LINK} target="_blank" rel="noopener noreferrer" className="tp-btn tp-btn--ghost">
+          <a href={STORY_LINK} target="_blank" rel="noopener noreferrer" className="bracket">
             <WhatsAppGlyph size={18} /> Share your story
           </a>
         </div>
       </section>
+      </div>
     </main>
   );
 }

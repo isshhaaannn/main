@@ -111,7 +111,7 @@ function SearchContent() {
       <div className="products-page">
         {/* Search Header */}
         <PlateHeader
-          title={<>Results for “{query}”</>}
+          title={`“${query}”`}
           description={loading ? 'Searching…' : `${searchResults.length} ${searchResults.length === 1 ? 'product' : 'products'}`}
         />
 

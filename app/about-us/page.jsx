@@ -1,15 +1,10 @@
 'use client';
 import { useEffect } from 'react';
-import Image from 'next/image';
-import Breadcrumbs from '@/components/general/Breadcrumbs';
-import PageTitle from '@/components/general/PageTitle';
 import AboutScrollyTelling from '@/components/Homepage/AboutScrollyTelling';
 import { setStickyHeaderData } from '@/lib/stickyHeaderStore';
-import { useSplitType } from '@/lib/hooks/useSplitType';
-import '@/styles/pages.scss';
+import QuietHero from '@/components/flora/QuietHero';
 
 export default function AboutUs() {
-  const bannerRef = useSplitType('.hero-banner h1', { delay: 0.1, stagger: 0.05, duration: 0.7 });
 
   useEffect(() => {
     setStickyHeaderData({ title: "About Us", subtitle: "Where nature meets nurture" });
@@ -17,30 +12,10 @@ export default function AboutUs() {
   }, []);
 
   return (
-    <div className="page-container">
-      
-      {/* Hero Banner */}
-      <div className="hero-banner about-us-hero" ref={bannerRef}>
-        <picture>
-          <source media="(max-width: 768px)" srcSet="/pages/AboutusPageMobile.webp" />
-          <Image
-            src="/pages/AboutusPageDesktop.webp"
-            alt="About Us - Vriksh Valley"
-            fill
-            priority
-            style={{ objectFit: 'cover' }}
-          />
-        </picture>
-        <div className="hero-overlay">
-          <h1>About Us</h1>
-          <p>Where nature meets nurture</p>
-        </div>
-      </div>
+    <div className="quiet">
+      <QuietHero title="About Us" subtitle="Where nature meets nurture" still="anthurium" />
 
-      <Breadcrumbs items={[{ label: 'About Us' }]} />
-      
-      <div className="page-content">
-        <PageTitle title="About Us – Vriksh Valley" subtitle="Where nature meets nurture" />
+      <div className="quiet-body">
 
         <div className="content-section">
           <p>

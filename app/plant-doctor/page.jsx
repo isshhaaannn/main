@@ -12,7 +12,6 @@ import {
   Video,
   HeartPulse,
   Check,
-  Clock,
   IndianRupee,
   CreditCard,
 } from "lucide-react";
@@ -24,7 +23,7 @@ import WhatsAppGlyph from "@/components/general/WhatsAppGlyph";
 import { SERVICE_PRICES } from "@/lib/servicePrices";
 import { SLOT_TIMES, bookingDays, openSlots } from "@/lib/payments/slots";
 import { showErrorToast, showSuccessToast } from "@/lib/toastHelpers";
-import "@/styles/plantDoctor.scss";
+import QuietHero from "@/components/flora/QuietHero";
 
 const PRICE = SERVICE_PRICES["plant-doctor"];
 const MINUTES = 15; // matches the client's Dr. Vriksh creatives ("₹49 for 15 mins")
@@ -226,76 +225,43 @@ export default function PlantDoctor() {
   const scrollToBooking = () => document.getElementById("book")?.scrollIntoView({ behavior: "smooth", block: "start" });
 
   return (
-    <main className="pd">
-      {/* ---- Hero ---- */}
-      <section className="pd-hero">
-        <div className="pd-hero__glow" aria-hidden="true" />
-        <div className="pd-hero__copy">
-          <h1>
-            Meet <span>Dr. Vriksh</span>
-          </h1>
-          <p className="pd-hero__sub">Where Plant Survival Becomes Plant Thriving</p>
-          <p className="pd-hero__lead">
-            Your plants deserve expert care. Whether your favorite plant is struggling to survive or you&apos;re unsure
-            how to nurture your new green companion, our network of certified horticulturists is here to rescue them
-            and ensure they flourish.
-          </p>
-
-          <ul className="pd-benefits">
-            {BENEFITS.map((b) => (
-              <li key={b}><Check size={16} aria-hidden="true" /> {b}</li>
-            ))}
-          </ul>
-
-          <ul className="pd-facts">
-            <li><IndianRupee size={16} aria-hidden="true" /> <strong>₹{PRICE}</strong> per session</li>
-            <li><Clock size={16} aria-hidden="true" /> <strong>{MINUTES} min</strong> video call</li>
-            <li><Video size={16} aria-hidden="true" /> <strong>Video</strong> consultation</li>
-          </ul>
-
-          <div className="pd-hero__actions">
-            <button type="button" className="pd-btn pd-btn--stone" onClick={scrollToBooking}>
-              Book Your Consultation Now
-            </button>
-            <a
-              className="pd-btn pd-btn--pebble"
-              href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hi! I have a question about my plant.")}`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <WhatsAppGlyph size={18} /> Ask a quick question
-            </a>
-          </div>
+    <main className="quiet pd">
+      <QuietHero title="Meet Dr. Vriksh" subtitle="Where Plant Survival Becomes Plant Thriving" still="calathea" index={false}>
+        <p className="pd-price"><strong>₹{PRICE}</strong> for a {MINUTES} minute video call</p>
+        <div className="pd-actions">
+          <button type="button" className="bracket" onClick={scrollToBooking}>Book a consultation</button>
+          <a
+            className="pd-ask"
+            href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hi! I have a question about my plant.")}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Ask a quick question
+          </a>
         </div>
+      </QuietHero>
 
-        <div className="pd-hero__art">
-          <div className="pd-hero__frame">
-            <Image
-              src="/PlantDoctorDesktop/(1).webp"
-              alt="A customer showing a yellowing leaf to the plant expert on a phone video call"
-              fill
-              priority
-              sizes="(max-width: 900px) 90vw, 460px"
-            />
-          </div>
-          <div className="pd-float pd-float--a" aria-hidden="true">
-            <Check size={16} /> Diagnosis in one call
-          </div>
-          <div className="pd-float pd-float--b" aria-hidden="true">
-            <Sprout size={16} /> Care plan you can follow
-          </div>
-        </div>
+      <div className="quiet-body pd-body">
+      <section className="pd-intro">
+        <p>
+          Your plants deserve expert care. Whether your favorite plant is struggling to survive or you&apos;re unsure
+          how to nurture your new green companion, our network of certified horticulturists is here to rescue them
+          and ensure they flourish.
+        </p>
+        <ul>
+          {BENEFITS.map((b) => <li key={b}>{b}</li>)}
+        </ul>
       </section>
 
       {/* ---- Why ---- */}
       <section className="pd-section">
         <header className="pd-head reveal">
-          <h2>Why Choose Dr. Vriksh?</h2>
+          <h2 className="center-title">Why Choose Dr. Vriksh?</h2>
         </header>
-        <ul className="pd-features">
+        <ul className="ruled pd-table" style={{ "--cols": 4 }}>
           {FEATURES.map(({ icon: Icon, title, text }, i) => (
-            <li key={title} className="pd-feature reveal" style={{ "--reveal-delay": `${i * 0.06}s` }}>
-              <span className="pd-feature__icon"><Icon size={22} aria-hidden="true" /></span>
+            <li key={title} className="fact reveal" style={{ "--reveal-delay": `${i * 0.06}s` }}>
+              <Icon size={40} strokeWidth={0.9} aria-hidden="true" />
               <h3>{title}</h3>
               <p>{text}</p>
             </li>
@@ -322,7 +288,7 @@ export default function PlantDoctor() {
           </ul>
           <div className="pd-covers__cta">
             <p><strong>₹{PRICE}</strong> for {MINUTES} mins</p>
-            <button type="button" className="pd-btn pd-btn--stone" onClick={scrollToBooking}>
+            <button type="button" className="bracket" onClick={scrollToBooking}>
               Book a slot
             </button>
           </div>
@@ -332,13 +298,13 @@ export default function PlantDoctor() {
       {/* ---- How it works ---- */}
       <section className="pd-section">
         <header className="pd-head reveal">
-          <h2>How It Works</h2>
+          <h2 className="center-title">How It Works</h2>
         </header>
-        <ol className="pd-steps">
+        <ol className="ruled pd-table" style={{ "--cols": 4 }}>
           {STEPS.map(({ icon: Icon, title, text }, i) => (
-            <li key={title} className="pd-step reveal" style={{ "--reveal-delay": `${i * 0.08}s` }}>
-              <span className="pd-step__num">{i + 1}</span>
-              <span className="pd-feature__icon"><Icon size={22} aria-hidden="true" /></span>
+            <li key={title} className="fact reveal" style={{ "--reveal-delay": `${i * 0.08}s` }}>
+              <span className="ring">{String(i + 1).padStart(2, "0")}</span>
+              <Icon size={40} strokeWidth={0.9} aria-hidden="true" />
               <h3>{title}</h3>
               <p>{text}</p>
             </li>
@@ -447,14 +413,14 @@ export default function PlantDoctor() {
           </dl>
           {ONLINE_PAYMENTS_ENABLED ? (
             <>
-              <button type="button" className="pd-btn pd-btn--pay" onClick={book} disabled={loading}>
+              <button type="button" className="pd-btn" onClick={book} disabled={loading}>
                 <CreditCard size={18} aria-hidden="true" /> {loading ? "Processing..." : `Confirm & Pay ₹${PRICE}`}
               </button>
               <p className="pd-ticket__note">Secure payment via Razorpay</p>
             </>
           ) : (
             <>
-              <button type="button" className="pd-btn pd-btn--wa" onClick={book}>
+              <button type="button" className="pd-btn" onClick={book}>
                 <WhatsAppGlyph size={18} /> Book on WhatsApp
               </button>
               <p className="pd-ticket__note">
@@ -473,7 +439,7 @@ export default function PlantDoctor() {
       {/* ---- FAQ ---- */}
       <section className="pd-section pd-faq">
         <header className="pd-head reveal">
-          <h2>Frequently Asked Questions</h2>
+          <h2 className="center-title">Frequently Asked Questions</h2>
         </header>
         <div className="pd-faq__list">
           {FAQS.map((f) => (
@@ -507,10 +473,11 @@ export default function PlantDoctor() {
           Don&apos;t let another plant suffer. Your green companion deserves the best care. Connect with Dr. Vriksh
           today and witness the transformation.
         </p>
-        <button type="button" className="pd-btn pd-btn--stone" onClick={scrollToBooking}>
+        <button type="button" className="bracket" onClick={scrollToBooking}>
           Start Your Plant&apos;s Recovery Journey
         </button>
       </section>
+      </div>
     </main>
   );
 }

@@ -1,14 +1,10 @@
 'use client';
 import { useEffect } from 'react';
-import Image from 'next/image';
-import Breadcrumbs from '@/components/general/Breadcrumbs';
 import { setStickyHeaderData } from '@/lib/stickyHeaderStore';
 import { Mail, Phone, MapPin, MessageCircle } from 'lucide-react';
-import { useSplitType } from '@/lib/hooks/useSplitType';
-import '@/styles/pages.scss';
+import QuietHero from '@/components/flora/QuietHero';
 
 export default function ContactUs() {
-  const bannerRef = useSplitType('.hero-banner h1', { delay: 0.1, stagger: 0.05, duration: 0.7 });
 
   useEffect(() => {
     setStickyHeaderData({ title: "Contact Us", subtitle: "We'd love to hear from you" });
@@ -16,33 +12,10 @@ export default function ContactUs() {
   }, []);
 
   return (
-    <div className="page-container">
-      
-      {/* Hero Banner */}
-      <div className="hero-banner contact-us-hero" ref={bannerRef}>
-        <picture>
-          <source media="(max-width: 768px)" srcSet="/pages/ContactUsMobile.webp" />
-          <Image
-            src="/pages/ContactUsDesktop.webp"
-            alt="Contact Us - Vriksh Valley"
-            fill
-            priority
-            style={{ objectFit: 'cover' }}
-          />
-        </picture>
-        <div className="hero-overlay">
-          <h1>Contact Us</h1>
-          <p>We&apos;d love to hear from you</p>
-        </div>
-      </div>
+    <div className="quiet">
+      <QuietHero title="Contact Us" subtitle="We'd love to hear from you" still="calathea" index={false} />
 
-      <Breadcrumbs items={[{ label: 'Contact Us' }]} />
-      
-      <div className="page-content">
-        <div className="page-header">
-          <h2>Get in Touch</h2>
-          <p>Reach out to us anytime!</p>
-        </div>
+      <div className="quiet-body">
 
         <div className="content-section">
           <h2>Contact Information</h2>

@@ -1,51 +1,28 @@
-// A product as a plate in the flora: a photograph tipped into a ruled mat on bone paper,
-// its number and category code at the head, the caption set beneath.
+// A product as one cell of the ruled table: circled number, centred photograph, centred caption.
 @use '../variables' as *;
 
 .plate-card {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
-  color: var(--ink);
-  text-decoration: none;
   min-width: 0;
+  height: 100%;
+  padding: clamp(1rem, 1.6vw, 1.5rem) clamp(0.75rem, 1.6vw, 1.75rem) clamp(1rem, 1.6vw, 1.5rem);
+  color: var(--ink);
+  text-align: center;
+  text-decoration: none;
+  background: var(--paper);
+  transition: background-color 0.5s var(--ease-out);
 
-  &__mat {
-    position: relative;
-    padding: 0.6rem 0.6rem 0.75rem;
-    background: var(--paper);
-    border: 1px solid var(--rule);
-    transition: border-color 0.4s var(--ease-out), background-color 0.4s var(--ease-out);
-  }
-
-  &__head {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    padding: 0 0.15rem 0.5rem;
-    font-family: var(--font-caption);
-    font-style: italic;
-    font-size: 0.8rem;
-    color: var(--ink-soft);
-  }
-
-  &__code {
-    font-family: var(--font-body);
-    font-style: normal;
-    font-size: 0.68rem;
-    letter-spacing: 0.02em;
-    font-variant-numeric: tabular-nums;
-  }
+  &__mat { position: relative; display: flex; flex-direction: column; align-items: center; }
+  &__no { margin-bottom: clamp(0.9rem, 1.6vw, 1.5rem); }
 
   &__window {
     position: relative;
-    aspect-ratio: 4 / 5;
+    width: 72%;
+    aspect-ratio: 1;
     overflow: hidden;
-    background: var(--paper-2);
-    // the photograph sits inside its own inner hairline, like a tipped-in plate
-    outline: 1px solid rgba($dark-green, 0.12);
-    outline-offset: -1px;
+    background: var(--panel);
   }
 
   &__img {
@@ -54,105 +31,80 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 1.1s var(--ease-out), opacity 0.5s var(--ease-out);
-
+    transition: transform 1.2s var(--ease-out), opacity 0.6s var(--ease-out);
     &--alt { opacity: 0; }
-    &--empty { background: var(--paper-2); }
+    &--empty { background: var(--panel); }
   }
 
   &__tag {
     position: absolute;
-    top: 2.4rem;
+    top: 0.25rem;
     left: 0;
-    padding: 0.28rem 0.55rem 0.24rem;
+    padding: 0.3rem 0.5rem;
     background: var(--madder);
-    color: var(--paper);
-    font-size: 0.68rem;
+    color: #fff;
+    font-size: 0.75rem;
     font-weight: 500;
-    letter-spacing: 0.04em;
-    z-index: 2;
-
+    line-height: 1;
     &--ink { background: var(--ink); }
   }
 
-  // sold out is a struck plate, not a grey card
   &__stamp {
     position: absolute;
     left: 50%;
-    top: 52%;
-    transform: translate(-50%, -50%) rotate(-8deg);
-    padding: 0.35rem 0.8rem;
-    border: 1.5px solid var(--madder);
-    color: var(--madder);
-    background: rgba($white, 0.86);
-    font-family: var(--font-caption);
-    font-style: italic;
-    font-size: 1rem;
-    z-index: 2;
+    bottom: 1rem;
+    transform: translateX(-50%);
+    padding: 0.4rem 0.75rem;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 0.82rem;
+    line-height: 1;
+    white-space: nowrap;
   }
 
   &__keep {
     position: absolute;
-    right: 0.95rem;
-    bottom: 1.1rem;
+    top: -0.5rem;
+    right: -0.5rem;
     display: grid;
     place-items: center;
-    width: 2.1rem;
-    height: 2.1rem;
-    border: 1px solid var(--rule);
-    border-radius: 0;
-    background: var(--paper);
-    backdrop-filter: none;
-    color: var(--ink);
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 0;
+    background: none;
+    color: var(--ink-soft);
     cursor: pointer;
-    opacity: 0;
-    transform: translateY(4px);
-    transition: opacity 0.3s var(--ease-out), transform 0.3s var(--ease-out), color 0.2s;
-    z-index: 3;
-
-    &.is-on { opacity: 1; transform: none; color: var(--madder); }
-    &:focus-visible { opacity: 1; transform: none; }
-    @media (hover: none) { opacity: 1; transform: none; }
+    transition: color 0.2s;
+    &:hover { color: var(--ink); }
+    &.is-on { color: var(--madder); }
   }
 
   &__caption {
-    display: grid;
-    gap: 0.3rem;
-    padding: 0 0.1rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: 1.1rem;
+    min-width: 0;
   }
 
   &__name {
-    font-family: var(--font-heading);
-    font-weight: 400;
-    font-size: clamp(1.05rem, 1.4vw, 1.25rem);
-    line-height: 1.15;
-    letter-spacing: -0.005em;
+    font: 400 clamp(1.25rem, 1.7vw, 1.65rem)/1.08 var(--font-heading);
+    letter-spacing: -0.01em;
+    margin: 0;
     text-wrap: balance;
   }
 
-  &__meta {
-    font-family: var(--font-caption);
-    font-style: italic;
-    font-size: 0.85rem;
-    color: var(--ink-soft);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  &__desc {
-    font-size: 0.9rem;
-    line-height: 1.55;
-    color: var(--ink-soft);
-    max-width: 60ch;
-  }
+  &__meta, &__desc { font-size: 0.88rem; line-height: 1.4; color: var(--ink-soft); margin: 0; }
+  &__desc { max-width: 60ch; }
 
   &__rating {
     display: flex;
     align-items: center;
     gap: 0.25rem;
-    font-size: 0.78rem;
-    color: var(--ink);
+    font-size: 0.82rem;
+    margin: 0;
     font-variant-numeric: tabular-nums;
     span { color: var(--ink-soft); }
   }
@@ -160,93 +112,71 @@
   &__foot {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-    margin-top: 0.35rem;
-    padding-top: 0.6rem;
-    border-top: 1px solid var(--rule);
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.1rem;
+    margin-top: auto;
+    padding-top: 0.75rem;
   }
 
   &__price {
     display: inline-flex;
     align-items: baseline;
-    gap: 0.45rem;
-    font-size: 1rem;
+    gap: 0.4rem;
+    font-size: 1.02rem;
     font-weight: 500;
     font-variant-numeric: tabular-nums lining-nums;
-
-    s { font-weight: 400; font-size: 0.82rem; color: var(--ink-soft); }
-    small { font-weight: 400; font-size: 0.75rem; color: var(--ink-soft); }
-    &--ask { font-weight: 400; font-family: var(--font-caption); font-style: italic; }
+    s { font-weight: 400; font-size: 0.85rem; color: var(--ink-soft); }
+    small { font-weight: 400; font-size: 0.8rem; color: var(--ink-soft); }
+    &--ask { font-weight: 400; }
   }
 
   &__add {
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
-    min-height: 2.25rem;
-    padding: 0 0.9rem;
+    justify-content: center;
+    gap: 0.45rem;
+    min-height: 2.75rem;
+    padding: 0 1.1rem;
     border: 1px solid var(--ink);
     background: transparent;
     color: var(--ink);
-    font: 500 0.8rem/1 var(--font-body);
-    letter-spacing: 0.02em;
+    font: 500 0.88rem/1 var(--font-body);
     cursor: pointer;
     transition: background-color 0.25s var(--ease-out), color 0.25s var(--ease-out);
-
     &:hover:not(:disabled) { background: var(--ink); color: var(--paper); }
     &:disabled { border-color: var(--rule); color: var(--ink-soft); cursor: not-allowed; }
   }
 
   @media (hover: hover) {
-    &:hover &__mat { border-color: var(--ink); }
-    &:hover &__img { transform: scale(1.035); }
+    &:hover { background: #fbfaf6; }
+    &:hover &__img { transform: scale(1.045); }
     &:hover &__img--alt { opacity: 1; }
-    &:hover &__keep { opacity: 1; transform: none; }
   }
+  &:focus-visible { outline: 2px solid var(--leaf); outline-offset: -3px; }
 
   &.is-sold-out &__img { filter: grayscale(0.6); opacity: 0.75; }
-  &.is-sold-out &__no { text-decoration: line-through; text-decoration-color: var(--madder); }
 
-  // list view: plate left, caption right
+  // list view: picture left, caption right
   &--list {
     display: grid;
-    grid-template-columns: minmax(140px, 220px) 1fr;
-    gap: 1.5rem;
-    align-items: start;
+    grid-template-columns: minmax(8rem, 13rem) 1fr;
+    gap: 1.75rem;
+    align-items: center;
+    text-align: left;
+    .plate-card__window { width: 100%; }
+    .plate-card__no { position: absolute; top: 0.5rem; left: 0.5rem; z-index: 1; background: var(--paper); margin: 0; }
+    .plate-card__caption { align-items: flex-start; margin: 0; }
+    .plate-card__foot { justify-content: flex-start; }
+    .plate-card__keep { display: none; }
   }
 
   @media (max-width: 560px) {
-    gap: 0.6rem;
-    &__mat { padding: 0.4rem 0.4rem 0.5rem; }
-    &__head { padding-bottom: 0.35rem; font-size: 0.72rem; }
-    &__foot { flex-wrap: wrap; gap: 0.4rem; }
-    &__add { min-height: 2.5rem; flex: 1 1 100%; justify-content: center; }
-    &__tag { top: 1.9rem; }
+    &__window { width: 100%; }
+    &__tag { top: 2.65rem; } // on the photograph's corner, clear of the number
+    &__keep { top: -0.6rem; right: -0.4rem; }
+    &__foot { flex-direction: column; align-items: stretch; align-self: stretch; text-align: center; }
+    &__price { justify-content: center; }
+    &--list { gap: 1rem; grid-template-columns: 7rem 1fr; .plate-card__foot { align-items: flex-start; } }
   }
-}
-
-// quick view dialog, in the same paper
-.product-modal-overlay {
-  background: rgba($night, 0.55) !important;
-  backdrop-filter: none !important;
-}
-.product-modal {
-  background: var(--paper) !important;
-  color: var(--ink) !important;
-  border-radius: 0 !important;
-  border: 1px solid var(--rule);
-}
-.product-modal-close {
-  display: grid !important;
-  place-items: center;
-  background: var(--paper) !important;
-  color: var(--ink) !important;
-  border: 1px solid var(--rule) !important;
-  border-radius: 0 !important;
-}
-.product-modal-link {
-  color: var(--ink) !important;
-  font-family: var(--font-caption);
-  font-style: italic;
 }

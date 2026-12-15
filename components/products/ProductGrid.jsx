@@ -43,7 +43,7 @@ export default function ProductGrid({ products, viewMode = 'grid', page = 1, tot
     <>
       <div className={`products-grid ${viewMode}`}>
         {products.slice(0, shown).map((product, i) => (
-          <ProductListCard key={product.id} product={product} viewMode={viewMode} eager={i < 3} index={i} />
+          <ProductListCard key={product.id} product={product} viewMode={viewMode} eager={i < 3} index={(page - 1) * PAGE_SIZE + i} />
         ))}
       </div>
 

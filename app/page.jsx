@@ -2,7 +2,7 @@ import Navbar from "@/components/general/Navbar";
 import Footer from "@/components/general/Footer";
 import WhatsAppButton from "@/components/general/WhatsAppButton";
 import OfferCountdown from "@/components/general/OfferCountdown";
-import FloraHero from "@/components/flora/FloraHero";
+import Valley from "@/components/flora/Valley";
 import { PlateShelf, NightHouse, Journal, Visit } from "@/components/flora/Sections";
 import { getCards } from "@/lib/server/catalogue";
 import { loadOffers } from "@/lib/server/offersStore";
@@ -27,10 +27,8 @@ const SECTIONS = [
 
 export default async function Home() {
   const [cards] = await Promise.all([getCards().catch(() => []), loadOffers()]);
-  // every plate keeps its catalogue number (its place in the catalogue) wherever it appears
-  const plateIndex = new Map(cards.map((c, i) => [c.id, i]));
   const shelf = (name) =>
-    selectProducts(cards, HOME_SHELVES[name]).data.map((p) => ({ ...p, plateIndex: plateIndex.get(p.id) }));
+    selectProducts(cards, HOME_SHELVES[name]).data;
 
   const categories = SECTIONS.map(([name, slug]) => ({
     name,
@@ -38,19 +36,19 @@ export default async function Home() {
     count: cards.filter((c) => c.category === name).length,
   }));
   const snake = cards.find((c) => c.slug === "snake-plant");
-  const hero = snake ? { name: snake.name, slug: snake.slug, price: snake.price } : null;
 
   return (
     <>
       <Navbar />
-      <OfferCountdown />
+      <Valley categories={categories} hero={snake} total={cards.length} />
 
-      <FloraHero categories={categories} hero={hero} heroCard={snake} total={cards.length} />
+      <div className="home-sheet">
+      <OfferCountdown />
 
       <PlateShelf
         id="featured"
-        title="Plates from the nursery"
-        note="The plants and pieces we would choose for a first shelf."
+        title="For a first shelf"
+        note="The plants and pieces we would start with."
         href="/products"
         linkLabel="The whole catalogue"
         products={shelf("featured")}
@@ -80,6 +78,7 @@ export default async function Home() {
       <Visit />
 
       <Footer />
+      </div>
       <WhatsAppButton />
     </>
   );

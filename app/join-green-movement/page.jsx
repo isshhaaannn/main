@@ -3,11 +3,9 @@
 import { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
-import Image from 'next/image';
 import { Sprout, Droplets, TreePine, Heart, ShoppingBag, Leaf, Users } from 'lucide-react';
-import Breadcrumbs from '@/components/general/Breadcrumbs';
 import { setStickyHeaderData } from '@/lib/stickyHeaderStore';
-import '@/styles/pages.scss';
+import QuietHero from '@/components/flora/QuietHero';
 
 export default function JoinGreenMovementPage() {
   useEffect(() => {
@@ -30,33 +28,11 @@ export default function JoinGreenMovementPage() {
   ];
 
   return (
-    <div className="page-container">      
+    <div className="quiet">      
       {/* Hero Banner */}
-      {/* Hero Banner */}
-      <div className="hero-banner">
-        <picture>
-          <source 
-            media="(max-width: 768px)" 
-            srcSet="/pages/JoinGreenMobile.webp" 
-          />
-          <Image
-            src="/pages/JoinGreenDesktop.webp"
-            alt="Join the Green Movement - Vriksh Valley"
-            fill
-            priority
-            className="hero-image"
-            style={{ objectFit: 'cover' }}
-          />
-        </picture>
-        <div className="hero-overlay">
-          <h1>Join the Green Movement</h1>
-          <p>Together, We Turn Concrete Dreams into Leafy Sanctuaries</p>
-        </div>
-      </div>
+      <QuietHero title="Join the Green Movement" subtitle="Together, We Turn Concrete Dreams into Leafy Sanctuaries" still="anthurium" />
 
-      <Breadcrumbs items={[{ label: 'Join the Green Movement' }]} />
-      
-      <div className="page-content">
+      <div className="quiet-body">
         {/* Origin Story */}
         <motion.section 
           className="content-section origin-story"
@@ -66,9 +42,6 @@ export default function JoinGreenMovementPage() {
           variants={fadeInUp}
         >
           <div className="section-container">
-          <div className="section-icon">
-            <Sprout size={48} />
-          </div>
           <h2>Our Story</h2>
           <div className="story-content">
             <p>
@@ -102,9 +75,6 @@ export default function JoinGreenMovementPage() {
         transition={{ delay: 0.2 }}
       >
         <div className="section-container">
-          <div className="section-icon">
-            <TreePine size={48} />
-          </div>
           <h2>Sustainable Gardening Commitment</h2>
           <div className="story-content">
             <p>
@@ -154,9 +124,6 @@ export default function JoinGreenMovementPage() {
         transition={{ delay: 0.2 }}
       >
         <div className="section-container">
-          <div className="section-icon">
-            <Heart size={48} />
-          </div>
           <h2>Every Plant Has a Story</h2>
           <div className="story-content">
             <p>
@@ -189,9 +156,6 @@ export default function JoinGreenMovementPage() {
         transition={{ delay: 0.2 }}
       >
         <div className="section-container">
-          <div className="section-icon">
-            <Users size={48} />
-          </div>
           <h2>Powered by People</h2>
           <div className="story-content">
             <p>
@@ -223,7 +187,6 @@ export default function JoinGreenMovementPage() {
         transition={{ delay: 0.2 }}
       >
         <div className="cta-container">
-          <div className="cta-icon">🌱</div>
           <h2>Let&apos;s Grow Together</h2>
           <p className="cta-text">
             Join us in growing greener homes. Together, we turn concrete dreams into leafy sanctuaries. 
@@ -240,11 +203,10 @@ export default function JoinGreenMovementPage() {
           </p>
           
           <div className="cta-buttons">
-            <Link prefetch={false} href="/products" className="shop-now-btn">
-              <ShoppingBag size={20} />
+            <Link prefetch={false} href="/products" className="bracket">
               Shop Now
             </Link>
-            <Link href="/contact-us" className="contact-btn">
+            <Link href="/contact-us" className="bracket">
               Get in Touch
             </Link>
           </div>

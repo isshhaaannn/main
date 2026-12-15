@@ -1,102 +1,39 @@
-// Flora Plates — listing pages (category, subcategory, all products, search).
+// Listing pages (category, subcategory, all products, search).
 // Loaded after styles/products.scss; overrides its look, keeps its layout logic.
 
 .plate-header {
-  max-width: 1500px;
-  margin: 0 auto;
-  padding: clamp(1.5rem, 4vw, 3.5rem) var(--gutter) clamp(1.25rem, 3vw, 2.5rem);
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-items: end;
-  gap: 2rem;
-  border-bottom: 1px solid var(--rule);
+  padding: clamp(1.25rem, 2.5vw, 2.25rem) var(--gutter) 0;
+  color: var(--ink);
 
-  &.has-specimen {
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  &__title { position: relative; }
+
+  // the specimen stands on the rule, between the two halves of the line
+  &__specimen {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: clamp(12rem, 24vw, 24rem);
+    height: 100%;
+    transform: translateX(-50%);
+    .specimen { position: absolute; inset: 0; height: auto; }
+    .specimen__hint { display: none; }
   }
+  &.has-specimen .spread { --max: min(17.5rem, 33vh); min-height: clamp(15rem, 25vw, 21rem); align-items: flex-end; padding-bottom: 0.12em; }
+  &.has-specimen .spread > span { line-height: 0.8; }
 
-  h1 {
-    font-family: var(--font-heading);
-    font-weight: 400;
-    font-size: clamp(3rem, 9vw, 8.5rem);
-    line-height: 0.88;
-    letter-spacing: -0.02em;
-    color: var(--ink);
-    margin: 0;
-    text-wrap: balance;
-  }
-
-  &__from {
-    margin: 0.9rem 0 0;
-    font-family: var(--font-caption);
-    font-style: italic;
-    font-size: 1.15rem;
-    color: var(--ink-soft);
-
-    a {
-      color: var(--ink);
-      text-decoration: underline;
-      text-decoration-thickness: 1px;
-      text-underline-offset: 0.2em;
-      &:hover { color: var(--madder); }
-    }
-  }
-
-  &__desc {
-    max-width: 46ch;
-    margin: 1.1rem 0 0;
-    font-size: 1.05rem;
-    line-height: 1.55;
-    color: var(--ink-soft);
-  }
-
-  &__count {
-    margin: 1.4rem 0 0;
-    padding-top: 0.8rem;
-    border-top: 1px dotted var(--rule);
-    max-width: 22rem;
-    font-family: var(--font-caption);
-    font-style: italic;
-    font-size: 1rem;
-    color: var(--ink);
-  }
-
-  // the category's specimen in a ruled plate, captioned like the hero's
-  &__figure {
-    margin: 0;
-    display: grid;
-    grid-template-rows: auto 1fr auto;
-  }
-
-  &__plate-head,
-  &__plate-caption {
+  &__line {
     display: flex;
     justify-content: space-between;
-    gap: 1rem;
-    font-family: var(--font-caption);
-    font-style: italic;
-    font-size: 0.85rem;
-    color: var(--ink-soft);
-  }
-  &__plate-head { padding-bottom: 0.4rem; }
-  &__plate-caption { padding-top: 0.5rem; }
-
-  &__frame {
-    position: relative;
-    height: clamp(16rem, 26vw, 22rem);
-    border: 1px solid var(--ink);
-    overflow: hidden;
-
-    .specimen { position: absolute; inset: 0.75rem 0.5rem 0.5rem; height: auto; }
-    .specimen__hint { display: none; }
+    gap: 2rem;
+    padding: 0.9rem 0 1rem;
+    border-top: 1px solid var(--line);
+    p { margin: 0; font-size: 1rem; line-height: 1.4; color: var(--ink-soft); }
+    a { color: var(--ink); text-underline-offset: 0.2em; }
   }
 
-  @media (max-width: 768px) {
-    &.has-specimen { grid-template-columns: minmax(0, 1fr) 9.5rem; align-items: center; gap: 1rem; }
-    &__frame { height: 12rem; }
-    &__plate-head, &__plate-caption { display: none; }
-    &__desc { font-size: 0.95rem; }
-    .specimen__hint { display: none; }
+  @media (max-width: 700px) {
+    &.has-specimen .spread { min-height: 0; display: grid; gap: 0.1em; justify-items: start; padding-right: 8rem; padding-top: 1rem; font-size: clamp(3rem, calc(64vw / (var(--longest) * 0.46)), 6rem); }
+    &__specimen { left: auto; right: -0.75rem; width: 9.5rem; height: 13rem; transform: none; }
   }
 }
 
@@ -121,10 +58,9 @@
       border-bottom: 1px solid var(--rule);
 
       h3 {
-        font-family: var(--font-caption);
-        font-style: italic;
-        font-weight: 400;
-        font-size: 1.15rem;
+        font-family: var(--font-body);
+        font-weight: 550;
+        font-size: 0.95rem;
         letter-spacing: 0;
         text-transform: none;
         color: var(--ink);
@@ -137,10 +73,9 @@
       border-bottom: 1px solid var(--rule);
 
       h4, h3 {
-        font-family: var(--font-caption);
-        font-style: italic;
-        font-weight: 400;
-        font-size: 1.05rem;
+        font-family: var(--font-body);
+        font-weight: 550;
+        font-size: 0.95rem;
         letter-spacing: 0;
         text-transform: none;
         color: var(--ink);
@@ -274,8 +209,13 @@
     }
   }
 
-  .products-main .products-grid {
-    gap: clamp(1rem, 2vw, 1.75rem);
+  .products-main .products-grid.products-grid {
+    gap: 0 !important; // the cells share their lines
+    margin: 0;
+    border-top: 1px solid var(--line);
+    border-left: 1px solid var(--line);
+    > * { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    &.list { grid-template-columns: 1fr; }
   }
 
   .products-main .no-products,
@@ -349,9 +289,7 @@
       .subcat-image { border-radius: 0; }
 
       h3 {
-        font-family: var(--font-caption);
-        font-style: italic;
-        font-weight: 400;
+        font: 400 1.2rem/1.15 var(--font-heading);
         color: var(--ink);
         background: none;
       }

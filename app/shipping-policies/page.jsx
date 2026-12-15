@@ -1,13 +1,9 @@
 'use client';
 import { useEffect } from 'react';
-import Image from 'next/image';
-import Breadcrumbs from '@/components/general/Breadcrumbs';
 import { setStickyHeaderData } from '@/lib/stickyHeaderStore';
-import { useSplitType } from '@/lib/hooks/useSplitType';
-import '@/styles/pages.scss';
+import QuietHero from '@/components/flora/QuietHero';
 
 export default function ShippingPolicies() {
-  const bannerRef = useSplitType('.hero-banner h1', { delay: 0.1, stagger: 0.05, duration: 0.7 });
 
   useEffect(() => {
     setStickyHeaderData({ title: "Shipping Policies", subtitle: "Everything you need to know" });
@@ -15,32 +11,10 @@ export default function ShippingPolicies() {
   }, []);
 
   return (
-    <div className="page-container">
-      
-      {/* Hero Banner */}
-      <div className="hero-banner shipping-policies-hero" ref={bannerRef}>
-        <picture>
-          <source media="(max-width: 768px)" srcSet="/pages/ShippingPoliciesMobile.webp" />
-          <Image
-            src="/pages/ShippingPoliciesDesktop.webp"
-            alt="Shipping Policies - Vriksh Valley"
-            fill
-            priority
-            style={{ objectFit: 'cover' }}
-          />
-        </picture>
-        <div className="hero-overlay">
-          <h1>Shipping Policies</h1>
-          <p>Everything you need to know</p>
-        </div>
-      </div>
+    <div className="quiet">
+      <QuietHero title="Shipping Policies" subtitle="Everything you need to know" still="stone" />
 
-      <Breadcrumbs items={[{ label: 'Shipping Policies' }]} />
-      
-      <div className="page-content">
-        <div className="page-header">
-          <h2>Shipping Policies</h2>
-        </div>
+      <div className="quiet-body">
 
         <div className="content-section">
           <h2>Shipping Coverage</h2>

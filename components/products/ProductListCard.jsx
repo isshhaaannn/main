@@ -1,12 +1,10 @@
 'use client';
 
 import Link from 'next/link';
-import { Star, ShoppingCart, Heart, X } from 'lucide-react';
-import { useState, useEffect, useRef } from 'react';
+import { Star, ShoppingCart, Heart } from 'lucide-react';
+import { useState, useRef } from 'react';
 import { useDispatch } from 'react-redux';
 import { addItem } from '@/lib/slices/cartSlice';
-import { createPortal } from 'react-dom';
-import ProductPage from '@/components/products/ProductPage';
 import { priceWithOffer } from '@/lib/offers';
 import { defaultOptions } from '@/lib/cartItems';
 import { getReviewSummary } from '@/lib/reviews';
@@ -28,82 +26,22 @@ const getReferencePrice = (product, currentPrice) => {
   return Number.isFinite(ref) && ref > currentPrice ? ref : null;
 };
 
-const CATEGORY_CODES = { plants: 'PLT', seeds: 'SED', planters: 'POT', 'plant care': 'CAR', decor: 'DEC', accessories: 'ACC' };
-const categoryCode = (c) => CATEGORY_CODES[String(c || '').toLowerCase()] || 'VV';
-const toRoman = (n) => {
-  const map = [[1000, 'M'], [900, 'CM'], [500, 'D'], [400, 'CD'], [100, 'C'], [90, 'XC'], [50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']];
-  let out = '';
-  for (const [v, r] of map) while (n >= v) { out += r; n -= v; }
-  return out;
-};
-
 export default function ProductListCard({ product, viewMode = 'grid', eager = false, index = null }) {
-  const plateNo = index === null ? null : `Pl. ${toRoman(index + 1)}`;
+  const plateNo = index === null ? null : String(index + 1).padStart(2, '0');
   const [isWishlisted, setIsWishlisted] = useState(false);
   // the second photo is only downloaded once someone actually hovers the card
   const [hasHovered, setHasHovered] = useState(false);
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  // cards carry only what they show; the pop-up loads the rest of this one product
-  const [full, setFull] = useState(null);
-  const modalRef = useRef(null);
   const dispatch = useDispatch();
 
   const primaryImage = getImageSrc(product.images?.[0]);
   const secondaryImage = product.images?.[1] ? getImageSrc(product.images[1]) : primaryImage;
 
-  useEffect(() => {
-    if (typeof document === 'undefined') return;
-    if (isModalOpen) {
-      const originalOverflow = document.body.style.overflow;
-      document.body.style.overflow = 'hidden';
-      return () => {
-        document.body.style.overflow = originalOverflow;
-      };
-    }
-  }, [isModalOpen]);
-
-  useEffect(() => {
-    if (!isModalOpen || full) return;
-    let live = true;
-    import('@/lib/services/productService')
-      .then(({ getProductById }) => getProductById(product.id))
-      .then(({ data }) => live && data && setFull({ ...product, ...data, priceOnCustomization: product.priceOnCustomization }))
-      .catch((error) => console.error('Error loading product details:', error));
-    return () => {
-      live = false;
-    };
-  }, [isModalOpen, full, product]);
-
-  useEffect(() => {
-    if (!isModalOpen) return;
-    // the keyboard goes into the pop-up, stays there, and returns to the card afterwards
-    const opener = document.activeElement;
-    // the dialog itself, so no button lights up for someone who clicked with a mouse
-    modalRef.current?.focus();
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape') {
-        setIsModalOpen(false);
-        return;
-      }
-      if (e.key !== 'Tab' || !modalRef.current) return;
-      const items = [...modalRef.current.querySelectorAll('a[href], button:not([disabled]), input, select, textarea, [tabindex="0"]')];
-      const first = items[0];
-      const last = items[items.length - 1];
-      const inside = modalRef.current.contains(document.activeElement);
-      if (e.shiftKey && (document.activeElement === first || document.activeElement === modalRef.current || !inside)) {
-        e.preventDefault();
-        last?.focus();
-      } else if (!e.shiftKey && (document.activeElement === last || !inside)) {
-        e.preventDefault();
-        first?.focus();
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => {
-      window.removeEventListener('keydown', handleKeyDown);
-      opener?.focus?.({ preventScroll: true });
-    };
-  }, [isModalOpen]);
+  // the photograph travels: it becomes the product page's large picture (see "product-photo" in system.scss)
+  const windowRef = useRef(null);
+  const carryPhoto = () => {
+    document.querySelectorAll('.pdp-stage, .plate-card__window').forEach((el) => { el.style.viewTransitionName = 'none'; });
+    if (windowRef.current) windowRef.current.style.viewTransitionName = 'product-photo';
+  };
 
   const handleAddToCart = (e) => {
     e.preventDefault();
@@ -170,21 +108,14 @@ export default function ProductListCard({ product, viewMode = 'grid', eager = fa
   const reviewSummary = getReviewSummary(product.slug);
 
   return (
-    <>
     <Link
       href={`/products/${product.slug}`}
       className={`plate-card plate-card--${viewMode}${product.stock > 0 ? '' : ' is-sold-out'}`}
-      onClick={(e) => {
-        e.preventDefault();
-        setIsModalOpen(true);
-      }}
+      onClick={carryPhoto}
     >
       <div className="plate-card__mat" onMouseEnter={() => setHasHovered(true)}>
-        <div className="plate-card__head" aria-hidden="true">
-          <span className="plate-card__no">{plateNo}</span>
-          <span className="plate-card__code">{categoryCode(product.category)}</span>
-        </div>
-        <div className="plate-card__window">
+        {plateNo && <span className="ring plate-card__no" aria-hidden="true">{plateNo}</span>}
+        <div className="plate-card__window" ref={windowRef}>
           {primaryImage ? (
             <>
               <CloudImage
@@ -275,37 +206,5 @@ export default function ProductListCard({ product, viewMode = 'grid', eager = fa
         </div>
       </div>
     </Link>
-
-    {isModalOpen && typeof document !== 'undefined' && createPortal(
-      <div className="product-modal-overlay" onClick={() => setIsModalOpen(false)}>
-        <div
-          className="product-modal"
-          ref={modalRef}
-          tabIndex={-1}
-          role="dialog"
-          aria-modal="true"
-          aria-label={product.name}
-          onClick={(e) => e.stopPropagation()}
-        >
-          <button
-            className="product-modal-close"
-            onClick={() => setIsModalOpen(false)}
-            aria-label="Close product details"
-          >
-            <X size={20} strokeWidth={1.5} aria-hidden="true" />
-          </button>
-          <div className="product-modal-content">
-            <div className="product-modal-header">
-              <Link href={`/products/${product.slug}`} className="product-modal-link">
-                Open full page
-              </Link>
-            </div>
-            <ProductPage product={full || product} variant="quickview" />
-          </div>
-        </div>
-      </div>,
-      document.body
-    )}
-    </>
   );
 }

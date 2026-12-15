@@ -5,12 +5,10 @@ import { test, expect } from "@playwright/test";
 
 test("a listing leads to a product that can be ordered on WhatsApp", async ({ page }) => {
   await page.goto("/category/plants");
-  const card = page.locator(".products-grid a.product-list-card").first();
-  const name = (await card.locator(".product-name").innerText()).trim();
+  const card = page.locator(".products-grid a.plate-card").first();
+  const name = (await card.locator(".plate-card__name").innerText()).trim();
 
-  // a card opens the quick view; its link leads to the product page
   await card.click();
-  await page.locator("a.product-modal-link").first().click();
   await expect(page).toHaveURL(/\/products\/[a-z0-9-]+$/);
   await page.locator("button.pdp-cta--cart").click();
 
@@ -25,7 +23,7 @@ test("a listing leads to a product that can be ordered on WhatsApp", async ({ pa
 test("search finds products", async ({ page }) => {
   await page.goto("/products");
   await page.getByRole("textbox", { name: /search products/i }).fill("bamboo");
-  await expect(page.locator(".product-name").first()).toContainText(/bamboo/i);
+  await expect(page.locator(".plate-card__name").first()).toContainText(/bamboo/i);
 });
 
 test("a filtered address shows the filtered list", async ({ page }) => {

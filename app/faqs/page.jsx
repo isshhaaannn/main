@@ -4,7 +4,7 @@ import { Stethoscope, Truck } from 'lucide-react';
 import FaqExplorer from '@/components/faqs/FaqExplorer';
 import WhatsAppGlyph from '@/components/general/WhatsAppGlyph';
 import { FAQ_GROUPS, ALL_FAQS } from '@/lib/faqs';
-import '@/styles/faqsPage.scss';
+import QuietHero from '@/components/flora/QuietHero';
 
 const faqJsonLd = {
   '@context': 'https://schema.org',
@@ -18,19 +18,12 @@ const faqJsonLd = {
 
 export default function FAQs() {
   return (
-    <main className="fq">
+    <main className="quiet fq">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(faqJsonLd) }} />
 
-      <header className="fq-hero">
-        <div className="fq-hero__glow" aria-hidden="true" />
-        <p className="fq-eyebrow">Find answers to common questions</p>
-        <h1>
-          Frequently Asked <span>Questions</span>
-        </h1>
-        <p>Find answers to common questions about our products and services</p>
-      </header>
+      <QuietHero title="Questions" subtitle="Find answers to common questions about our products and services" still="stone" index={FAQ_GROUPS.map((g) => ({ label: g.title, href: `#fq-${g.id}` }))} />
 
-      <div className="fq-layout">
+      <div className="quiet-body fq-layout">
         <FaqExplorer groups={FAQ_GROUPS} />
 
         <aside className="fq-aside" aria-label="More help">
@@ -39,7 +32,7 @@ export default function FAQs() {
             <p>
               <Link href="/contact-us">Contact our plant experts</Link>
             </p>
-            <a className="fq-btn fq-btn--stone" href="https://wa.me/919204745612" target="_blank" rel="noopener noreferrer">
+            <a className="bracket" href="https://wa.me/919204745612" target="_blank" rel="noopener noreferrer">
               <WhatsAppGlyph size={18} /> Chat on WhatsApp
             </a>
           </div>

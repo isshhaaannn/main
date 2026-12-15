@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
 import ProductListCard from '@/components/products/ProductListCard';
 import OfferCountdown from '@/components/general/OfferCountdown';
 import { getCards } from '@/lib/server/catalogue';
@@ -7,7 +6,7 @@ import { loadOffers } from '@/lib/server/offersStore';
 import { selectProducts } from '@/lib/catalogue';
 import { getActiveOffers, offerMatchesProduct, getOfferForProduct } from '@/lib/offers';
 import '@/styles/products.scss';
-import '@/styles/offers.scss';
+import QuietHero from '@/components/flora/QuietHero';
 
 // Prices and offer windows stay fresh without a database read per visit.
 export const revalidate = 300;
@@ -42,29 +41,12 @@ export default async function OffersPage() {
   const best = offers.reduce((m, o) => Math.max(m, o.discountPercent), 0);
 
   return (
-    <div className="offers-page">
-      <header className="offers-hero">
-        <p className="offers-eyebrow">Limited-time offers</p>
-        <h1>
-          Save up to <span>{best}%</span> on plants, planters and seeds
-        </h1>
-        <p className="offers-sub">
-          Offer prices apply automatically on the product page, in your cart and when you order on WhatsApp.
-        </p>
-        <OfferCountdown variant="banner" />
-      </header>
+    <div className="quiet">
+      <QuietHero title={best ? `Up to ${best}% off` : 'Offers'} subtitle="Offer prices apply automatically on the product page, in your cart and when you order on WhatsApp." still="calathea" index={sections.map(({ offer }) => ({ label: `${offer.title}, ${offer.badge.toLowerCase()}`, href: `#${offer.id}` }))} />
+      <div className="quiet-body offers-body">
 
       {sections.length > 0 ? (
         <>
-          <nav className="offers-jump" aria-label="Jump to an offer">
-            {sections.map(({ offer, total }) => (
-              <a key={offer.id} href={`#${offer.id}`} className="offers-chip">
-                <strong>{offer.badge}</strong>
-                {offer.title}
-                <span>{total}</span>
-              </a>
-            ))}
-          </nav>
 
           {sections.map(({ offer, products, total }) => (
             <section key={offer.id} id={offer.id} className="offer-block" aria-labelledby={`${offer.id}-title`}>
@@ -77,15 +59,15 @@ export default async function OffersPage() {
                 <OfferCountdown variant="card" offerId={offer.id} label="Offer" />
               </div>
 
-              <div className="offer-grid">
-                {products.map((product) => (
-                  <ProductListCard key={product.id} product={product} viewMode="grid" />
+              <div className="ruled" style={{ '--cols': 4 }}>
+                {products.map((product, i) => (
+                  <ProductListCard key={product.id} product={product} index={i} />
                 ))}
               </div>
 
               {total > products.length && (
                 <Link
-                  className="offer-more"
+                  className="bracket"
                   href={
                     offer.match?.category
                       ? `/category/${offer.match.category.toLowerCase().replace(/\s+/g, '-')}`
@@ -94,7 +76,7 @@ export default async function OffersPage() {
                         : '/premium-collection'
                   }
                 >
-                  See all {total} products in this offer <ArrowRight size={18} aria-hidden="true" />
+                  See all {total} products in this offer
                 </Link>
               )}
             </section>
@@ -104,11 +86,12 @@ export default async function OffersPage() {
         <div className="offers-empty">
           <h2>New offers are on their way</h2>
           <p>There are no offers running right now. Browse the full collection in the meantime.</p>
-          <Link prefetch={false} href="/products" className="offer-more">
-            Shop all plants <ArrowRight size={18} aria-hidden="true" />
+          <Link prefetch={false} href="/products" className="bracket">
+            Shop all plants
           </Link>
         </div>
       )}
+      </div>
     </div>
   );
 }

@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useDispatch } from 'react-redux';
 import {
   Droplets, Sun, Thermometer, CloudDrizzle, Sprout, PawPrint, AlertTriangle,
-  Minus, Plus, ShoppingBag, PackageCheck, Leaf, HeartHandshake, ChevronRight, Star, Truck, RotateCcw,
+  Minus, Plus, ShoppingBag, PackageCheck, Leaf, HeartHandshake, ChevronRight, Star,
 } from 'lucide-react';
 import { addItem } from '@/lib/slices/cartSlice';
 import { showSuccessToast } from '@/lib/toastHelpers';
@@ -14,11 +14,11 @@ import { priceWithOffer } from '@/lib/offers';
 import { getReviewSummary } from '@/lib/reviews';
 import WishlistButton from '@/components/general/WishlistButton';
 import CloudImage from '@/components/general/CloudImage';
+import Spread from '@/components/flora/Spread';
 import OfferCountdown from '@/components/general/OfferCountdown';
 import '@/styles/pdp.scss';
 import '@/styles/wishlistButton.scss';
 import '@/styles/flora/pdp.scss';
-import { RETURN_SHORT } from '@/lib/policy';
 
 const WHATSAPP_NUMBER = '919204745612';
 const LOW_STOCK_THRESHOLD = 10;
@@ -77,7 +77,7 @@ function Gallery({ images, name, product }) {
                 src={src}
                 alt={i === 0 ? name : `${name}, photo ${i + 1}`}
                 widths={[640, 960, 1280]}
-                sizes="(max-width: 900px) 100vw, 560px"
+                sizes="(max-width: 900px) 100vw, 60vw"
                 priority={i === 0}
               />
             </div>
@@ -242,6 +242,8 @@ export default function ProductPage({ product, variant = 'page' }) {
           </nav>
         )}
 
+        {!isQuickview && <Spread text={product.name} className="pdp-name" />}
+
         <div className="pdp-grid">
           <Gallery images={images} name={product.name} product={product} />
 
@@ -252,7 +254,7 @@ export default function ProductPage({ product, variant = 'page' }) {
               {product.featured && <span className="pdp-badge pdp-badge--hot">Featured pick</span>}
             </div>
 
-            <h1 className="pdp-title">{product.name}</h1>
+            {isQuickview && <h2 className="pdp-title">{product.name}</h2>}
 
             {reviewSummary && (
               <a href="#reviews" className="pdp-rating" aria-label={`Rated ${reviewSummary.average} out of 5 from ${reviewSummary.count} reviews`}>
@@ -285,34 +287,6 @@ export default function ProductPage({ product, variant = 'page' }) {
               <span className="pdp-stock-dot" aria-hidden="true" />
               {inStock ? (lowStock ? `Only ${stock} left in stock` : 'In stock, ready to ship') : 'Out of stock'}
             </div>
-
-            {description && (
-              <div className="pdp-desc">
-                <p className={expanded ? '' : 'is-clamped'}>{description}</p>
-                {description.length > (isQuickview ? 180 : 120) && (
-                  <button type="button" className="pdp-link-btn" onClick={() => setExpanded((v) => !v)}>
-                    {expanded ? 'Show less' : 'Read more'}
-                  </button>
-                )}
-              </div>
-            )}
-
-            {facts.length > 0 && (
-              <ul className="pdp-facts" aria-label="Care at a glance">
-                {facts.map(({ key, label, value }) => {
-                  const Icon = FACT_ICONS[key] || Leaf;
-                  return (
-                    <li key={key} className={`pdp-fact pdp-fact--${key}`}>
-                      <Icon size={20} aria-hidden="true" />
-                      <span>
-                        <small>{label}</small>
-                        {value}
-                      </span>
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
 
             {fixedSize && <p className="pdp-fixed-option">Comes in a <strong>{fixedSize}</strong></p>}
 
@@ -389,17 +363,39 @@ export default function ProductPage({ product, variant = 'page' }) {
               )}
             </div>
 
-            <ul className="pdp-trust">
-              {!isQuickview && (
-                <>
-                  <li><Truck size={18} aria-hidden="true" /> Free shipping across India, delivered in 3 to 10 business days</li>
-                  <li><RotateCcw size={18} aria-hidden="true" /> <span>{RETURN_SHORT}. <Link href="/cancellation-refund">Returns policy</Link></span></li>
-                </>
-              )}
+            {description && (
+              <div className="pdp-desc">
+                <p className={expanded ? '' : 'is-clamped'}>{description}</p>
+                {description.length > (isQuickview ? 180 : 120) && (
+                  <button type="button" className="pdp-link-btn" onClick={() => setExpanded((v) => !v)}>
+                    {expanded ? 'Show less' : 'Read more'}
+                  </button>
+                )}
+              </div>
+            )}
+
+            {isQuickview && facts.length > 0 && (
+              <ul className="pdp-facts" aria-label="Care at a glance">
+                {facts.map(({ key, label, value }) => {
+                  const Icon = FACT_ICONS[key] || Leaf;
+                  return (
+                    <li key={key} className={`pdp-fact pdp-fact--${key}`}>
+                      <Icon size={20} aria-hidden="true" />
+                      <span>
+                        <small>{label}</small>
+                        {value}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+
+            {isQuickview && <ul className="pdp-trust">
               <li><Leaf size={18} aria-hidden="true" /> Handpicked and checked before dispatch</li>
               <li><PackageCheck size={18} aria-hidden="true" /> {boxItems.length ? `In the box: ${boxItems.join(', ')}` : 'Eco-friendly, plastic-light packaging'}</li>
               <li><HeartHandshake size={18} aria-hidden="true" /> Free plant-care help on WhatsApp after you buy</li>
-            </ul>
+            </ul>}
           </div>
         </div>
       </section>

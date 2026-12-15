@@ -1,0 +1,260 @@
+// The landing scene. Scroll position arrives as --open, --words, --bed (0..1) and the
+// pointer as --px, --py (-.5...5); see components/flora/Valley.jsx.
+.valley {
+  --open: 0; --words: 0; --words-y: 1; --bed: 0; --px: 0; --py: 0;
+  --nav-h: 4rem;
+  position: relative;
+  height: 560vh;
+  margin-top: calc(-1 * var(--nav-h));
+  margin-bottom: -100vh; // the next sheet slides over the last screen
+  color: #fff;
+
+  &__pin {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+    background: linear-gradient(#bcc4ba 0%, #d3d9d0 42%, #dde1d8 60%, #c9d0c6 100%);
+    isolation: isolate;
+  }
+
+  // the wordmark: once behind the trunk, once faintly in front, so the wood shows through it
+  &__mark {
+    position: absolute;
+    left: 50%;
+    top: clamp(3.5rem, 9vh, 6.5rem);
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: min(37.5vw, 78vh);
+    line-height: 0.95;
+    letter-spacing: -0.065em;
+    white-space: nowrap;
+    color: #fdfdf9;
+    margin: 0;
+    padding-right: 0.065em;
+    transform: translate3d(calc(-50% + var(--px) * -1.6vw), calc(var(--open) * -34vh + var(--py) * -1vh), 0);
+    opacity: calc(1 - var(--open) * 1.25);
+    user-select: none;
+    pointer-events: none;
+  }
+  &__mark--over { mix-blend-mode: soft-light; opacity: calc(0.5 - var(--open)); }
+
+  &__world {
+    position: absolute;
+    inset: -1.5%;
+    transform: translate3d(calc(var(--px) * 1vw), calc(var(--py) * 0.8vh), 0);
+  }
+  &__still,
+  &__canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  &__canvas { opacity: 0; }
+  &.is-live &__canvas { opacity: 1; }
+  &.is-live &__still { visibility: hidden; }
+
+  &__foot {
+    position: absolute;
+    inset: 30% 0 0;
+    background: linear-gradient(to bottom, rgba(10, 18, 12, 0) 0%, rgba(10, 18, 12, 0.62) 55%, rgba(10, 18, 12, 0.94) 100%);
+  }
+
+  // --- opening screen
+  &__open {
+    position: absolute;
+    inset: auto var(--gutter) clamp(1.25rem, 3.5vh, 2.5rem);
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+    opacity: calc(1 - var(--open) * 1.6);
+    transform: translateY(calc(var(--open) * -9vh));
+  }
+  &:not([data-scene='open']) &__open { visibility: hidden; }
+
+  h1 {
+    font-family: var(--font-body);
+    font-weight: 450;
+    font-size: clamp(2.5rem, 5.6vw, 6rem);
+    line-height: 0.96;
+    letter-spacing: -0.05em;
+    color: #fff;
+    margin: 0;
+  }
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 2vw, 2rem);
+    margin-top: clamp(1.25rem, 3vh, 2.25rem);
+    p { font-size: 0.92rem; line-height: 1.35; color: rgba(255, 255, 255, 0.78); margin: 0; }
+  }
+
+  &__card {
+    position: relative;
+    flex: none;
+    width: min(27rem, 36vw);
+    height: 15rem;
+    background: rgba(13, 22, 15, 0.88);
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr 44%;
+  }
+  &__card-text {
+    padding: 1.25rem 0 1.25rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    p { margin: 0; font-size: 0.86rem; line-height: 1.4; color: rgba(255, 255, 255, 0.72); }
+    .valley__card-name {
+      font-size: 1.65rem;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      margin-bottom: 0.65rem;
+      a { color: #fff; text-decoration: none; }
+      white-space: nowrap;
+      svg { display: inline; width: 0.75em; height: 0.75em; vertical-align: 0; }
+    }
+  }
+  &__card-add {
+    margin-top: auto;
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0 1rem;
+    border: 0;
+    background: #f6f5ef;
+    color: var(--ink);
+    font: 500 0.88rem/1 var(--font-body);
+    cursor: pointer;
+    transition: background 0.25s;
+    &:hover { background: #fff; }
+  }
+  &__card-plant { position: relative; .specimen { position: absolute; inset: 0; height: auto; } .specimen__hint { display: none; } }
+
+  // --- over the trunk: the statement stands where the headline stood, on the dark foot
+  &__words {
+    position: absolute;
+    inset: auto var(--gutter) clamp(4.5rem, 11vh, 8rem);
+    margin: 0;
+    max-width: 15ch;
+    font-size: clamp(2.5rem, 5.6vw, 6rem);
+    font-weight: 450;
+    line-height: 0.98;
+    letter-spacing: -0.05em;
+    text-wrap: balance;
+    color: #fff;
+    opacity: var(--words);
+    transform: translate3d(0, calc(var(--words-y) * 8vh), 0);
+    pointer-events: none;
+  }
+
+  // --- in the bed: the shop's sections
+  &__bed {
+    position: absolute;
+    inset: auto var(--gutter) clamp(1.5rem, 5vh, 3.5rem);
+    opacity: var(--bed);
+    transform: translateY(calc((1 - var(--bed)) * 8vh));
+    h2 {
+      font-family: var(--font-body);
+      font-weight: 450;
+      font-size: clamp(2.2rem, 5vw, 5rem);
+      line-height: 0.96;
+      letter-spacing: -0.05em;
+      color: #fff;
+      margin: 0 0 clamp(1rem, 3vh, 2rem);
+    }
+    ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      border-top: 1px solid rgba(255, 255, 255, 0.5);
+    }
+    li + li { border-left: 1px solid rgba(255, 255, 255, 0.28); }
+    a {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      min-height: 4.5rem;
+      padding: 0.9rem 0.9rem;
+      color: #fff;
+      text-decoration: none;
+      font-size: clamp(1rem, 1.45vw, 1.4rem);
+      letter-spacing: -0.025em;
+      transition: background 0.3s var(--ease-out), color 0.3s;
+      &:hover, &:focus-visible { background: #f6f5ef; color: var(--ink); }
+    }
+    small { font-size: 0.8rem; letter-spacing: 0; opacity: 0.75; font-variant-numeric: tabular-nums; }
+  }
+  &:not([data-scene='bed']) &__bed { visibility: hidden; }
+
+  &__skip {
+    position: absolute;
+    left: 50%;
+    bottom: clamp(1.25rem, 3.5vh, 2.5rem);
+    transform: translateX(-50%);
+    padding: 0.8rem 0.5rem;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.85rem;
+    text-underline-offset: 0.3em;
+    opacity: calc(1 - var(--bed) * 2);
+    &:hover { color: #fff; }
+  }
+  &[data-scene='bed'] &__skip { visibility: hidden; }
+
+  @media (max-width: 1180px) { &__skip { display: none; } }
+
+  @media (max-width: 800px) {
+    height: 460vh;
+    &__mark { font-size: 38vw; top: 5.5rem; }
+    &__foot { inset: 38% 0 0; }
+    &__open { flex-direction: column; align-items: stretch; gap: 1.25rem; bottom: 1rem; }
+    &__actions { justify-content: space-between; gap: 1rem; margin-top: 1rem; p { font-size: 0.82rem; br { display: none; } } }
+    &__card { width: 100%; height: 9rem; grid-template-columns: 1fr 34%; }
+    &__card-text { padding: 0.9rem 0 0.9rem 1rem; p:not(.valley__card-name) { display: none; } .valley__card-name { font-size: 1.35rem; } }
+    &__bed {
+      ul { grid-template-columns: 1fr 1fr; }
+      li { border: 0 !important; border-bottom: 1px solid rgba(255, 255, 255, 0.28) !important; }
+      a { min-height: 3.5rem; padding: 0.9rem 0.25rem; font-size: 1.15rem; }
+      li:nth-child(odd) a { margin-right: 0.75rem; }
+    }
+  }
+}
+
+// header on the scene: clear until the sheet arrives
+html[data-over-valley] .navbar {
+  background: transparent !important;
+  backdrop-filter: none;
+  border-bottom-color: transparent !important;
+}
+// and the floating buttons wait for the shop; here they would sit on the plant card and the index
+.whatsapp-float, .scroll-to-top { transition: opacity 0.3s, visibility 0.3s; }
+html[data-over-valley] :is(.whatsapp-float, .scroll-to-top) { opacity: 0 !important; visibility: hidden; }
+.navbar { transition: background 0.35s, border-color 0.35s; }
+
+// the rest of the page, laid over the valley
+.home-sheet {
+  position: relative;
+  z-index: 2;
+  background: var(--paper);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .valley {
+    height: auto;
+    margin-bottom: 0;
+    &__pin { position: relative; height: auto; padding-top: 100svh; background-size: 100% 100svh; background-repeat: no-repeat; background-color: var(--night); }
+    &__world { inset: 0 0 auto; height: 100svh; }
+    &__foot { inset: 30svh 0 auto; height: 70svh; }
+    &__open { bottom: auto; top: 100svh; transform: translateY(calc(-100% - 2rem)); }
+    &__words, &__skip { display: none; }
+    &__bed { position: static; opacity: 1; transform: none; visibility: visible !important; padding: 3rem var(--gutter); }
+  }
+}

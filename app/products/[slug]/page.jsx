@@ -8,8 +8,6 @@ import { COUNTRY_OF_ORIGIN } from '@/lib/policy';
 import ProductPage from '@/components/products/ProductPage';
 import ProductDetails from '@/components/products/ProductDetails';
 import RelatedProducts from '@/components/products/RelatedProducts';
-import Ads from '@/components/general/Ads';
-import WhyChooseUs from '@/components/products/WhyChooseUs';
 import { priceWithOffer } from '@/lib/offers';
 import { getReviewSummary } from '@/lib/reviews';
 
@@ -123,12 +121,8 @@ export default async function ProductDetailPage({ params }) {
       <ProductPage product={product} />
       <ProductDetails product={product} />
 
-      <RelatedProducts category={product.category} currentProductId={product.id} products={related} />
+      <RelatedProducts category={product.category} products={related} />
 
-      <div className="ads-banner">
-        <Ads items={['Bring nature home, one leaf at a time']} bgColor="dark" textColor="light" speed={15} />
-      </div>
-      <WhyChooseUs />
     </div>
   );
 }

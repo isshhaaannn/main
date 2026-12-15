@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowUpRight, MapPin } from 'lucide-react';
+import { MapPin } from 'lucide-react';
 import ProductListCard from '@/components/products/ProductListCard';
 import Specimen from './Specimen';
 import { getRecentBlogs } from '@/lib/blogData';
@@ -14,19 +14,19 @@ export function PlateShelf({ id, title, note, href, linkLabel, products, strip =
   return (
     <section id={id} className={`flora-shelf${strip ? ' flora-shelf--strip' : ''}`} aria-labelledby={`${id}-title`}>
       <header className="flora-shelf__head">
-        <h2 id={`${id}-title`} className="flora-shelf__title">{title}</h2>
+        <h2 id={`${id}-title`} className="center-title">{title}</h2>
         {note && <p className="flora-shelf__note">{note}</p>}
-        {href && (
-          <Link href={href} className="flora-shelf__all">
-            {linkLabel} <ArrowUpRight size={15} strokeWidth={1.5} aria-hidden="true" />
-          </Link>
-        )}
       </header>
       <div className="flora-shelf__grid">
         {products.map((p, i) => (
-          <ProductListCard key={p.id || p.slug} product={p} index={p.plateIndex ?? i} />
+          <ProductListCard key={p.id || p.slug} product={p} index={i} />
         ))}
       </div>
+      {href && (
+        <p className="flora-shelf__more">
+          <Link href={href} className="bracket">{linkLabel}</Link>
+        </p>
+      )}
     </section>
   );
 }
@@ -51,8 +51,8 @@ export function NightHouse() {
             <li><span>Packed</span> in eco packaging</li>
           </ul>
           <div className="night-house__actions">
-            <Link href="/plant-doctor" className="flora-btn flora-btn--paper">Book the plant doctor</Link>
-            <a href={WHATSAPP_PHOTO} target="_blank" rel="noopener noreferrer" className="flora-btn flora-btn--light">
+            <Link href="/plant-doctor" className="bracket bracket--light">Book the plant doctor</Link>
+            <a href={WHATSAPP_PHOTO} target="_blank" rel="noopener noreferrer" className="night-house__text-link">
               Send a photo on WhatsApp
             </a>
           </div>
@@ -77,10 +77,7 @@ export function Journal() {
   return (
     <section className="flora-journal" aria-labelledby="journal-title">
       <header className="flora-shelf__head">
-        <h2 id="journal-title" className="flora-shelf__title">From the journal</h2>
-        <Link href="/blogs" className="flora-shelf__all">
-          All articles <ArrowUpRight size={15} strokeWidth={1.5} aria-hidden="true" />
-        </Link>
+        <h2 id="journal-title" className="center-title">From the journal</h2>
       </header>
       <ol className="flora-journal__list">
         {posts.map((b) => (
@@ -99,6 +96,7 @@ export function Journal() {
           </li>
         ))}
       </ol>
+      <p className="flora-shelf__more"><Link href="/blogs" className="bracket">All articles</Link></p>
     </section>
   );
 }
@@ -114,7 +112,7 @@ export function Visit() {
           Come and walk the beds. So far the nursery has planted more than 1,000 trees, saved 500 litres of water and
           composted 10 kg of waste.
         </p>
-        <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className="flora-btn">
+        <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className="bracket">
           <MapPin size={16} strokeWidth={1.5} aria-hidden="true" /> Get directions
         </a>
       </div>

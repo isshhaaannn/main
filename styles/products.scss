@@ -650,7 +650,7 @@ $grey-dark: #374151;
       margin-bottom: 1.25rem;
       padding: 0.875rem 1rem;
       position: sticky;
-      top: 110px;
+      top: 64px;
       /* keep toolbar visible but below breadcrumbs (z-index:1000) */
       z-index: 900;
       /* remove isolation so it doesn't create a stacking context that beats modals */
@@ -2197,7 +2197,7 @@ html .product-list-card {
 // phones and narrow windows keep the slide-in panel.
 // ============================================
 .products-page .main-products-container.has-filters {
-  scroll-margin-top: 110px; // pagination returns to the first row, under the header
+  scroll-margin-top: 72px; // pagination returns to the first row, under the header
 }
 
 .products-page .filter-links {
@@ -2246,10 +2246,10 @@ html .product-list-card {
 
     > .filters-sidebar {
       position: sticky;
-      top: 110px;
+      top: 72px;
       width: auto;
       height: auto;
-      max-height: calc(100vh - 126px);
+      max-height: calc(100vh - 88px);
       padding: 1.25rem;
       border-right: 0;
       border-radius: 16px;

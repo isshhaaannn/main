@@ -1,10 +1,12 @@
 "use client";
 
+import { ViewTransition } from "react";
+
+// Every page change moves the same way: see "Pages" in styles/flora/system.scss.
 export default function Template({ children }) {
   return (
-    <>
-      {/* page-transition-overlay removed to disable green full-screen transition */}
-      {children}
-    </>
+    <ViewTransition enter="vt-arrive" exit="vt-pass" default="none">
+      <div className="page-view">{children}</div>
+    </ViewTransition>
   );
 }

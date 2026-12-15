@@ -1,14 +1,10 @@
 'use client';
 import { useEffect } from 'react';
-import Image from 'next/image';
-import Breadcrumbs from '@/components/general/Breadcrumbs';
 import { setStickyHeaderData } from '@/lib/stickyHeaderStore';
-import { useSplitType } from '@/lib/hooks/useSplitType';
-import '@/styles/pages.scss';
 import { RETURN_RULE } from '@/lib/policy';
+import QuietHero from '@/components/flora/QuietHero';
 
 export default function TermsOfServices() {
-  const bannerRef = useSplitType('.hero-banner h1', { delay: 0.1, stagger: 0.05, duration: 0.7 });
 
   useEffect(() => {
     setStickyHeaderData({ title: "Terms of Services", subtitle: "Please read these terms carefully" });
@@ -16,32 +12,10 @@ export default function TermsOfServices() {
   }, []);
 
   return (
-    <div className="page-container">
-      
-      {/* Hero Banner */}
-      <div className="hero-banner terms-services-hero" ref={bannerRef}>
-        <picture>
-          <source media="(max-width: 768px)" srcSet="/pages/TermsofServiceMobile.webp" />
-          <Image
-            src="/pages/TermsofServiceDesktop.webp"
-            alt="Terms of Services - Vriksh Valley"
-            fill
-            priority
-            style={{ objectFit: 'cover' }}
-          />
-        </picture>
-        <div className="hero-overlay">
-          <h1>Terms of Services</h1>
-          <p>Please read these terms carefully</p>
-        </div>
-      </div>
+    <div className="quiet">
+      <QuietHero title="Terms of Services" subtitle="Please read these terms carefully" still="stone" />
 
-      <Breadcrumbs items={[{ label: 'Terms of Services' }]} />
-      
-      <div className="page-content">
-        <div className="page-header">
-          <h2>Terms of Services</h2>
-        </div>
+      <div className="quiet-body">
 
         <div className="content-section">
           <h2>1. Acceptance of Terms</h2>

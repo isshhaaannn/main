@@ -1,5 +1,8 @@
 import { Libre_Caslon_Display, Libre_Caslon_Text, Geist } from "next/font/google";
 import "../styles/globals.scss";
+import "@/styles/flora/system.scss";
+import "@/styles/flora/quiet.scss";
+import "@/styles/flora/quiet-parts.scss";
 import "../styles/initialLoader.scss";
 import Providers from "./providers";
 import GlobalCartModal from "@/components/cart/GlobalCartModal";
@@ -241,7 +244,7 @@ export default async function RootLayout({ children }) {
         {/* Product photos come from Cloudinary: open the connection early */}
         <link rel="preconnect" href="https://res.cloudinary.com" />
         <link rel="dns-prefetch" href="https://res.cloudinary.com" />
-        <meta name="theme-color" content="#efebe2" />
+        <meta name="theme-color" content="#f2f0e9" />
         <link
           rel="icon"
           type="image/x-icon"

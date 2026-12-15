@@ -1,14 +1,10 @@
 'use client';
 import { useEffect } from 'react';
-import Image from 'next/image';
-import Breadcrumbs from '@/components/general/Breadcrumbs';
 import { setStickyHeaderData } from '@/lib/stickyHeaderStore';
-import { useSplitType } from '@/lib/hooks/useSplitType';
-import '@/styles/pages.scss';
 import { RETURN_RULE, RETURN_REMEDY } from '@/lib/policy';
+import QuietHero from '@/components/flora/QuietHero';
 
 export default function TermsConditions() {
-  const bannerRef = useSplitType('.hero-banner h1', { delay: 0.1, stagger: 0.05, duration: 0.7 });
 
   useEffect(() => {
     setStickyHeaderData({ title: "Terms and Conditions", subtitle: "Please read carefully before using our services" });
@@ -16,37 +12,10 @@ export default function TermsConditions() {
   }, []);
 
   return (
-    <div className="page-container">
-      
-      {/* Hero Banner */}
-      <div className="hero-banner" ref={bannerRef}>
-        <picture>
-          <source 
-            media="(max-width: 768px)" 
-            srcSet="/pages/TermsandConditionsMobile.webp" 
-          />
-          <Image
-            src="/pages/TermsandConditionsDesktop.webp"
-            alt="Terms and Conditions - Vriksh Valley"
-            fill
-            priority
-            className="hero-image"
-            style={{ objectFit: 'cover' }}
-          />
-        </picture>
-        <div className="hero-overlay">
-          <h1>Terms and Conditions</h1>
-          <p>Please read carefully before using our services</p>
-        </div>
-      </div>
+    <div className="quiet">
+      <QuietHero title="Terms and Conditions" subtitle="Please read carefully before using our services" still="stone" />
 
-      <Breadcrumbs items={[{ label: 'Terms and Conditions' }]} />
-      
-      <div className="page-content">
-        <div className="page-header">
-          <h1>Terms and Conditions – Vriksh Valley</h1>
-          <p>Please read carefully before using our services</p>
-        </div>
+      <div className="quiet-body">
 
         <div className="content-section">
           <p>
