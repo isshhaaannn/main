@@ -196,7 +196,33 @@
   }
 }
 
+@media (max-width: 760px) {
+  .offer-countdown.offer-countdown--banner {
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.45rem var(--gutter);
+    .offer-title { flex: none; }
+    .offer-clock { gap: 0.3rem; min-width: 0; }
+    .offer-unit { padding: 0.25rem 0.4rem; white-space: nowrap; small { font-size: 0.62rem; } }
+    .offer-cta-long { display: none; }
+    .offer-cta { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; }
+  }
+}
+// the days, hours and minutes are enough on a phone
+@media (max-width: 480px) {
+  .offer-countdown--banner .offer-unit:nth-child(4) { display: none; }
+}
+
+// phones have no frosted glass (too slow), so the header is solid there
+@media (max-width: 768px), (pointer: coarse) {
+  .navbar { background: var(--paper) !important; }
+}
+
 // --- floating help: square, ruled, quiet
+// on a phone the card sits where the round buttons are, so they step aside for it
+@media (max-width: 600px) {
+  body:has(.plant-nudge) :is(.whatsapp-float, .scroll-to-top) { opacity: 0 !important; visibility: hidden; }
+}
 .plant-nudge {
   background: var(--paper) !important;
   color: var(--ink) !important;
@@ -211,6 +237,18 @@
     border-radius: 0 !important;
   }
   .plant-nudge-close { color: var(--ink) !important; background: none !important; }
+
+  // a phone gets one line and the button, so the page stays readable behind it
+  @media (max-width: 600px) {
+    left: var(--gutter);
+    right: var(--gutter);
+    bottom: calc(0.75rem + env(safe-area-inset-bottom));
+    width: auto;
+    padding: 0.9rem 1rem 1rem;
+    h2 { font-size: 1.02rem; margin: 0 2.5rem 0.75rem 0; }
+    > p { display: none; }
+    .plant-nudge-close { top: 0.1rem; right: 0.1rem; width: 44px; height: 44px; }
+  }
 }
 
 .whatsapp-float {

@@ -13,7 +13,7 @@ jobs = []
 for kind, w, q in (('wide', 2200, 38), ('tall', 1080, 38)):
     for f in sorted(glob.glob(f'{src}/{kind}/*.png')):
         n = os.path.basename(f)[:3]
-        jobs.append((f, f'{root}/valley/{kind}/{n}.avif', w, 58 if n == '000' else q))
+        jobs.append((f, f'{root}/valley/{kind}/{n}.avif', w, 58 if n == '000' else q - 5 if kind == 'tall' and int(n) % 2 else q))
 first = f'{src}/wide/000.png'
 if os.path.exists(first): jobs.append((first, f'{root}/valley/first.webp', 2200, 60))
 for f in glob.glob(f'{src}/stf/*.png'):

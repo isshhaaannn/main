@@ -105,6 +105,7 @@
   &__frame {
     position: relative;
     height: clamp(24rem, 48vw, 42rem);
+    overflow: clip; // the still picture is wider than a phone
     background: #111f16;
   }
 
@@ -117,6 +118,8 @@
     color: rgba($white, 0.65);
     span:first-child { color: var(--paper); }
   }
+
+  @media (hover: none) { &__tip { display: none; } } // no pointer to move the lamp with
 
   .specimen-canvas { cursor: crosshair; }
 }

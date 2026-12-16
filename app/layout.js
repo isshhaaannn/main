@@ -277,7 +277,7 @@ export default async function RootLayout({ children }) {
         `,
           }}
         />
-        <OffersSync offers={offers}>
+        <OffersSync offers={offers} at={Date.now()}>
         <Providers>
             <GlobalCartModal />
             <ToastContainer />

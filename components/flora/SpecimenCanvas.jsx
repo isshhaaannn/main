@@ -10,10 +10,11 @@
  * Loaded with next/dynamic (ssr: false) by Specimen.jsx, which shows the Blender render
  * of the same model until this is ready, and instead of it when WebGL or motion is off.
  */
-import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Html, useGLTF } from '@react-three/drei';
 import * as THREE from 'three';
+import { isPhone, onMoving } from '@/lib/calm';
 
 /** A photo studio to reflect: a big soft window, a strip, a rim light and a paper floor. */
 function studio(night) {
@@ -44,12 +45,12 @@ function studio(night) {
   return s;
 }
 
-function Environment({ intensity, night }) {
+function Environment({ intensity, night, size }) {
   const { gl, scene } = useThree();
   useEffect(() => {
     const pmrem = new THREE.PMREMGenerator(gl);
     const set = studio(night);
-    const env = pmrem.fromScene(set, 0.012, 0.1, 100, { size: 512 }).texture;
+    const env = pmrem.fromScene(set, 0.012, 0.1, 100, { size }).texture;
     scene.environment = env;
     scene.environmentIntensity = intensity;
     return () => {
@@ -58,7 +59,7 @@ function Environment({ intensity, night }) {
       env.dispose();
       pmrem.dispose();
     };
-  }, [gl, scene, intensity, night]);
+  }, [gl, scene, intensity, night, size]);
   return null;
 }
 
@@ -326,14 +327,20 @@ export default function SpecimenCanvas({
   const pointer = useRef({ x: 0.3, y: 0.3, px: null, py: null });
   const [active, setActive] = useState(true);
 
+  // a phone draws fewer pixels and a smaller shadow map, and holds the model still while the
+  // page is scrolled, so the scroll has the whole frame to itself
+  const [phone] = useState(isPhone);
+  const [moving, setMoving] = useState(false);
+  useEffect(() => (phone ? onMoving(setMoving) : undefined), [phone]);
+
   // render only while on screen
   useEffect(() => {
     const el = host.current;
     if (!el) return;
-    const io = new IntersectionObserver(([e]) => setActive(e.isIntersecting), { rootMargin: '120px' });
+    const io = new IntersectionObserver(([e]) => setActive(e.isIntersecting), { rootMargin: phone ? '0px' : '120px' });
     io.observe(el);
     return () => io.disconnect();
-  }, []);
+  }, [phone]);
 
   const onPointerDown = (e) => {
     const tv = turn.current;
@@ -372,6 +379,9 @@ export default function SpecimenCanvas({
   };
 
   const night = variant === 'night';
+  // the first picture is always drawn, even if the page moves meanwhile
+  const [shown, setShown] = useState(false);
+  const ready = useCallback(() => { onReady?.(); requestAnimationFrame(() => requestAnimationFrame(() => setShown(true))); }, [onReady]);
 
   return (
     <div
@@ -389,8 +399,8 @@ export default function SpecimenCanvas({
       aria-label={`${label}. Drag, or use the arrow keys, to turn it.`}
     >
       <Canvas
-        frameloop={active ? 'always' : 'never'}
-        dpr={[1, 2]}
+        frameloop={active && !(moving && shown) ? 'always' : 'never'}
+        dpr={[1, phone ? 1.75 : 2]}
         shadows
         gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
         camera={{ position: [0, AIM + DIST * Math.sin(TILT), DIST * Math.cos(TILT)], fov: FOV, near: 0.5, far: 16 }}
@@ -400,7 +410,7 @@ export default function SpecimenCanvas({
           camera.lookAt(0, AIM, 0);
         }}
       >
-        <Environment intensity={night ? 0.4 : 0.62} night={night} />
+        <Environment intensity={night ? 0.4 : 0.62} night={night} size={phone ? 256 : 512} />
         {night ? (
           <>
             <ambientLight intensity={0.05} color="#9fc2a5" />
@@ -409,14 +419,14 @@ export default function SpecimenCanvas({
         ) : (
           <>
             {/* the sun comes from the same side as the window in the reflections */}
-            <directionalLight position={[-1.4, 2.9, 1.5]} intensity={2.7} color="#fff1dc" castShadow shadow-mapSize={[2048, 2048]} shadow-radius={9} shadow-bias={-0.0003} shadow-normalBias={0.004}>
+            <directionalLight position={[-1.4, 2.9, 1.5]} intensity={2.7} color="#fff1dc" castShadow shadow-mapSize={phone ? [1024, 1024] : [2048, 2048]} shadow-radius={phone ? 5 : 9} shadow-bias={-0.0003} shadow-normalBias={0.004}>
               <orthographicCamera attach="shadow-camera" args={[-1.1, 1.1, 1.1, -1.1, 0.5, 6]} />
             </directionalLight>
             <directionalLight position={[1.8, 1.2, -1.6]} intensity={0.9} color="#e6eeff" />
           </>
         )}
         <Suspense fallback={null}>
-          <Model key={src} src={src} scale={scale} turn={turn} wind={wind} callouts={callouts} night={night} still={still} onReady={onReady} />
+          <Model key={src} src={src} scale={scale} turn={turn} wind={wind} callouts={callouts} night={night} still={still} onReady={ready} />
         </Suspense>
       </Canvas>
     </div>

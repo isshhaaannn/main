@@ -155,6 +155,7 @@ One idea everywhere: you move forward and things come out of the mist.
 - **Plate card**: one table cell. The whole card opens the product; Add and the heart act in place.
 - **Specimen**: a still first, then the live model on exactly the same spot when WebGL and motion allow. Drag or arrow keys turn it; at rest it rocks slowly so its best side stays in view.
 - **Category title**: every category and subcategory has its own model (`lib/categoryModels.js`), standing on the rule between the two halves of the name. The type is sized from real letter widths (`lib/caslon.js`) and the model's measured width (`lib/specimens.json`), so pots and tools never cover a letter. Only leaves above the letters may reach over them. On phones a short name sits left of the model; a long one goes under it.
+- **Phones**: nothing may be wider than the screen (one wide element zooms the whole page out); `.page-view` clips as a guard. The landing is 100lvh tall with its text clear of the strip the address bar can cover (`--bar`). Live models load only when near and the page is at rest, pause while it scrolls (`lib/calm.js`), and very small ones stay pictures. The header is solid, the help card is one line and a button. Anything that depends on the date uses `useNow` so saved pages match the browser.
 - **QuietHero**: title, subtitle, still, and an index built from the page's own `h2`s.
 
 ## Pictures

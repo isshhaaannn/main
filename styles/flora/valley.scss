@@ -1,8 +1,18 @@
 // The landing scene. Scroll position arrives as --open, --words, --bed (0..1) and the
-// pointer as --px, --py (-.5...5); see components/flora/Valley.jsx.
+// pointer as --px, --py (-.5...5); see components/flora/Valley.jsx. They are set on the
+// parts that use them and do not inherit, so a scroll frame restyles six elements, not all.
+@property --open { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --words { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --words-y { syntax: '<number>'; inherits: false; initial-value: 1; }
+@property --bed { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --px { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --py { syntax: '<number>'; inherits: false; initial-value: 0; }
+
 .valley {
-  --open: 0; --words: 0; --words-y: 1; --bed: 0; --px: 0; --py: 0;
   --nav-h: 4rem;
+  // A phone's address bar hides while scrolling. The scene is as tall as the screen without
+  // it, and whatever stands at the bottom keeps clear of the strip the bar can cover.
+  --bar: calc(100lvh - 100svh);
   position: relative;
   height: 560vh;
   margin-top: calc(-1 * var(--nav-h));
@@ -13,7 +23,6 @@
     position: sticky;
     top: 0;
     height: 100vh;
-    height: 100svh;
     overflow: hidden;
     background: linear-gradient(#bcc4ba 0%, #d3d9d0 42%, #dde1d8 60%, #c9d0c6 100%);
     isolation: isolate;
@@ -37,6 +46,7 @@
     opacity: calc(1 - var(--open) * 1.25);
     user-select: none;
     pointer-events: none;
+    will-change: transform, opacity;
   }
   &__mark--over { mix-blend-mode: soft-light; opacity: calc(0.5 - var(--open)); }
 
@@ -66,7 +76,7 @@
   // --- opening screen
   &__open {
     position: absolute;
-    inset: auto var(--gutter) clamp(1.25rem, 3.5vh, 2.5rem);
+    inset: auto var(--gutter) calc(clamp(1.25rem, 3.5vh, 2.5rem) + var(--bar));
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
@@ -139,7 +149,7 @@
   // --- over the trunk: the statement stands where the headline stood, on the dark foot
   &__words {
     position: absolute;
-    inset: auto var(--gutter) clamp(4.5rem, 11vh, 8rem);
+    inset: auto var(--gutter) calc(clamp(4.5rem, 11vh, 8rem) + var(--bar));
     margin: 0;
     max-width: 15ch;
     font-size: clamp(2.5rem, 5.6vw, 6rem);
@@ -151,12 +161,14 @@
     opacity: var(--words);
     transform: translate3d(0, calc(var(--words-y) * 8vh), 0);
     pointer-events: none;
+    will-change: transform, opacity;
   }
+  &:not([data-scene='words']):not([data-scene='between']) &__words { visibility: hidden; }
 
   // --- in the bed: the shop's sections
   &__bed {
     position: absolute;
-    inset: auto var(--gutter) clamp(1.5rem, 5vh, 3.5rem);
+    inset: auto var(--gutter) calc(clamp(1.5rem, 5vh, 3.5rem) + var(--bar));
     opacity: var(--bed);
     transform: translateY(calc((1 - var(--bed)) * 8vh));
     h2 {
@@ -211,14 +223,17 @@
 
   @media (max-width: 1180px) { &__skip { display: none; } }
 
+  @media (max-width: 1024px) { --nav-h: 4.5rem; } // the 44px buttons make the header taller here
+
   @media (max-width: 800px) {
     height: 460vh;
     &__mark { font-size: 38vw; top: 5.5rem; }
+    &__mark--over { mix-blend-mode: normal; opacity: calc(0.14 - var(--open) * 0.3); } // blending the whole screen is slow on a phone
     &__foot { inset: 38% 0 0; }
-    &__open { flex-direction: column; align-items: stretch; gap: 1.25rem; bottom: 1rem; }
+    &__open { flex-direction: column; align-items: stretch; gap: 1.25rem; bottom: calc(1rem + var(--bar)); }
     &__actions { justify-content: space-between; gap: 1rem; margin-top: 1rem; p { font-size: 0.82rem; br { display: none; } } }
     &__card { width: 100%; height: 9rem; grid-template-columns: 1fr 34%; }
-    &__card-text { padding: 0.9rem 0 0.9rem 1rem; p:not(.valley__card-name) { display: none; } .valley__card-name { font-size: 1.35rem; } }
+    &__card-text { padding: 0.9rem 0 0.9rem 1rem; p:not(.valley__card-name) { display: none; } .valley__card-name { font-size: 1.35rem; a { margin-left: -12px; } } }
     &__bed {
       ul { grid-template-columns: 1fr 1fr; }
       li { border: 0 !important; border-bottom: 1px solid rgba(255, 255, 255, 0.28) !important; }
@@ -235,8 +250,8 @@ html[data-over-valley] .navbar {
   border-bottom-color: transparent !important;
 }
 // and the floating buttons wait for the shop; here they would sit on the plant card and the index
-.whatsapp-float, .scroll-to-top { transition: opacity 0.3s, visibility 0.3s; }
-html[data-over-valley] :is(.whatsapp-float, .scroll-to-top) { opacity: 0 !important; visibility: hidden; }
+:is(.whatsapp-float, .scroll-to-top, .plant-nudge) { transition: opacity 0.3s, visibility 0.3s; }
+html[data-over-valley] :is(.whatsapp-float, .scroll-to-top, .plant-nudge) { opacity: 0 !important; visibility: hidden; }
 .navbar { transition: background 0.35s, border-color 0.35s; }
 
 // the rest of the page, laid over the valley

@@ -141,6 +141,9 @@
   }
 }
 
+// Nothing may widen the page: on a phone one wide element zooms the whole layout out.
+.page-view { width: 100%; overflow-x: clip; }
+
 // ---------- movement ----------
 // Scroll: things arrive from a little below, once.
 .reveal {

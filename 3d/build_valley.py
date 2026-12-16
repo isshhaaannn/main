@@ -1,7 +1,7 @@
 """The valley: one mossy world the landing camera travels through.
 
   blender -b -P 3d/build_valley.py -- test  <outdir> t0 t1 ...      stills along the path
-  blender -b -P 3d/build_valley.py -- seq   <outdir> <n> wide|tall   the scroll sequence (119 wide at 2560, 44 tall at 1080)
+  blender -b -P 3d/build_valley.py -- seq   <outdir> <n> wide|tall   the scroll sequence (119 wide at 2560, 87 tall at 1080)
   blender -b -P 3d/build_valley.py -- still <outdir> [names]         studio stills for the quiet pages
 Scans: Poly Haven (CC0), read from the Asset Library (VALLEY_LIB overrides the path).
 """

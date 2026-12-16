@@ -9,7 +9,7 @@ import '@/styles/flora/valley.scss';
 
 const REELS = {
   wide: { dir: '/valley/wide', count: 119 },
-  tall: { dir: '/valley/tall', count: 44 },
+  tall: { dir: '/valley/tall', count: 87 },
 };
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const ramp = (p, a, b) => clamp((p - a) / (b - a));
@@ -20,7 +20,7 @@ const smooth = (t) => t * t * (3 - 2 * t);
  * mossy trunk (the wordmark stands behind it), climbs over it and comes down in the
  * nursery bed, where the shop's sections are listed. The page then slides over as a sheet.
  *
- * Scroll position drives CSS variables and one canvas; React never re-renders on scroll.
+ * Scroll position drives a few CSS variables and one canvas; React never re-renders on scroll.
  * Reduced motion: a still first frame, then the sections as an ordinary list.
  */
 export default function Valley({ categories, hero, total }) {
@@ -44,39 +44,70 @@ export default function Valley({ categories, hero, total }) {
     let p = -1; // eased position
     let px = 0, py = 0, tx = 0, ty = 0; // pointer drift
     let visible = true;
+    let last = 0;
+
+    // each variable goes only to the parts that use it, and only when it changes
+    const $ = (c) => [...el.querySelectorAll(c)];
+    const marks = $('.valley__mark');
+    const world = $('.valley__world');
+    const users = {
+      '--open': [...marks, ...$('.valley__open')],
+      '--words': $('.valley__words'),
+      '--words-y': $('.valley__words'),
+      '--bed': $('.valley__bed, .valley__skip'),
+      '--px': [...marks, ...world],
+      '--py': [...marks, ...world],
+    };
+    const was = {};
+    const set = (name, value) => {
+      const v = value.toFixed(3);
+      if (was[name] === v) return;
+      was[name] = v;
+      for (const n of users[name]) n.style.setProperty(name, v);
+    };
+    const pin = el.firstElementChild;
 
     const target = () => {
       const r = el.getBoundingClientRect();
       // the last screen of the section is spent under the sheet
-      return clamp(-r.top / Math.max(1, r.height - innerHeight * 2));
+      // (measured by the pinned screen: innerHeight jumps when a phone hides its address bar)
+      return clamp(-r.top / Math.max(1, r.height - pin.offsetHeight * 2));
     };
 
     const paint = () => {
-      const s = el.style;
       const t = ramp(p, 0.02, 0.86);
       reel.seek(t);
       const open = smooth(ramp(p, 0.04, 0.24));
       const words = smooth(ramp(p, 0.3, 0.42)) * (1 - smooth(ramp(p, 0.54, 0.63)));
       const bed = smooth(ramp(p, 0.7, 0.82));
-      s.setProperty('--open', open.toFixed(4));
-      s.setProperty('--words', words.toFixed(4));
-      s.setProperty('--words-y', (ramp(p, 0.3, 0.63) * -2 + 1).toFixed(4));
-      s.setProperty('--bed', bed.toFixed(4));
-      s.setProperty('--px', px.toFixed(4));
-      s.setProperty('--py', py.toFixed(4));
-      el.dataset.scene = bed > 0.5 ? 'bed' : words > 0.5 ? 'words' : open < 0.5 ? 'open' : 'between';
+      set('--open', open);
+      set('--words', words);
+      set('--words-y', ramp(p, 0.3, 0.63) * -2 + 1);
+      set('--bed', bed);
+      set('--px', px);
+      set('--py', py);
+      const scene = bed > 0.5 ? 'bed' : words > 0.5 ? 'words' : open < 0.5 ? 'open' : 'between';
+      if (el.dataset.scene !== scene) el.dataset.scene = scene;
+      const gone = open > 0.8 ? 'hidden' : '';
+      if (marks[0].style.visibility !== gone) marks.forEach((m) => { m.style.visibility = gone; });
     };
 
-    const tick = () => {
+    const touch = matchMedia('(pointer: coarse)').matches; // a finger already scrolls smoothly: follow it closely
+    const tick = (now) => {
       frame = 0;
+      const dt = Math.min(0.05, last ? (now - last) / 1000 : 0.016);
+      last = now;
       const goal = target();
-      p = p < 0 ? goal : p + (goal - p) * 0.14;
-      px += (tx - px) * 0.07;
-      py += (ty - py) * 0.07;
+      // the same easing at 60 and 120 frames a second
+      p = p < 0 ? goal : p + (goal - p) * (1 - Math.exp(-dt * (touch ? 16 : 9)));
+      const drift = 1 - Math.exp(-dt * 4.4);
+      px += (tx - px) * drift;
+      py += (ty - py) * drift;
       const still = Math.abs(goal - p) < 0.0004 && Math.abs(tx - px) < 0.002 && Math.abs(ty - py) < 0.002;
       if (still) p = goal;
       paint();
       if (!still && visible) frame = requestAnimationFrame(tick);
+      else last = 0;
     };
     const wake = () => { if (!frame && visible) frame = requestAnimationFrame(tick); };
     const onPointer = (e) => {
@@ -89,7 +120,7 @@ export default function Valley({ categories, hero, total }) {
     io.observe(el);
     // the header lies on the scene until the sheet reaches it
     const onScroll = () => {
-      document.documentElement.toggleAttribute('data-over-valley', el.getBoundingClientRect().bottom - innerHeight > 72);
+      document.documentElement.toggleAttribute('data-over-valley', el.getBoundingClientRect().bottom - pin.offsetHeight > 72);
       wake();
     };
     onScroll();
@@ -144,7 +175,7 @@ export default function Valley({ categories, hero, total }) {
                 <AddToCart product={hero} className="valley__card-add" />
               </div>
               <div className="valley__card-plant">
-                <Specimen name="sansevieria" label={`${hero.name} in a terracotta pot`} />
+                <Specimen name="sansevieria" stillOnPhones label={`${hero.name} in a terracotta pot`} />
               </div>
             </aside>
           )}

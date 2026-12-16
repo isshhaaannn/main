@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { MapPin } from 'lucide-react';
 import ProductListCard from '@/components/products/ProductListCard';
@@ -63,7 +64,7 @@ export function NightHouse() {
           </div>
           <figcaption>
             <span>Monstera deliciosa</span>
-            <span>Move the lamp with your pointer</span>
+            <span className="night-house__tip">Move the lamp with your pointer</span>
           </figcaption>
         </figure>
       </div>
@@ -84,8 +85,7 @@ export function Journal() {
           <li key={b.slug}>
             <Link href={`/blogs/${b.slug}`} className="flora-journal__item">
               <span className="flora-journal__img">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={b.image} alt="" loading="lazy" decoding="async" />
+                <Image src={b.image} alt="" width={720} height={480} sizes="(max-width: 860px) 92vw, 31vw" />
               </span>
               <span className="flora-journal__meta">
                 {b.category} · {b.readTime}

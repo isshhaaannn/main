@@ -11,6 +11,7 @@ import { addItem } from '@/lib/slices/cartSlice';
 import { showSuccessToast } from '@/lib/toastHelpers';
 import { careHighlights } from '@/lib/productCare';
 import { priceWithOffer } from '@/lib/offers';
+import { useNow } from '@/lib/useNow';
 import { getReviewSummary } from '@/lib/reviews';
 import WishlistButton from '@/components/general/WishlistButton';
 import CloudImage from '@/components/general/CloudImage';
@@ -114,6 +115,7 @@ function Gallery({ images, name, product }) {
 }
 
 export default function ProductPage({ product, variant = 'page' }) {
+  const now = useNow();
   const dispatch = useDispatch();
   const ctaRef = useRef(null);
   const isQuickview = variant === 'quickview';
@@ -167,7 +169,7 @@ export default function ProductPage({ product, variant = 'page' }) {
 
   // Regular price for the chosen option, then the running offer (lib/offers.js) if any
   const regularPrice = Number(selectedVariant?.price ?? product.price ?? 0);
-  const { price, offer } = priceWithOffer(product, regularPrice);
+  const { price, offer } = priceWithOffer(product, regularPrice, now);
   const mrp = Number(product.mrp ?? product.compareAtPrice ?? product.originalPrice);
   const refPrice = offer ? regularPrice : mrp;
   const showRefPrice = Number.isFinite(refPrice) && refPrice > price;

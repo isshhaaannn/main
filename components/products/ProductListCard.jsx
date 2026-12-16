@@ -6,6 +6,7 @@ import { useState, useRef } from 'react';
 import { useDispatch } from 'react-redux';
 import { addItem } from '@/lib/slices/cartSlice';
 import { priceWithOffer } from '@/lib/offers';
+import { useNow } from '@/lib/useNow';
 import { defaultOptions } from '@/lib/cartItems';
 import { getReviewSummary } from '@/lib/reviews';
 import { parseCareDetails } from '@/lib/productCare';
@@ -32,6 +33,7 @@ export default function ProductListCard({ product, viewMode = 'grid', eager = fa
   // the second photo is only downloaded once someone actually hovers the card
   const [hasHovered, setHasHovered] = useState(false);
   const dispatch = useDispatch();
+  const now = useNow();
 
   const primaryImage = getImageSrc(product.images?.[0]);
   const secondaryImage = product.images?.[1] ? getImageSrc(product.images[1]) : primaryImage;
@@ -104,7 +106,7 @@ export default function ProductListCard({ product, viewMode = 'grid', eager = fa
   const sunlight = parseCareDetails(product.additionalDetails).find((r) => r.key === 'light')?.value || product.light || '';
   const isLowLight = isPlantProduct && (/low/i.test(sunlight) || tags.includes('low-light') || tags.includes('low light'));
 
-  const { price: offerPrice, regularPrice, offer } = priceWithOffer(product);
+  const { price: offerPrice, regularPrice, offer } = priceWithOffer(product, undefined, now);
   const reviewSummary = getReviewSummary(product.slug);
 
   return (

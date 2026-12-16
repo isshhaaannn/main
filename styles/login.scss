@@ -25,7 +25,7 @@ $cycle: $slides * $per-slide;
   color: $white;
 
   @media (max-width: 900px) {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto 1fr;
   }
 }
@@ -181,6 +181,7 @@ $cycle: $slides * $per-slide;
 // ---- Panel + card ----
 
 .lg-panel {
+  grid-template-columns: minmax(0, 1fr);
   position: relative;
   display: grid;
   place-items: center;
