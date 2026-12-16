@@ -17,7 +17,7 @@ function canRender3D() {
 }
 
 /**
- * A specimen in its plate: the Blender render first (instant, and the fallback),
+ * A specimen in its plate: a still of the same model first (instant, and the fallback),
  * then the live model fades in over it once loaded.
  */
 export default function Specimen({ name, label, variant = 'day', poster = true, ...rest }) {
@@ -30,7 +30,7 @@ export default function Specimen({ name, label, variant = 'day', poster = true, 
     <div className={`specimen specimen--${variant}${ready ? ' is-ready' : ''}`}>
       {poster && (
         // eslint-disable-next-line @next/next/no-img-element
-        <img className="specimen__poster" src={`/plates/${name}.webp`} alt={live ? '' : label} aria-hidden={live || undefined} />
+        <img className="specimen__poster" src={`/plates/${name}${variant === 'night' ? '-night' : ''}.webp`} alt={live ? '' : label} aria-hidden={live || undefined} />
       )}
       {live && <SpecimenCanvas src={`/3d/${name}.glb`} label={label} variant={variant} onReady={onReady} {...rest} />}
       {live && <p className="specimen__hint" aria-hidden="true">Drag to turn</p>}

@@ -216,6 +216,7 @@ export default function SubcategoryView({ initialCategory, initialSubcategory, i
           kicker={<>in <Link prefetch={false} href={`/category/${categorySlug}`}>{category.name}</Link></>}
           count={totalProducts}
           category={categorySlug}
+          subcategory={subcategorySlug}
         />
 
         <div className="main-products-container has-filters">

@@ -1,4 +1,4 @@
 {
-  "prompt": "Origin: procedural Blender 5.2 model 'sansevieria' built and Cycles-rendered (transparent, 160 samples) by 3d/build_specimens.py in this repo; no AI image generation. Rebuild: blender -b -P 3d/build_specimens.py -- glb renders 160 sansevieria",
-  "createdAt": "2026-12-14T20:03:11.425Z"
+  "prompt": "Origin: still of the live three.js model 'sansevieria', which is built in Blender by 3d/build_specimens.py in this repo; no AI image generation. Rebuild: node 3d/posters.mjs sansevieria",
+  "createdAt": "2026-12-16T09:08:24.510Z"
 }

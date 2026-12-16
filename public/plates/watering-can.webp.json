@@ -1,4 +1,4 @@
 {
-  "prompt": "Origin: procedural Blender 5.2 model 'watering-can' built and Cycles-rendered (transparent, 160 samples) by 3d/build_specimens.py in this repo; no AI image generation. Rebuild: blender -b -P 3d/build_specimens.py -- glb renders 160 watering-can",
-  "createdAt": "2026-12-14T20:03:12.643Z"
+  "prompt": "Origin: still of the live three.js model 'watering-can', which is built in Blender by 3d/build_specimens.py in this repo; no AI image generation. Rebuild: node 3d/posters.mjs watering-can",
+  "createdAt": "2026-12-16T09:08:59.965Z"
 }

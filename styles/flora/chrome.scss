@@ -246,3 +246,9 @@
   box-shadow: none !important;
   @media (max-width: 768px) { bottom: 84px !important; right: 20px !important; }
 }
+
+// the narrowest phones: the four 44px buttons and the logo only fit with the gaps closed
+@media (max-width: 380px) {
+  .navbar .nav-container { gap: 0.5rem; }
+  .navbar .nav-container .nav-actions { gap: 0; }
+}

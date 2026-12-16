@@ -10,15 +10,12 @@ def enc(job):
     i.save(out, 'AVIF', quality=q, speed=4) if out.endswith('avif') else i.save(out, 'WEBP', quality=q, method=6)
 
 jobs = []
-for kind, w, q in (('wide', 1440, 40), ('tall', 720, 40)):
+for kind, w, q in (('wide', 2200, 38), ('tall', 1080, 38)):
     for f in sorted(glob.glob(f'{src}/{kind}/*.png')):
         n = os.path.basename(f)[:3]
-        if kind == 'wide': n = f'{int(n) * 2:03d}'   # the halves sit between, from <src>/mids
         jobs.append((f, f'{root}/valley/{kind}/{n}.avif', w, 58 if n == '000' else q))
-for f in sorted(glob.glob(f'{src}/mids/*.png')):
-    jobs.append((f, f'{root}/valley/wide/{os.path.basename(f)[:3]}.avif', 1440, 40))
 first = f'{src}/wide/000.png'
-if os.path.exists(first): jobs.append((first, f'{root}/valley/first.webp', 1440, 62))
+if os.path.exists(first): jobs.append((first, f'{root}/valley/first.webp', 2200, 60))
 for f in glob.glob(f'{src}/stf/*.png'):
     if 'branch' in f: continue  # not used on the site
     jobs.append((f, f'{root}/stills/{os.path.basename(f)[:-4]}.webp', 1500 if 'branch' in f else 1100, 76))

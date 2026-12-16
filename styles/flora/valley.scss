@@ -134,7 +134,7 @@
     transition: background 0.25s;
     &:hover { background: #fff; }
   }
-  &__card-plant { position: relative; .specimen { position: absolute; inset: 0; height: auto; } .specimen__hint { display: none; } }
+  &__card-plant { position: relative; .specimen { position: absolute; inset: 0 0 -12%; height: auto; } .specimen__hint { display: none; } }
 
   // --- over the trunk: the statement stands where the headline stood, on the dark foot
   &__words {

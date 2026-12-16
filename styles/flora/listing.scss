@@ -8,19 +8,46 @@
   &__title { position: relative; }
   .spread { padding-bottom: 0.2em; } // room for descenders above the rule
 
-  // the specimen stands on the rule, between the two halves of the line
+  // A category's model stands on the rule between the two halves of its name.
+  //   --tall  height of the model           --low  its width beside the letters / its height
+  //   --slot  the room it is given          --a, --b, --longest  widths of the halves in em
+  &.has-specimen { overflow-x: clip; }
+  &.has-specimen &__title { container-type: inline-size; }
+
+  &__stage {
+    --tall: min(25rem, 21cqw, 42vh, 29cqw / var(--low));
+    --slot: calc(var(--tall) * var(--low) + 3.5cqw);
+    --size: min(17rem, (100cqw - var(--slot)) / (var(--a) + var(--b)));
+    position: relative;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: end;
+    min-height: calc(var(--tall) * 1.04);
+
+    .spread { display: contents; font-size: var(--size); line-height: 0.8; }
+    .spread > span { grid-row: 1; padding-bottom: 0.2em; }
+    .spread > span:first-child { grid-column: 1; }
+    .spread > span:nth-child(2) { grid-column: 3; }
+  }
+
+  // the canvas is larger than the model: room for leaves, for turning, and for the shadow
+  // under its foot, which sits 17.9% up the frame (see SpecimenCanvas)
   &__specimen {
-    position: absolute;
-    left: 50%;
-    bottom: 0;
-    width: clamp(12rem, 24vw, 24rem);
-    height: 100%;
-    transform: translateX(-50%);
-    .specimen { position: absolute; inset: 0; height: auto; }
+    grid-area: 1 / 2;
+    position: relative;
+    height: var(--tall);
+    .specimen {
+      position: absolute;
+      left: 50%;
+      bottom: calc(var(--tall) * -0.236);
+      height: calc(var(--tall) * 1.318);
+      width: calc(var(--tall) * 2.6);
+      transform: translateX(-50%);
+    }
+    // the ground shadow melts away before the edge of the canvas
+    .specimen-canvas, .specimen__poster { mask: linear-gradient(to top, transparent, #000 2.5%), linear-gradient(to right, transparent, #000 6%, #000 94%, transparent); mask-composite: intersect; }
     .specimen__hint { display: none; }
   }
-  &.has-specimen .spread { --max: min(17.5rem, 33vh); min-height: clamp(15rem, 25vw, 21rem); align-items: flex-end; padding-bottom: 0.12em; }
-  &.has-specimen .spread > span { line-height: 0.8; }
 
   &__line {
     display: flex;
@@ -29,12 +56,34 @@
     padding: 0.9rem 0 1rem;
     border-top: 1px solid var(--line);
     p { margin: 0; font-size: 1rem; line-height: 1.4; color: var(--ink-soft); }
+    .tabular { white-space: nowrap; }
     a { color: var(--ink); text-underline-offset: 0.2em; }
   }
 
   @media (max-width: 700px) {
-    &.has-specimen .spread { min-height: 0; display: grid; gap: 0.1em; justify-items: start; padding-right: 8rem; padding-top: 1rem; font-size: clamp(3rem, calc(64vw / (var(--longest) * 0.46)), 6rem); }
-    &__specimen { left: auto; right: -1rem; width: 12rem; height: 13rem; transform: none; }
+    &__stage {
+      --tall: min(14rem, 46cqw / var(--low));
+      --size: min(6rem, (100cqw - var(--tall) * var(--low) - 0.75rem) / var(--longest));
+      display: block;
+      min-height: var(--tall);
+      padding-top: calc(var(--tall) - var(--size) * 2);
+      .spread { display: block; line-height: 0.9; }
+      .spread > span { display: block; padding: 0; }
+      .spread > span:last-child { padding-bottom: 0.2em; }
+    }
+    &__specimen {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: calc(var(--tall) * var(--low));
+    }
+    // a long name takes the full width, and the model stands on top of it
+    &__stage.is-long {
+      --tall: min(11.5rem, 62cqw / var(--low));
+      --size: min(5.4rem, 100cqw / var(--longest));
+      padding-top: calc(var(--tall) + 0.25rem);
+    }
+    &__stage.is-long &__specimen { top: 0; bottom: auto; }
   }
 }
 
@@ -54,6 +103,8 @@
     border-right: 1px solid var(--rule);
     border-radius: 0;
     box-shadow: none;
+    scrollbar-width: thin;
+    scrollbar-color: var(--rule) transparent;
 
     .filters-header {
       border-bottom: 1px solid var(--rule);

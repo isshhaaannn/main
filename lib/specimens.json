@@ -1,0 +1,126 @@
+{
+ "airplant": {
+  "low": 0.643,
+  "full": 1.318
+ },
+ "aloe": {
+  "low": 0.683,
+  "full": 1.025
+ },
+ "anthurium": {
+  "low": 0.593,
+  "full": 0.614
+ },
+ "bonsai": {
+  "low": 0.727,
+  "full": 0.98
+ },
+ "brushes": {
+  "low": 1.193,
+  "full": 1.18
+ },
+ "bulbs": {
+  "low": 1.195,
+  "full": 1.192
+ },
+ "cactus": {
+  "low": 0.5,
+  "full": 0.493
+ },
+ "calathea": {
+  "low": 0.64,
+  "full": 0.929
+ },
+ "ceramic": {
+  "low": 1.928,
+  "full": 1.947
+ },
+ "citrus": {
+  "low": 0.397,
+  "full": 0.449
+ },
+ "coir": {
+  "low": 1.754,
+  "full": 1.751
+ },
+ "echeveria": {
+  "low": 1.737,
+  "full": 1.828
+ },
+ "fern": {
+  "low": 0.925,
+  "full": 1.214
+ },
+ "kokedama": {
+  "low": 0.548,
+  "full": 0.553
+ },
+ "lotus": {
+  "low": 1.176,
+  "full": 1.167
+ },
+ "microgreens": {
+  "low": 2.337,
+  "full": 2.389
+ },
+ "monstera": {
+  "low": 0.902,
+  "full": 0.996
+ },
+ "mosswall": {
+  "low": 0.968,
+  "full": 0.967
+ },
+ "nursery": {
+  "low": 1.679,
+  "full": 1.721
+ },
+ "pebbles": {
+  "low": 2.791,
+  "full": 2.67
+ },
+ "sack": {
+  "low": 0.754,
+  "full": 0.751
+ },
+ "sansevieria": {
+  "low": 0.312,
+  "full": 0.42
+ },
+ "seed-packet": {
+  "low": 1.219,
+  "full": 1.275
+ },
+ "sprayer": {
+  "low": 0.437,
+  "full": 0.436
+ },
+ "stand": {
+  "low": 0.507,
+  "full": 0.561
+ },
+ "terracotta": {
+  "low": 1.866,
+  "full": 1.851
+ },
+ "terrarium": {
+  "low": 0.843,
+  "full": 0.846
+ },
+ "tools": {
+  "low": 0.544,
+  "full": 0.549
+ },
+ "trailing": {
+  "low": 0.494,
+  "full": 0.572
+ },
+ "watering-can": {
+  "low": 1.721,
+  "full": 1.723
+ },
+ "winter": {
+  "low": 0.612,
+  "full": 0.691
+ }
+}

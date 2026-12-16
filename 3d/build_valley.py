@@ -1,7 +1,7 @@
 """The valley: one mossy world the landing camera travels through.
 
   blender -b -P 3d/build_valley.py -- test  <outdir> t0 t1 ...      stills along the path
-  blender -b -P 3d/build_valley.py -- seq   <outdir> <n> wide|tall   the scroll sequence
+  blender -b -P 3d/build_valley.py -- seq   <outdir> <n> wide|tall   the scroll sequence (119 wide at 2560, 44 tall at 1080)
   blender -b -P 3d/build_valley.py -- still <outdir> [names]         studio stills for the quiet pages
 Scans: Poly Haven (CC0), read from the Asset Library (VALLEY_LIB overrides the path).
 """
@@ -10,7 +10,7 @@ import numpy as np
 from mathutils import Vector, Euler, noise
 from mathutils.bvhtree import BVHTree
 
-LIB = os.environ.get('VALLEY_LIB', 'C:/Users/iamth/BKClaude/Asset Library/3D')
+LIB = os.environ.get('VALLEY_LIB', os.path.expanduser('~/BKClaude/Asset Library/3D'))
 argv = sys.argv[sys.argv.index('--') + 1:]
 MODE, OUT = argv[0], argv[1]
 REST = argv[2:]
@@ -348,7 +348,7 @@ if MODE in ('test', 'seq'):
             cam_at(t, cam, tall); shoot(f'{OUT}/t{int(t * 100):03d}.png')
     else:
         n, tall = int(REST[0]), REST[1] == 'tall'
-        setup_render(*((720, 1280) if tall else (1600, 900)), 110)
+        setup_render(*((1080, 1920) if tall else (2560, 1440)), 110)
         for i in range(n):
             f = f'{OUT}/{i:03d}.png'
             if os.path.exists(f): continue
@@ -436,13 +436,3 @@ if MODE == 'still':
     k = float(REST[1]) if len(REST) > 1 else 1
     setup_render(int(size[0] * k), int(size[1] * k), 220 if k == 1 else 50, fog=False)
     shoot(f'{OUT}/{name}.png')
-
-if MODE == 'mids':  # the in-between frames: <outdir> <n> wide|tall gives n-1 frames, numbered for a doubled sequence
-    build_valley()
-    light('SUN', (-5, 2.2, 6.5), (0, 0, 1), 9, .05, (1, .9, .72))
-    light('AREA', (-2.5, -4.5, 4.2), (0, 0, 1.5), 420, 2.5, (1, .95, .86))
-    cam = camera()
-    n, tall = int(REST[0]), REST[1] == 'tall'
-    setup_render(*((720, 1280) if tall else (1600, 900)), 110)
-    for i in range(n - 1):
-        cam_at((i + .5) / (n - 1), cam, tall); shoot(f'{OUT}/{2 * i + 1:03d}.png')

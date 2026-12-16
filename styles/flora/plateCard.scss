@@ -89,7 +89,7 @@
     min-width: 0;
   }
 
-  &__name {
+  &__name { overflow-wrap: anywhere;
     font: 400 clamp(1.25rem, 1.7vw, 1.65rem)/1.08 var(--font-heading);
     letter-spacing: -0.01em;
     margin: 0;

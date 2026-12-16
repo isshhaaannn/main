@@ -153,7 +153,8 @@ One idea everywhere: you move forward and things come out of the mist.
 - **Bracket button** (`.bracket`, `.bracket--light`): four corners that close into a frame on hover. Links onward and secondary actions. The action that buys is solid ink.
 - **Circled number** (`.ring`): counts cells in a table, starting from 01, and carries on across pages of a listing.
 - **Plate card**: one table cell. The whole card opens the product; Add and the heart act in place.
-- **Specimen**: Blender poster first, live model when WebGL and motion allow. Drag or arrow keys turn it.
+- **Specimen**: a still first, then the live model on exactly the same spot when WebGL and motion allow. Drag or arrow keys turn it; at rest it rocks slowly so its best side stays in view.
+- **Category title**: every category and subcategory has its own model (`lib/categoryModels.js`), standing on the rule between the two halves of the name. The type is sized from real letter widths (`lib/caslon.js`) and the model's measured width (`lib/specimens.json`), so pots and tools never cover a letter. Only leaves above the letters may reach over them. On phones a short name sits left of the model; a long one goes under it.
 - **QuietHero**: title, subtitle, still, and an index built from the page's own `h2`s.
 
 ## Pictures
@@ -161,7 +162,7 @@ One idea everywhere: you move forward and things come out of the mist.
 All scenes are rendered in this repo, with no image generation.
 
 - `3d/build_valley.py` builds the valley and the studio stills; `3d/encode_valley.py` turns the renders into `public/valley` and `public/stills`. Scans are Poly Haven, CC0.
-- `3d/build_specimens.py` builds the live models and their posters.
+- `3d/build_specimens.py` builds the live models (tools in `3d/kit.py`, printed labels from `3d/prints.py`). Shading between leaves and inside pots is baked into the model. Afterwards run `3d/measure.py` (widths for the titles) and `3d/posters.mjs` (the stills).
 
 ## Don't
 
