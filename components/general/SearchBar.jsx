@@ -2,7 +2,6 @@
 
 import { useState, useEffect, useRef } from 'react';
 import { X, Search, Clock, TrendingUp, Trash2 } from 'lucide-react';
-import Image from '@/components/general/ImgWithLoader';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useRouter } from 'next/navigation';
 import { 
@@ -152,16 +151,13 @@ export default function SearchBar() {
                 {isLoading ? (
                   <div className="search-spinner" />
                 ) : (
-                  <Image 
-                    src="/icons/search-icon.webp" 
-                    alt="Search" 
-                    width={18} 
-                    height={18}
-                  />
+                  <Search size={18} strokeWidth={1.4} aria-hidden="true" />
                 )}
               </div>
               <input 
                 type="text" 
+                autoFocus
+                aria-label="Search the shop"
                 placeholder="Search plants, seeds, pots..." 
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
@@ -200,12 +196,7 @@ export default function SearchBar() {
                         className="suggestion-item"
                         onClick={() => handleSuggestionClick(suggestion)}
                       >
-                        <Image 
-                          src="/icons/search-icon.webp" 
-                          alt="" 
-                          width={14} 
-                          height={14}
-                        />
+                        <Search size={14} aria-hidden="true" />
                         <span>{suggestion}</span>
                       </button>
                     ))}

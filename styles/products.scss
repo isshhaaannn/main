@@ -2282,7 +2282,8 @@ html .product-list-card {
 }
 
 // the site-wide 44px touch-target rule stretches checkboxes; the whole row is the target here
-.products-page .filters-sidebar input[type="checkbox"] {
+.products-page .filters-sidebar input[type="checkbox"],
+.products-page .filters-sidebar input[type="radio"] {
   flex: none;
   width: 18px;
   height: 18px;
@@ -2306,8 +2307,7 @@ html .product-list-card {
 
   .products-page .main-products-container.has-filters > .filters-sidebar {
     top: 0;
-    height: 100vh;
-    height: 100dvh;
+    height: var(--seen);
     z-index: 3000;
   }
 }
@@ -2319,11 +2319,11 @@ html[data-filtered] .products-page .products-main {
 
 // ---- Quick view: photo, facts and order buttons in one screen ----
 .product-modal-overlay .product-modal {
-  max-height: calc(100dvh - 2rem);
+  max-height: calc(var(--seen) - 2rem);
   outline: none;
 
   .product-modal-content {
-    max-height: calc(100dvh - 2rem - 4px);
+    max-height: calc(var(--seen) - 2rem - 4px);
     padding: 0.75rem;
   }
 
@@ -2360,7 +2360,7 @@ html[data-filtered] .products-page .products-main {
       .pdp-gallery {
         position: static;
         width: 100%;
-        max-width: calc(100dvh - 13rem);
+        max-width: calc(var(--seen) - 13rem);
         justify-self: center;
       }
 

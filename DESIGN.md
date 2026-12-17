@@ -171,3 +171,9 @@ All scenes are rendered in this repo, with no image generation.
 - Don't put shadows on anything that sits on the page.
 - Don't open products in a pop-up; the product page is the design.
 - Don't add another button style, ground colour or entrance animation.
+
+## Fitting every screen (round 5, 2026-12-17)
+- `--seen` (set in `app/layout.js`) is the height really visible. On iPhones `100vh`, `svh` and `dvh` reach behind Safari's address bar, so nothing that must be fully visible may be sized with them. Use `var(--seen)`.
+- The landing's text sits in `.valley__screen`, a size container of that height. Short phones and phones on their side have their own `@container` layouts; the plant card stays in all of them.
+- `--nav-h` is the one header height. Category links show from 1181px; below that, the menu button.
+- Info pages on upright phones: title, picture, then the page's own links.

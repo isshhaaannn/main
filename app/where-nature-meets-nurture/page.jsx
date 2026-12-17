@@ -63,7 +63,7 @@ export default function WhereNatureMeetsNurturePage() {
         </section>
 
         <div className="cta-section">
-          <Link prefetch={false} href="/products" className="primary-button">
+          <Link prefetch={false} href="/products" className="bracket">
             Shop Now
           </Link>
         </div>

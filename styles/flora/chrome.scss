@@ -7,12 +7,15 @@
   box-shadow: none !important;
   border-bottom: 1px solid var(--rule) !important;
   color: var(--ink) !important;
+  box-sizing: border-box;
+  height: var(--nav-h); // one height at every width; sticky things below it count on that
 }
 
 .navbar .nav-container {
   max-width: none;
   max-height: none;
-  padding: 0.7rem var(--gutter);
+  height: 100%;
+  padding: 0 var(--gutter);
   gap: 1.5rem;
 }
 
@@ -120,13 +123,61 @@
     place-items: center;
     min-width: 2.75rem;
     min-height: 2.75rem;
-    @media (min-width: 1025px) { display: none !important; }
+    @media (min-width: 1181px) { display: none !important; } // the category links need that much
   }
 }
 
-@media (max-width: 1100px) {
+@media (max-width: 768px) {
   .navbar .nav-actions .nav-action-label { display: none; }
 }
+
+// search: a ruled field under the header, the full width of a phone or tablet
+.navbar .nav-actions .expanded-search-bar {
+  top: 100%;
+  right: var(--gutter);
+  padding: 0;
+  width: 26rem;
+  max-width: none;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: var(--paper);
+  box-shadow: 0 18px 40px -24px rgba(13, 26, 18, 0.45);
+
+  .search-input-wrapper { gap: 0.75rem; padding: 0 1rem; }
+  .search-icon img { width: 18px; height: 18px; }
+  input {
+    min-height: 3.5rem;
+    font: 400 1.05rem/1.2 var(--font-body);
+    color: var(--ink);
+    &::placeholder { font: inherit; color: var(--ink-soft); }
+  }
+  .search-suggestions {
+    position: absolute;
+    top: 100%;
+    left: -1px;
+    right: -1px;
+    max-height: calc(var(--seen) - 13rem);
+    border: 1px solid var(--ink);
+    border-radius: 0;
+    background: var(--paper);
+    box-shadow: 0 18px 40px -24px rgba(13, 26, 18, 0.45);
+    * { font-family: var(--font-body); border-radius: 0; }
+    .section-title { justify-content: flex-start; gap: 0.5rem; font-size: 0.9rem; font-weight: 450; letter-spacing: 0; text-transform: none; color: var(--ink-soft); .clear-history-btn { margin-left: auto; } }
+  }
+
+  @media (max-width: 1024px) {
+    position: absolute;
+    left: 0;
+    right: 0;
+    width: 100%;
+    border-inline: 0;
+    .search-input-wrapper { padding: 0 var(--gutter); }
+    .search-suggestions { left: 0; right: 0; border-inline: 0; }
+  }
+}
+@media (max-width: 1024px) { .navbar .nav-actions { position: static; } }
+html .navbar .nav-actions .nav-action .icon-wrapper::before { content: none; }
+.navbar .nav-wordmark { padding: 0.5rem 0; }
 
 // mobile menu, as a contents page
 .mobile-menu {
@@ -151,7 +202,21 @@
     border-radius: 0 !important;
     background: none !important;
   }
-  .mobile-nav-title {
+  // one left edge: the page's own margin
+  .mobile-nav-section.mobile-nav-section,
+  .mobile-categories-section.mobile-categories-section { padding: 1rem var(--gutter) 0.75rem; border: 0; }
+  .mobile-nav-section.mobile-nav-section { padding-bottom: 2.5rem; }
+  .mobile-nav-section .mobile-nav-item { padding-inline: 0; border-left: 0; font: 400 1.05rem/1.2 var(--font-body); min-height: 2.75rem; display: flex; align-items: center; &::before { content: none; } &:hover { transform: none; text-decoration: underline; } }
+  .mobile-category-header, .mobile-category-header > * { padding-inline: 0 !important; }
+  .mobile-category-text, .mobile-category-link, .mobile-category-link-active { padding-inline: 0 !important; }
+
+  .mobile-nav-title.mobile-nav-title {
+    padding-left: 0;
+    margin-bottom: 0.5rem;
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 1rem;
+    font-weight: 400;
     font-family: var(--font-caption) !important;
     font-style: italic;
     color: var(--ink-soft) !important;
@@ -203,11 +268,21 @@
     padding: 0.45rem var(--gutter);
     .offer-title { flex: none; }
     .offer-clock { gap: 0.3rem; min-width: 0; }
-    .offer-unit { padding: 0.25rem 0.4rem; white-space: nowrap; small { font-size: 0.62rem; } }
+    .offer-unit { padding: 0.25rem 0.4rem; white-space: nowrap; }
     .offer-cta-long { display: none; }
     .offer-cta { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; }
   }
 }
+.offer-countdown.offer-countdown .offer-unit small { font-size: 0.75rem; letter-spacing: 0.02em; opacity: 0.85; }
+.offer-ticker .offer-ticker-badge { font-size: 0.75rem; }
+@media (pointer: coarse) {
+  .offer-countdown .offer-cta, .offer-ticker { min-height: 2.75rem; display: inline-flex; align-items: center; }
+  .topbar .topbar-container { padding-block: 0; }
+  .navbar .nav-categories .category-link { display: inline-flex; align-items: center; min-height: 2.75rem; &::after { bottom: 0.5rem; } }
+  .offer-ends { white-space: nowrap; }
+  .topbar .topbar-links a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+}
+
 // the days, hours and minutes are enough on a phone
 @media (max-width: 480px) {
   .offer-countdown--banner .offer-unit:nth-child(4) { display: none; }
@@ -287,6 +362,12 @@
 
 // the narrowest phones: the four 44px buttons and the logo only fit with the gaps closed
 @media (max-width: 380px) {
-  .navbar .nav-container { gap: 0.5rem; }
-  .navbar .nav-container .nav-actions { gap: 0; }
+  .navbar .nav-container { gap: 0.5rem; padding-right: 0.25rem; }
+  .navbar .nav-container .nav-actions { gap: 0; .nav-action { padding: 0; min-width: 2.75rem; justify-content: center; } }
 }
+@media (max-width: 350px) {
+  .navbar .nav-wordmark img { height: 22px; }
+  .offer-ticker .offer-ticker-title { display: none; } // the badge and the clock say it
+}
+// back-to-top would stand on the text of a small screen, where a flick does the same
+@media (max-width: 380px), (max-height: 500px) { .scroll-to-top.scroll-to-top { display: none !important; } }

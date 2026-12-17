@@ -94,7 +94,8 @@
   // old photo hero is gone; any leftover wrapper stays out of the way
   .products-header { display: none; }
 
-  .main-products-container { padding-top: clamp(1rem, 2.5vw, 2rem); }
+  // as wide as the title above it
+  .main-products-container { max-width: none; padding: clamp(1rem, 2.5vw, 2rem) var(--gutter) 0; }
 
   // ---------- filters ----------
   .filters-sidebar {
@@ -180,6 +181,31 @@
 
   .filters-backdrop { background: rgba(13, 26, 18, 0.55); }
 
+  // a panel over the page below the sidebar's width: solid paper, its title and close button always in view
+  @media (max-width: 1023px) {
+    .main-products-container.has-filters > .filters-sidebar.filters-sidebar {
+      width: min(26rem, 100%);
+      height: var(--seen);
+      padding: 0 var(--gutter) 2rem;
+      background: var(--paper);
+      overscroll-behavior: contain;
+
+      .filters-header {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        min-height: var(--nav-h);
+        margin: 0 calc(-1 * var(--gutter)) 1rem;
+        padding: 0 0.5rem 0 var(--gutter);
+        background: var(--paper);
+        h3 { font-size: 1.15rem; }
+        .toggle-filters-mobile { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; color: var(--ink); }
+      }
+    }
+  }
+  // with a mouse the row is the target; a finger gets a taller slider
+  .filters-sidebar .price-slider { @media (pointer: coarse) { height: 2.75rem; background: linear-gradient(to right, var(--ink) var(--value, 100%), var(--rule) var(--value, 100%)) center / 100% 2px no-repeat; } }
+
   // ---------- toolbar ----------
   .products-main .products-toolbar {
     background: var(--paper);
@@ -259,6 +285,9 @@
       border-radius: 0;
       border: 0;
     }
+
+    @media (max-width: 768px) { .toolbar-center .toolbar-search { max-width: none; } }
+    .mobile-filter-toggle, .sort-button, .sort-options button, .toolbar-search input { font: 450 0.95rem/1.2 var(--font-body); min-height: 2.75rem; }
   }
 
   .products-main .products-grid.products-grid {
@@ -267,6 +296,8 @@
     border-top: 1px solid var(--line);
     border-left: 1px solid var(--line);
     > * { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    @media (min-width: 1600px) { &.grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    @media (min-width: 2200px) { &.grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
     &.list { grid-template-columns: 1fr; }
   }
 

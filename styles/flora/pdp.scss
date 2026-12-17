@@ -14,7 +14,7 @@
   margin: 0;
   padding: 1rem 0 0;
 
-  .pdp-crumbs { padding: 0 var(--gutter); margin: 0; }
+  .pdp-crumbs { padding: 0 var(--gutter); margin: 0; @media (max-width: 768px) { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; white-space: nowrap; gap: 0.25rem; > * { flex: none; } a { padding: 0.5rem; min-height: 2.75rem; display: inline-flex; align-items: center; } a:first-child { padding-left: 0; } } }
   .pdp-name { padding: clamp(0.75rem, 1.5vw, 1.25rem) var(--gutter) clamp(1rem, 1.8vw, 1.75rem); --max: min(15rem, 27vh); }
 
   .pdp-grid {
@@ -32,7 +32,7 @@
   .pdp-gallery { position: relative; display: block; min-width: 0; margin: 0; top: auto; }
   .pdp-stage {
     position: sticky;
-    top: 4rem;
+    top: var(--nav-h);
     width: 100%;
     max-width: none;
     height: min(76svh, 50vw);

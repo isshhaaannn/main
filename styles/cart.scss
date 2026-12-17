@@ -21,7 +21,7 @@ $mint: #35e498;
   gap: 0.55rem;
   min-height: 50px;
   padding: 0 1.4rem;
-  border-radius: 999px;
+  border-radius: 0;
   font-family: var(--font-heading);
   font-size: 1rem;
   font-weight: 700;
@@ -94,7 +94,7 @@ $mint: #35e498;
   outline: none;
 
   @media (min-width: 641px) {
-    border-radius: 28px 0 0 28px;
+    border-radius: 0;
   }
 }
 
@@ -153,7 +153,7 @@ $mint: #35e498;
   gap: 0.5rem;
   margin: 0 1.5rem 0.75rem;
   padding: 0.65rem 0.9rem;
-  border-radius: 14px;
+  border-radius: 0;
   background: linear-gradient(110deg, $yellow, #ffe17a);
   color: $ink;
   font-size: 0.9rem;
@@ -221,7 +221,7 @@ $mint: #35e498;
 
 .vv-skeleton-line {
   height: 104px;
-  border-radius: 18px;
+  border-radius: 0;
   background: linear-gradient(100deg, rgba($ink, 0.05) 30%, rgba($ink, 0.1) 50%, rgba($ink, 0.05) 70%);
   background-size: 300% 100%;
   animation: vvShimmer 1.4s linear infinite;
@@ -256,7 +256,7 @@ $mint: #35e498;
   gap: 0.9rem;
   align-items: start;
   padding: 0.7rem;
-  border-radius: 20px;
+  border-radius: 0;
   background: $paper;
   color: $ink;
   box-shadow: 0 1px 0 rgba($white, 0.8) inset, 0 8px 20px -14px rgba(0, 0, 0, 0.45);
@@ -267,10 +267,10 @@ $mint: #35e498;
     grid-template-columns: 132px minmax(0, 1fr) auto;
     gap: 1.25rem;
     padding: 0.9rem;
-    border-radius: 24px;
+    border-radius: 0;
 
     .vv-line__media {
-      border-radius: 18px;
+      border-radius: 0;
     }
 
     .vv-line__name {
@@ -309,7 +309,7 @@ $mint: #35e498;
 .vv-line__media {
   position: relative;
   aspect-ratio: 1;
-  border-radius: 14px;
+  border-radius: 0;
   overflow: hidden;
   background: linear-gradient(160deg, #efe9dd, #e2d9c6);
 
@@ -334,7 +334,7 @@ $mint: #35e498;
   left: 6px;
   top: 6px;
   padding: 0.12rem 0.4rem;
-  border-radius: 6px;
+  border-radius: 0;
   background: $yellow;
   color: $ink;
   font-size: 0.62rem;
@@ -400,7 +400,7 @@ $mint: #35e498;
   display: inline-flex;
   align-items: center;
   padding: 3px;
-  border-radius: 999px;
+  border-radius: 0;
   background: linear-gradient(160deg, #efe8da, #e4dccb);
   box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1), inset 0 -1px 0 rgba($white, 0.7);
 
@@ -552,14 +552,14 @@ $mint: #35e498;
 .vv-cartpanel,
 .vv-suggest {
   padding: clamp(1rem, 2.5vw, 2rem);
-  border-radius: 28px;
+  border-radius: 0;
   background: $cream;
   color: $ink;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
 
   @media (max-width: 768px) {
     padding: 0.85rem;
-    border-radius: 22px;
+    border-radius: 0;
   }
 }
 
@@ -644,7 +644,7 @@ $mint: #35e498;
   display: grid;
   gap: 0.9rem;
   padding: 1.25rem;
-  border-radius: 20px;
+  border-radius: 0;
   background: $paper;
   color: $ink;
   border: 1px solid rgba($ink, 0.1);
@@ -720,7 +720,7 @@ $mint: #35e498;
   gap: 0.5rem;
   margin: 0;
   padding: 0.9rem 1rem;
-  border-radius: 14px;
+  border-radius: 0;
   background: rgba($teal, 0.08);
 
   li {
@@ -777,7 +777,7 @@ $mint: #35e498;
     justify-content: space-between;
     gap: 1rem;
     padding: 0.6rem 0.6rem 0.6rem 1.1rem;
-    border-radius: 22px;
+    border-radius: 0;
     background: rgba($paper, 0.97);
     color: $ink;
     box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
@@ -833,7 +833,7 @@ $mint: #35e498;
 
 .vv-free {
   padding: 0.05rem 0.5rem;
-  border-radius: 6px;
+  border-radius: 0;
   background: rgba(#1a8f55, 0.14);
   color: #1a8f55 !important;
   font-size: 0.8rem;
@@ -860,7 +860,7 @@ $mint: #35e498;
     justify-items: center;
     gap: 0.3rem;
     padding: 0.7rem 0.4rem;
-    border-radius: 16px;
+    border-radius: 0;
     background: rgba($teal, 0.08);
     font-size: 0.78rem;
     font-weight: 600;
@@ -1069,3 +1069,15 @@ $mint: #35e498;
 
 // the shipping note now sits under the drawer title, as a caption
 .vv-drawer__head .vv-drawer__eyebrow { margin: 0.25rem 0 0; color: var(--ink-soft); }
+
+// ---- 2026-12: the drawer ends where the visible screen ends; on a short screen it scrolls as one ----
+.vv-drawer { bottom: auto; height: var(--seen); }
+.vv-drawer__panel { height: 100%; background: var(--paper); color: var(--ink); box-shadow: none; }
+.vv-drawer__foot { background: var(--paper); box-shadow: none; border-top: 1px solid var(--line); }
+.vv-drawer__savings { background: var(--paper-2); box-shadow: none; }
+@media (max-height: 520px) {
+  .vv-drawer__panel { display: block; overflow-y: auto; overscroll-behavior: contain; }
+  .vv-drawer__head { position: sticky; top: 0; z-index: 2; background: var(--paper); padding-block: 0.75rem; }
+  .vv-drawer__lines { overflow: visible; }
+}
+.vv-line__controls { flex-wrap: wrap; }

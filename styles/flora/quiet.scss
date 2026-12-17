@@ -7,7 +7,7 @@
 // ---------- opening: pinned while the page slides over it ----------
 .quiet-hero {
   position: sticky;
-  top: 4rem;
+  top: var(--nav-h);
   z-index: 0;
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -26,7 +26,7 @@
     display: flex;
     gap: 1.25rem;
     font-size: 0.88rem;
-    a { color: var(--ink-soft); text-decoration: none; padding: 0.35rem 0; &:hover { color: var(--ink); text-decoration: underline; } }
+    a { color: var(--ink-soft); text-decoration: none; padding: 0.7rem 0.75rem 0.7rem 0; margin-block: -0.35rem; &:hover { color: var(--ink); text-decoration: underline; } }
   }
 
   h1 {
@@ -55,15 +55,29 @@
     img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 68%; animation: still-in 1.4s var(--ease-out) both; }
   }
 
-  @media (max-width: 800px) {
+  // upright phones: the name first, then a low picture, then what the page offers
+  @media (max-width: 800px) and (max-aspect-ratio: 1/1) {
     position: relative;
     top: 0;
-    grid-template-columns: minmax(0, 1fr);
+    display: flex;
+    flex-direction: column;
     min-height: 0;
-    &__still { order: -1; aspect-ratio: 1.15; }
-    &__text { padding-top: 0.9rem; }
-    h1 { font-size: clamp(3rem, 15vw, 5rem); margin-top: 1.25rem; }
-    &__index { margin-top: 0; padding-top: 1.5rem; ol { columns: 1; } a { padding: 0.6rem 0; } li + li { border-top: 1px solid var(--rule); } }
+    padding-bottom: 1.5rem;
+    &__text { display: contents; }
+    .quiet-hero__text > * { margin-inline: var(--gutter); order: 3; }
+    .quiet-hero__text > :is(.quiet-hero__crumbs, h1, .quiet-hero__sub) { order: 1; }
+    &__crumbs { margin-top: 0.6rem; }
+    h1 { font-size: clamp(2.75rem, 13vw, 5rem); margin: 0.75rem var(--gutter) 0; max-width: none; }
+    &__sub { margin-top: 0.9rem; }
+    &__still { order: 2; margin-top: 1.5rem; aspect-ratio: 1.45; img { object-position: 50% 60%; } }
+    .quiet-hero__text > .quiet-hero__sub ~ * { margin-top: 1.25rem; padding-top: 0; }
+    &__index { ol { columns: 1; } a { padding: 0.7rem 0; } li + li { border-top: 1px solid var(--rule); } }
+  }
+  // a phone on its side: side by side, no taller than the screen unless the text needs it
+  @media (max-height: 500px) and (min-aspect-ratio: 1/1) {
+    h1 { font-size: 2.6rem; margin-top: 0.75rem; }
+    &__sub { margin-top: 0.75rem; font-size: 1rem; }
+    &__index { padding-top: 1rem; }
   }
 }
 @keyframes still-in { from { transform: scale(1.06); } }

@@ -170,8 +170,14 @@
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
 
-// breadcrumbs: plain words, one line
-.breadcrumbs.breadcrumbs { background: none; border: 0; padding: 0.9rem var(--gutter) 0; .breadcrumbs-list { justify-content: flex-start; margin: 0; max-width: none; padding: 0; } .current { background: none; padding: 0; color: var(--ink); font-weight: 500; } a { color: var(--ink-soft); } }
+// breadcrumbs: plain words, one line; a long trail scrolls sideways
+.breadcrumbs.breadcrumbs { background: none; border: 0; padding: 0.9rem var(--gutter) 0; .breadcrumbs-list { justify-content: flex-start; margin: 0; max-width: none; padding: 0; } .current { background: none; padding: 0; color: var(--ink); font-weight: 500; } a { color: var(--ink-soft); }
+  @media (max-width: 768px) {
+    padding-right: 0;
+    .breadcrumbs-list { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 0.25rem; padding-right: var(--gutter); }
+    .breadcrumb-item { flex: none; white-space: nowrap; font-size: 0.85rem; a { padding: 0.5rem; min-height: 2.75rem; } &:first-child a { padding-left: 0; } }
+  }
+}
 
 // the header holds still while pages pass behind it
 .navbar { view-transition-name: site-nav; }

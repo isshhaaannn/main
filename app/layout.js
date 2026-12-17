@@ -68,12 +68,31 @@ const IMAGE_SCRIPT = `(function () {
   }, true);
 })();`;
 
+// --seen: the height really visible, between the browser's bars. CSS units cannot give it: an
+// iPhone's 100vh, and even its 100svh, reach behind Safari's address bar. Anything that must not
+// be cut off at the bottom is sized with var(--seen). Typing and pinching do not count.
+const SCREEN_SCRIPT = `(function () {
+  var root = document.documentElement, h = 0, w = 0;
+  function fit() {
+    var v = window.visualViewport, a = document.activeElement;
+    if (v && v.scale > 1.01) return;
+    if (w === innerWidth && a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return;
+    if (!innerHeight || (h === innerHeight && w === innerWidth)) return;
+    h = innerHeight; w = innerWidth;
+    root.style.setProperty('--seen', h + 'px');
+  }
+  fit();
+  ['resize', 'orientationchange', 'load', 'pageshow'].forEach(function (e) { addEventListener(e, fit); });
+  addEventListener('focusout', function () { setTimeout(fit, 350); });
+  if (window.visualViewport) visualViewport.addEventListener('resize', fit);
+})();`;
+
 export const viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
   userScalable: true,
-  themeColor: "#efebe2",
+  themeColor: "#f2f0e9",
 };
 
 export const metadata = {
@@ -239,12 +258,12 @@ export default async function RootLayout({ children }) {
     >
       <head suppressHydrationWarning>
         <script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: SCREEN_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: IMAGE_SCRIPT }} />
         <meta name="apple-mobile-web-app-title" content="Vriksh Valley" />
         {/* Product photos come from Cloudinary: open the connection early */}
         <link rel="preconnect" href="https://res.cloudinary.com" />
         <link rel="dns-prefetch" href="https://res.cloudinary.com" />
-        <meta name="theme-color" content="#f2f0e9" />
         <link
           rel="icon"
           type="image/x-icon"

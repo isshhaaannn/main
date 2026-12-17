@@ -288,71 +288,8 @@ export default function Navbar() {
           role="dialog"
           aria-modal="true"
           aria-label="Site menu"
-          style={{ top: menuTop, height: `calc(100dvh - ${menuTop}px)` }}
+          style={{ top: menuTop, height: `calc(var(--seen) - ${menuTop}px)` }}
         >
-          {/* Home Navigation Section */}
-          <div className="mobile-nav-section">
-            <h3 className="mobile-nav-title">Navigation</h3>
-            <Link 
-              href="/#hero" 
-              className="mobile-nav-item" 
-              onClick={(e) => handleAnchorClick(e, 'hero')}
-            >
-              Home
-            </Link>
-            <Link 
-              href="/#featured" 
-              className="mobile-nav-item" 
-              onClick={(e) => handleAnchorClick(e, 'featured')}
-            >
-              Featured
-            </Link>
-            <Link 
-              href="/#new-arrivals" 
-              className="mobile-nav-item" 
-              onClick={(e) => handleAnchorClick(e, 'new-arrivals')}
-            >
-              New Arrivals
-            </Link>
-            <Link 
-              href="/#why-choose" 
-              className="mobile-nav-item" 
-              onClick={(e) => handleAnchorClick(e, 'why-choose')}
-            >
-              Why Us
-            </Link>
-            <Link 
-              href="/#testimonials" 
-              className="mobile-nav-item" 
-              onClick={(e) => handleAnchorClick(e, 'testimonials')}
-            >
-              Reviews
-            </Link>
-            <Link 
-              href="/#team" 
-              className="mobile-nav-item" 
-              onClick={(e) => handleAnchorClick(e, 'team')}
-            >
-              Team
-            </Link>
-            {/* On phones these live here instead of the top bar */}
-            <Link href="/blogs" className="mobile-nav-item" onClick={() => setMenuOpen(false)}>
-              Blog
-            </Link>
-            <Link href="/faqs" className="mobile-nav-item" onClick={() => setMenuOpen(false)}>
-              FAQs
-            </Link>
-            <a
-              href="https://wa.me/919204745612?text=I%20am%20interested%20in%20bulk%20orders"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mobile-nav-item"
-              onClick={() => setMenuOpen(false)}
-            >
-              Corporate orders
-            </a>
-          </div>
-
           {/* Categories Section */}
           <div className="mobile-categories-section">
             <h3 className="mobile-nav-title">Categories</h3>
@@ -435,6 +372,68 @@ export default function Navbar() {
               </AnimatePresence>
             </div>
           ))}
+          </div>
+          {/* Home Navigation Section */}
+          <div className="mobile-nav-section">
+            <h3 className="mobile-nav-title">Navigation</h3>
+            <Link 
+              href="/#hero" 
+              className="mobile-nav-item" 
+              onClick={(e) => handleAnchorClick(e, 'hero')}
+            >
+              Home
+            </Link>
+            <Link 
+              href="/#featured" 
+              className="mobile-nav-item" 
+              onClick={(e) => handleAnchorClick(e, 'featured')}
+            >
+              Featured
+            </Link>
+            <Link 
+              href="/#new-arrivals" 
+              className="mobile-nav-item" 
+              onClick={(e) => handleAnchorClick(e, 'new-arrivals')}
+            >
+              New Arrivals
+            </Link>
+            <Link 
+              href="/#why-choose" 
+              className="mobile-nav-item" 
+              onClick={(e) => handleAnchorClick(e, 'why-choose')}
+            >
+              Why Us
+            </Link>
+            <Link 
+              href="/#testimonials" 
+              className="mobile-nav-item" 
+              onClick={(e) => handleAnchorClick(e, 'testimonials')}
+            >
+              Reviews
+            </Link>
+            <Link 
+              href="/#team" 
+              className="mobile-nav-item" 
+              onClick={(e) => handleAnchorClick(e, 'team')}
+            >
+              Team
+            </Link>
+            {/* On phones these live here instead of the top bar */}
+            <Link href="/blogs" className="mobile-nav-item" onClick={() => setMenuOpen(false)}>
+              Blog
+            </Link>
+            <Link href="/faqs" className="mobile-nav-item" onClick={() => setMenuOpen(false)}>
+              FAQs
+            </Link>
+            <a
+              href="https://wa.me/919204745612?text=I%20am%20interested%20in%20bulk%20orders"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mobile-nav-item"
+              onClick={() => setMenuOpen(false)}
+            >
+              Corporate orders
+            </a>
           </div>
         </div>,
         document.body

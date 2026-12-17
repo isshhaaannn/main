@@ -36,7 +36,7 @@ $cycle: $slides * $per-slide;
   position: relative;
   overflow: hidden;
   margin: 14px 0 14px 14px;
-  border-radius: 32px;
+  border-radius: 0;
   background: $deep-green;
   isolation: isolate;
 
@@ -44,7 +44,7 @@ $cycle: $slides * $per-slide;
     height: 38vh;
     min-height: 260px;
     margin: 10px 10px 0;
-    border-radius: 26px;
+    border-radius: 0;
   }
 }
 
@@ -160,7 +160,7 @@ $cycle: $slides * $per-slide;
     align-items: center;
     gap: 0.4rem;
     padding: 0.45rem 0.85rem;
-    border-radius: 999px;
+    border-radius: 0;
     background: rgba(255, 255, 255, 0.14);
     border: 1px solid rgba(255, 255, 255, 0.22);
     font-size: 0.85rem;
@@ -210,7 +210,7 @@ $cycle: $slides * $per-slide;
   width: 100%;
   max-width: 440px;
   padding: clamp(1.75rem, 4vw, 2.5rem);
-  border-radius: 32px;
+  border-radius: 0;
   background:
     radial-gradient(120% 50% at 100% 0%, rgba($mint, 0.16), transparent 60%),
     $cream;
@@ -301,7 +301,7 @@ $cycle: $slides * $per-slide;
   width: 100%;
   min-height: 54px;
   padding: 0 1.25rem;
-  border-radius: 999px;
+  border-radius: 0;
   font: inherit;
   font-size: 1rem;
   font-weight: 700;
@@ -366,7 +366,7 @@ $cycle: $slides * $per-slide;
   align-items: center;
   gap: 0.6rem;
   padding: 0 1.1rem;
-  border-radius: 999px;
+  border-radius: 0;
   background: $paper;
   border: 1.5px solid rgba($dark-green, 0.14);
   box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.05);
@@ -430,7 +430,7 @@ $cycle: $slides * $per-slide;
   width: 84px;
   height: 84px;
   margin: 0 auto 1rem;
-  border-radius: 28px;
+  border-radius: 0;
   @include stone;
   animation: lgPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
@@ -447,7 +447,7 @@ $cycle: $slides * $per-slide;
   gap: 0.5rem;
   margin: 0 0 0.5rem;
   padding: 1rem 1.1rem;
-  border-radius: 18px;
+  border-radius: 0;
   background: rgba($teal, 0.08);
   counter-reset: step;
   list-style: none;
@@ -557,4 +557,42 @@ $cycle: $slides * $per-slide;
     font-size: 0.92rem;
     color: $dark-green;
   }
+}
+
+// ---- 2026-12: the shop's own language. Paper card, Caslon title, ruled field ----
+.lg { background: var(--night); }
+.lg-scene { margin: 0; background: var(--night); }
+.lg-panel__glow { display: none; }
+.lg-slide figcaption { font: 400 clamp(2.2rem, 4vw, 4rem)/0.95 var(--font-heading); letter-spacing: -0.02em; text-shadow: none; bottom: 8rem; small { font: 400 0.95rem/1.3 var(--font-body); letter-spacing: 0; text-transform: none; color: rgba(255, 255, 255, 0.8); } }
+.lg-card {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: none;
+  h1 { font: 400 clamp(2.6rem, 5vw, 3.6rem)/0.95 var(--font-heading); letter-spacing: -0.025em; color: var(--ink); span { color: inherit; } }
+}
+.lg-lead { color: var(--ink-soft); }
+.lg-btn { font: 500 1rem/1 var(--font-body); &--google { background: transparent; } }
+.lg-divider { color: var(--ink-soft); font-weight: 400; &::before, &::after { background: var(--rule); } }
+.lg-label { font-weight: 500; }
+.lg-field {
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--ink);
+  background: none;
+  box-shadow: none;
+  input::placeholder { color: #64766a; }
+  &:focus-within { box-shadow: 0 1px 0 var(--ink); svg { color: var(--ink); } }
+}
+.lg-badges { flex-wrap: wrap; li { font-weight: 400; color: var(--ink-soft); } svg { color: var(--ink); } }
+.lg-steps { background: none; border-block: 1px solid var(--rule); padding-inline: 0; }
+.lg-back { min-height: 2.75rem; font-weight: 400; color: var(--ink-soft); padding-left: 0; margin-bottom: 0.5rem; }
+@media (max-width: 900px) {
+  .lg-scene { margin: 0; height: 32vh; min-height: 200px; }
+  .lg-panel { margin-top: 0; padding: 0; background: var(--paper); }
+  .lg-card { max-width: 34rem; padding: 1.25rem var(--gutter) 3rem; }
+}
+// a phone on its side: the photo stands beside the form
+@media (max-height: 500px) and (min-aspect-ratio: 1/1) {
+  .lg { grid-template: none / minmax(0, 2fr) minmax(0, 3fr); }
+  .lg-scene { height: auto; }
 }

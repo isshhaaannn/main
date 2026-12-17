@@ -11,6 +11,10 @@ const REELS = {
   wide: { dir: '/valley/wide', count: 119 },
   tall: { dir: '/valley/tall', count: 87 },
 };
+// the phone's status bar takes the colour of what is under it
+const SKY = '#bcc4ba';
+const PAPER = '#f2f0e9';
+const tint = (c) => document.querySelector('meta[name="theme-color"]')?.setAttribute('content', c);
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const ramp = (p, a, b) => clamp((p - a) / (b - a));
 const smooth = (t) => t * t * (3 - 2 * t);
@@ -119,8 +123,14 @@ export default function Valley({ categories, hero, total }) {
     const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; wake(); });
     io.observe(el);
     // the header lies on the scene until the sheet reaches it
+    let wasOver = null;
     const onScroll = () => {
-      document.documentElement.toggleAttribute('data-over-valley', el.getBoundingClientRect().bottom - pin.offsetHeight > 72);
+      const over = el.getBoundingClientRect().bottom - pin.offsetHeight > 72;
+      if (over !== wasOver) {
+        wasOver = over;
+        document.documentElement.toggleAttribute('data-over-valley', over);
+        tint(over ? SKY : PAPER);
+      }
       wake();
     };
     onScroll();
@@ -136,6 +146,7 @@ export default function Valley({ categories, hero, total }) {
       removeEventListener('resize', onScroll);
       removeEventListener('pointermove', onPointer);
       document.documentElement.removeAttribute('data-over-valley');
+      tint(PAPER);
     };
   }, []);
 
@@ -154,6 +165,8 @@ export default function Valley({ categories, hero, total }) {
         <p className="valley__mark valley__mark--over" aria-hidden="true">vriksh</p>
         <div className="valley__foot" aria-hidden="true" />
 
+        {/* as tall as the part of the screen that can be seen, so nothing ends behind a phone's address bar */}
+        <div className="valley__screen">
         <div className="valley__open">
           <div className="valley__lead">
             <h1 id="valley-title">
@@ -200,6 +213,7 @@ export default function Valley({ categories, hero, total }) {
         </nav>
 
         <a className="valley__skip" href="#featured">Skip to the shop</a>
+        </div>
       </div>
     </section>
   );

@@ -124,7 +124,8 @@
 }
 
 // links sit flush with their column labels (a global rule pads bare links for tap size)
-.colophon .colophon__col a { display: inline-block; padding: 0.3rem 0; }
+.colophon .colophon__col a { display: inline-block; padding: 0.3rem 0; @media (pointer: coarse) { display: inline-flex; align-items: center; min-height: 2.75rem; } }
+@media (pointer: coarse) { .colophon .colophon__col ul { gap: 0; } }
 
 @media (max-width: 560px) {
   // the contact column holds the email address; give it the full width

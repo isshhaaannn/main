@@ -32,6 +32,8 @@
   --leaf: #{$teal};
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --gutter: clamp(1rem, 3vw, 2.5rem);
+  --nav-h: 4.5rem; // the header, everywhere
+  --seen: 100svh; // the visible height; app/layout.js keeps it exact
 
   --bg: var(--paper);
   --fg: var(--ink);

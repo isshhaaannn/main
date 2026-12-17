@@ -1,3 +1,7 @@
+import Topbar from "@/components/general/Topbar";
+import Navbar from "@/components/general/Navbar";
+import Footer from "@/components/general/Footer";
+
 export const metadata = {
   alternates: { canonical: "/disclaimer" },
   title: "Disclaimer - Important Information",
@@ -12,5 +16,12 @@ export const metadata = {
 };
 
 export default function DisclaimerLayout({ children }) {
-  return children;
+  return (
+    <>
+      <Topbar />
+      <Navbar />
+      {children}
+      <Footer />
+    </>
+  );
 }
