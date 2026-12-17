@@ -2,6 +2,7 @@
 // pointer as --px, --py (-.5...5); see components/flora/Valley.jsx. They are set on the
 // parts that use them and do not inherit, so a scroll frame restyles six elements, not all.
 @property --open { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --lift { syntax: '<number>'; inherits: false; initial-value: 0; }
 @property --words { syntax: '<number>'; inherits: false; initial-value: 0; }
 @property --words-y { syntax: '<number>'; inherits: false; initial-value: 1; }
 @property --bed { syntax: '<number>'; inherits: false; initial-value: 0; }
@@ -294,7 +295,7 @@
 
   // Touch screens: the list is ground that rises over the scene with the scroll, and ends where
   // the shop's sheet begins. Nothing here depends on how tall the browser says the screen is.
-  @media (pointer: coarse), (max-width: 800px), (max-height: 500px) {
+  @media (any-pointer: coarse), (max-width: 800px), (max-height: 500px) {
     &__bed { display: none; }
     &__ground {
       display: block;
@@ -309,8 +310,9 @@
     }
   }
   // room to spare under the opening, for a browser whose bar covers more than it says
+  @media (any-pointer: coarse) { &__open { transform: translateY(calc(var(--lift) * -1px)); opacity: calc(1 - var(--open) * 1.05); } } // moves with the finger, so a covered button comes into view
   @media (pointer: coarse) and (min-height: 601px) { &__open { bottom: 2.75rem; } &__words { bottom: max(6rem, 12vh); } }
-  @media (pointer: coarse) and (min-width: 700px) {
+  @media (any-pointer: coarse) and (min-width: 700px) {
     &__ground { ul { grid-template-columns: repeat(3, 1fr); } a { min-height: 4.5rem; font-size: 1.3rem; } }
   }
 

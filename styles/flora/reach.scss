@@ -1,0 +1,35 @@
+// Touch browsers lay bars over the page and do not always say how tall they are. So nothing that
+// must be read or pressed may depend on it: every panel scrolls on past its last item, far enough
+// to lift that item clear of any bar. Test: .dev/lie.mjs
+$clear: 7rem;
+
+@media (any-pointer: coarse) {
+  // cart: one scroller. The total and the order button stay in view, and rise at the end
+  .vv-drawer .vv-drawer__panel {
+    display: block;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    &::after { content: ''; display: block; height: $clear; }
+  }
+  .vv-drawer .vv-drawer__head { position: sticky; top: 0; z-index: 2; background: var(--paper); }
+  .vv-drawer .vv-drawer__lines { overflow: visible; max-height: none; }
+  .vv-drawer .vv-drawer__foot { position: sticky; bottom: 0; z-index: 2; @media (max-height: 520px) { position: static; } } // too short for both: scroll to it
+
+  // a block, not a flex column: flex would squeeze the sections and the space after them
+  .mobile-menu.mobile-menu { display: block; &::after { content: ''; display: block; height: $clear; } }
+
+  .products-page .main-products-container.has-filters > .filters-sidebar.filters-sidebar::after {
+    content: '';
+    display: block;
+    flex: none;
+    height: $clear;
+  }
+
+  .navbar .search-suggestions::after { content: ''; display: block; height: 5rem; }
+
+  // dialogs stand at the top and stop well short of the bottom
+  .product-modal-overlay, .address-modal-overlay { align-items: flex-start; padding: 1rem; }
+  .product-modal-overlay .product-modal,
+  .product-modal-overlay .product-modal .product-modal-content,
+  .address-modal-overlay .address-modal { max-height: calc(var(--seen) - #{$clear + 1rem}); }
+}

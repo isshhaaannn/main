@@ -178,3 +178,4 @@ All scenes are rendered in this repo, with no image generation.
 - `--nav-h` is the one header height. Category links show from 1181px; below that, the menu button.
 - Info pages on upright phones: title, picture, then the page's own links.
 - On touch screens the landing's list (`.valley__ground`) is part of the page and scrolls over the pinned scene. Never pin something people must read in full: if a browser bar covers it, scrolling cannot bring it back.
+- `styles/flora/reach.scss`: on touch screens the cart, menu, filters, search results and dialogs scroll on past their last item, clear of any browser bar. New panels must do the same.

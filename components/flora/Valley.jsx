@@ -74,6 +74,7 @@ export default function Valley({ categories, hero, total }) {
     const world = $('.valley__world');
     const users = {
       '--open': [...marks, ...$('.valley__open')],
+      '--lift': $('.valley__open'),
       '--words': $('.valley__words'),
       '--words-y': $('.valley__words'),
       '--bed': $('.valley__bed, .valley__skip'),
@@ -90,11 +91,14 @@ export default function Valley({ categories, hero, total }) {
     const pin = el.firstElementChild;
     const ground = el.querySelector('.valley__ground');
 
+    let range = 1; // the scroll distance the scene is played over
+    const finger = matchMedia('(any-pointer: coarse)').matches;
     const target = () => {
       const r = el.getBoundingClientRect();
       // the last screen of the section is spent under the sheet
       // (measured by the pinned screen: innerHeight jumps when a phone hides its address bar)
-      return clamp(-r.top / Math.max(1, r.height - pin.offsetHeight * 2));
+      range = Math.max(1, r.height - pin.offsetHeight * 2);
+      return clamp(-r.top / range);
     };
 
     const paint = () => {
@@ -104,6 +108,7 @@ export default function Valley({ categories, hero, total }) {
       const words = smooth(ramp(p, 0.3, 0.42)) * (1 - smooth(ramp(p, 0.54, 0.63)));
       const bed = smooth(ramp(p, 0.7, 0.82));
       set('--open', open);
+      if (finger) set('--lift', Math.max(0, p) * range);
       set('--words', words);
       set('--words-y', ramp(p, 0.3, 0.63) * -2 + 1);
       set('--bed', bed);

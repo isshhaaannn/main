@@ -3,6 +3,7 @@ import "../styles/globals.scss";
 import "@/styles/flora/system.scss";
 import "@/styles/flora/quiet.scss";
 import "@/styles/flora/quiet-parts.scss";
+import "@/styles/flora/reach.scss";
 import "../styles/initialLoader.scss";
 import Providers from "./providers";
 import GlobalCartModal from "@/components/cart/GlobalCartModal";
