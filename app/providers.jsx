@@ -5,6 +5,7 @@ import { store } from '../lib/store';
 import { AuthProvider } from '../lib/AuthContext';
 import { CartProvider } from '../lib/CartContext';
 import CartSync from '@/components/cart/CartSync';
+import SavedSync from '@/components/general/SavedSync';
 
 export default function Providers({ children }) {
   return (
@@ -12,6 +13,7 @@ export default function Providers({ children }) {
       <AuthProvider>
         <CartProvider>
           <CartSync />
+          <SavedSync />
           {children}
         </CartProvider>
       </AuthProvider>

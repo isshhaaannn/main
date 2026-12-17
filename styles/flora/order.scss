@@ -1,0 +1,68 @@
+// The order sheet: full screen on a phone, a panel elsewhere. It scrolls as one, past its last
+// line, so neither the keyboard nor a browser bar can hold the button (see reach.scss).
+html.order-open { overflow: hidden; }
+.order.order {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: rgba(13, 26, 18, 0.55);
+  color: var(--ink);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  &::backdrop { background: transparent; }
+  * { box-sizing: border-box; }
+}
+.order__sheet {
+  width: min(34rem, 100%);
+  margin: clamp(1.5rem, 8vh, 6rem) auto;
+  padding: 1.5rem clamp(1rem, 4vw, 2rem) 2rem;
+  background: var(--paper);
+  animation: order-in 0.35s var(--ease-out);
+
+  header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+  h2 { margin: 0; font: 400 clamp(1.8rem, 5vw, 2.4rem)/1 var(--font-heading); letter-spacing: -0.02em; color: var(--ink); text-wrap: balance; outline: 0; }
+  form { display: grid; gap: 1rem; }
+  p { margin: 0; }
+}
+@keyframes order-in { from { opacity: 0; transform: translateY(1.5rem); } }
+@media (prefers-reduced-motion: reduce) { .order__sheet { animation: none; } }
+
+.order__close { display: grid; place-items: center; flex: none; width: 2.75rem; height: 2.75rem; margin-right: -0.75rem; border: 0; background: none; color: var(--ink); cursor: pointer; }
+.order__sum {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem;
+  padding: 0.85rem 0; border-block: 1px solid var(--rule); font-size: 0.98rem;
+  strong { font-weight: 500; font-variant-numeric: lining-nums; }
+}
+.order__field {
+  display: grid; gap: 0.35rem; align-content: start; min-width: 0;
+  label { font: 400 0.9rem/1.3 var(--font-body); color: var(--ink-soft); }
+  input {
+    width: 100%; min-height: 3.1rem; padding: 0.6rem 0.85rem; border: 1px solid var(--rule); border-radius: 0;
+    background: transparent; color: var(--ink); font: 400 1rem/1.3 var(--font-body); // 16px: iPhones zoom into anything smaller
+    &:focus { outline: 2px solid var(--leaf); outline-offset: -1px; border-color: transparent; }
+  }
+  small { color: var(--madder); font-size: 0.85rem; }
+  &.has-error input { border-color: var(--madder); }
+}
+.order__pair { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 1rem; }
+.order__when { font-size: 0.95rem; color: var(--leaf); &:empty { display: none; } strong { font-weight: 500; } }
+.order__go {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; width: 100%; min-height: 3.4rem; padding: 0 1rem;
+  border: 0; background: var(--ink); color: var(--paper); font: 500 1rem/1 var(--font-body); cursor: pointer;
+  &:hover { background: var(--night); }
+  &:focus-visible { outline: 2px solid var(--leaf); outline-offset: 3px; }
+}
+.order__note { font-size: 0.85rem; line-height: 1.45; color: var(--ink-soft); button { padding: 0.5rem 0; margin: -0.5rem 0; border: 0; background: none; color: var(--ink); font: inherit; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; } }
+.order__plain { min-height: 2.75rem; border: 0; background: none; color: var(--ink); font: 400 0.95rem/1.3 var(--font-body); text-decoration: underline; text-underline-offset: 0.22em; cursor: pointer; }
+.order__sent { display: grid; justify-items: center; gap: 1.25rem; padding: 1.5rem 0 0.5rem; text-align: center; svg { color: var(--leaf); } .order__go svg { color: inherit; } p { max-width: 34ch; line-height: 1.5; } }
+
+@media (max-width: 640px) {
+  .order__sheet { width: 100%; min-height: 100%; margin: 0; padding: 0.75rem var(--gutter) 7rem; header { margin-bottom: 0.5rem; } }
+}
+@media (any-pointer: coarse) { .order__sheet { margin-bottom: 7rem; } @media (max-width: 640px) { .order__sheet { margin-bottom: 0; } } }

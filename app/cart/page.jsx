@@ -10,11 +10,13 @@ import Topbar from "@/components/general/Topbar";
 import Footer from "@/components/general/Footer";
 import CartLine from "@/components/cart/CartLine";
 import CartSuggestions from "@/components/cart/CartSuggestions";
+import OrderButton from "@/components/cart/OrderButton";
 import WhatsAppGlyph from "@/components/general/WhatsAppGlyph";
 import OfferCountdown from "@/components/general/OfferCountdown";
 import { useCartLines, formatINR } from "@/lib/hooks/useCartLines";
 import "@/styles/cart.scss";
 import { RETURN_SHORT } from '@/lib/policy';
+import { DELIVERY_RANGE } from '@/lib/delivery';
 
 /**
  * Cart page: item rows on the left and a sticky order summary on the right (a
@@ -137,15 +139,15 @@ export default function CartPage() {
                     <Link href="/checkout" className="vv-btn vv-btn--stone">
                       <CreditCard size={18} aria-hidden="true" /> Proceed to Checkout
                     </Link>
-                    <a className="vv-btn vv-btn--whatsapp" href={cart.whatsappUrl} target="_blank" rel="noopener noreferrer">
+                    <OrderButton className="vv-btn vv-btn--whatsapp" order={cart.order}>
                       <WhatsAppGlyph /> Order on WhatsApp
-                    </a>
+                    </OrderButton>
                   </>
                 ) : (
                   <>
-                    <a className="vv-btn vv-btn--whatsapp" href={cart.whatsappUrl} target="_blank" rel="noopener noreferrer">
+                    <OrderButton className="vv-btn vv-btn--whatsapp" order={cart.order}>
                       <WhatsAppGlyph /> Order on WhatsApp
-                    </a>
+                    </OrderButton>
                     <p className="vv-drawer__note">
                       <CreditCard size={14} aria-hidden="true" /> {PAYMENTS_COMING_SOON}
                     </p>
@@ -153,7 +155,7 @@ export default function CartPage() {
                 )}
 
                 <ul className="vv-summary__trust">
-                  <li><Truck size={18} aria-hidden="true" /> Free shipping, 3 to 10 business days across India</li>
+                  <li><Truck size={18} aria-hidden="true" /> Free shipping, {DELIVERY_RANGE} across India</li>
                   <li>
                     <RotateCcw size={18} aria-hidden="true" />
                     <span>{RETURN_SHORT}. <Link href="/cancellation-refund">Returns policy</Link></span>
@@ -174,9 +176,9 @@ export default function CartPage() {
                     <CreditCard size={18} aria-hidden="true" /> Checkout
                   </Link>
                 ) : (
-                  <a className="vv-btn vv-btn--whatsapp" href={cart.whatsappUrl} target="_blank" rel="noopener noreferrer">
+                  <OrderButton className="vv-btn vv-btn--whatsapp" order={cart.order}>
                     <WhatsAppGlyph size={18} /> Order
-                  </a>
+                  </OrderButton>
                 )}
               </div>
             </div>

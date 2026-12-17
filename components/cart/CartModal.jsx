@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { X, ShoppingBag, ArrowRight, Sparkles, Leaf, Truck, CreditCard } from 'lucide-react';
 import { ONLINE_PAYMENTS_ENABLED, PAYMENTS_COMING_SOON } from '@/lib/commerce';
 import CartLine from '@/components/cart/CartLine';
+import OrderButton from '@/components/cart/OrderButton';
 import WhatsAppGlyph from '@/components/general/WhatsAppGlyph';
 import { useCartLines, formatINR } from '@/lib/hooks/useCartLines';
 import '@/styles/cart.scss';
@@ -111,15 +112,15 @@ export default function CartModal({ isOpen, onClose }) {
                   <Link href="/checkout" className="vv-btn vv-btn--stone" onClick={onClose}>
                     <CreditCard size={18} aria-hidden="true" /> Checkout
                   </Link>
-                  <a className="vv-btn vv-btn--whatsapp" href={cart.whatsappUrl} target="_blank" rel="noopener noreferrer">
+                  <OrderButton className="vv-btn vv-btn--whatsapp" order={cart.order}>
                     <WhatsAppGlyph /> Order on WhatsApp
-                  </a>
+                  </OrderButton>
                 </>
               ) : (
                 <>
-                  <a className="vv-btn vv-btn--whatsapp" href={cart.whatsappUrl} target="_blank" rel="noopener noreferrer">
+                  <OrderButton className="vv-btn vv-btn--whatsapp" order={cart.order}>
                     <WhatsAppGlyph /> Order on WhatsApp
-                  </a>
+                  </OrderButton>
                   <p className="vv-drawer__note">
                     <CreditCard size={14} aria-hidden="true" /> {PAYMENTS_COMING_SOON}
                   </p>

@@ -3,6 +3,7 @@
 import { usePathname } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { siWhatsapp } from 'simple-icons';
+import { track } from '@/lib/track';
 import '@/styles/whatsappButton.scss';
 
 export default function WhatsAppButton() {
@@ -16,6 +17,7 @@ export default function WhatsAppButton() {
   const openWhatsApp = () => {
     const url = `https://wa.me/+919204745612?text=${encodeURIComponent(message)}`;
     window.open(url, '_blank', 'noopener,noreferrer');
+    track('whatsapp_chat', { page: '/' });
   };
 
   return (

@@ -8,6 +8,9 @@ import { addItem } from '@/lib/slices/cartSlice';
 import { priceWithOffer } from '@/lib/offers';
 import { useNow } from '@/lib/useNow';
 import { defaultOptions } from '@/lib/cartItems';
+import { toggleSaved, useIsSaved } from '@/lib/saved';
+import { showSuccessToast } from '@/lib/toastHelpers';
+import { asItem, track, trackItems } from '@/lib/track';
 import { getReviewSummary } from '@/lib/reviews';
 import { parseCareDetails } from '@/lib/productCare';
 import CloudImage from '@/components/general/CloudImage';
@@ -29,7 +32,7 @@ const getReferencePrice = (product, currentPrice) => {
 
 export default function ProductListCard({ product, viewMode = 'grid', eager = false, index = null }) {
   const plateNo = index === null ? null : String(index + 1).padStart(2, '0');
-  const [isWishlisted, setIsWishlisted] = useState(false);
+  const isWishlisted = useIsSaved(product.id);
   // the second photo is only downloaded once someone actually hovers the card
   const [hasHovered, setHasHovered] = useState(false);
   const dispatch = useDispatch();
@@ -68,12 +71,13 @@ export default function ProductListCard({ product, viewMode = 'grid', eager = fa
       quantity: 1,
       ...options,
     }));
+    trackItems('add_to_cart', [asItem(product, { price: productPrice, variant: options.variant || undefined })]);
   };
 
   const toggleWishlist = (e) => {
     e.preventDefault();
     e.stopPropagation();
-    setIsWishlisted(!isWishlisted);
+    if (toggleSaved(product)) showSuccessToast('Saved. Find it under the heart or in the menu.');
   };
 
   const renderStars = (rating) => {
@@ -146,7 +150,7 @@ export default function ProductListCard({ product, viewMode = 'grid', eager = fa
         <button
           className={`plate-card__keep${isWishlisted ? ' is-on' : ''}`}
           onClick={toggleWishlist}
-          aria-label={isWishlisted ? `Remove ${product.name} from wishlist` : `Save ${product.name} to wishlist`}
+          aria-label={`Save ${product.name}`}
           aria-pressed={isWishlisted}
         >
           <Heart size={16} strokeWidth={1.5} fill={isWishlisted ? 'currentColor' : 'none'} />
@@ -192,6 +196,7 @@ export default function ProductListCard({ product, viewMode = 'grid', eager = fa
                   `Hi, I'm interested in customizing this product -- ${product.name || ''}`
                 )}`;
                 window.open(url, '_blank', 'noopener');
+                track('whatsapp_chat', { page: window.location.pathname });
               }}
               aria-label={`Ask about customising ${product.name || ''} on WhatsApp`}
             >

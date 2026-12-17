@@ -1417,7 +1417,7 @@ html .navbar .nav-actions .nav-action {
 }
 
 // cart count: a bright berry badge with a ring, popping on every change
-html .navbar .nav-actions .cart-icon .cart-count {
+html .navbar .nav-actions :is(.cart-icon, .saved-link) .cart-count {
   position: absolute;
   top: -7px;
   right: -9px;
@@ -1485,8 +1485,8 @@ html .navbar .nav-actions .cart-icon .cart-count {
 
 @media (prefers-reduced-motion: reduce) {
   html .navbar .nav-actions .nav-action .icon-wrapper img,
-  html .navbar .nav-actions .cart-icon .cart-count,
-  html .navbar .nav-actions .cart-icon .cart-count::after {
+  html .navbar .nav-actions :is(.cart-icon, .saved-link) .cart-count,
+  html .navbar .nav-actions :is(.cart-icon, .saved-link) .cart-count::after {
     animation: none !important;
     transition: none !important;
   }

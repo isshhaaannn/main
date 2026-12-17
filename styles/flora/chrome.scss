@@ -371,3 +371,21 @@ html .navbar .nav-actions .nav-action .icon-wrapper::before { content: none; }
 }
 // back-to-top would stand on the text of a small screen, where a flick does the same
 @media (max-width: 380px), (max-height: 500px) { .scroll-to-top.scroll-to-top { display: none !important; } }
+
+// the heart in the header; on phones the menu carries it
+@media (max-width: 768px) { html .navbar .nav-actions .saved-link.nav-action { display: none; } }
+
+// ---------- shopping by need ----------
+.need-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.need-chips--row { padding: 1rem var(--gutter) 0; @media (max-width: 768px) { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; > * { flex: none; } } }
+.need-chip.need-chip {
+  display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.95rem; border: 1px solid var(--rule); border-radius: 0; background: transparent;
+  color: var(--ink); font: 400 0.95rem/1 var(--font-body); text-decoration: none; cursor: pointer; white-space: nowrap;
+  &:hover { border-color: var(--ink); }
+  &:focus-visible { outline: 2px solid var(--leaf); outline-offset: 2px; }
+  &[aria-current] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+}
+.expanded-search-bar .need-chips { padding: 0.25rem 1rem 0.75rem; }
+
+// ---------- saved plants ----------
+.saved-page { padding-bottom: clamp(3.5rem, 7vw, 6rem); &__grid { margin-inline: 0; } &__note { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1rem; margin: 2.25rem var(--gutter) 0; text-align: center; } }

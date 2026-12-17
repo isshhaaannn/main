@@ -179,3 +179,11 @@ All scenes are rendered in this repo, with no image generation.
 - Info pages on upright phones: title, picture, then the page's own links.
 - On touch screens the landing's list (`.valley__ground`) is part of the page and scrolls over the pinned scene. Never pin something people must read in full: if a browser bar covers it, scrolling cannot bring it back.
 - `styles/flora/reach.scss`: on touch screens the cart, menu, filters, search results and dialogs scroll on past their last item, clear of any browser bar. New panels must do the same.
+
+## Buying (phase 1, 2026-12-17)
+- **Order on WhatsApp** is always an `OrderButton`: it asks for name, pincode and address (`OrderSheet`), then opens the chat with the finished message (`lib/whatsappOrder.js`). Details stay in the browser. The customer can skip the form.
+- **Delivery times** live in `lib/delivery.js`, from the shipping policy. Never type them into a page.
+- **Saved plants** need no account (`lib/saved.js`); signing in joins the two lists. The page is `/saved`.
+- **Search by need** (`lib/needs.js`) answers from the catalogue's own light, pet, care and type fields. Add a need there and it appears in the search box and on the results page.
+- **Product page on phones**: name, photo, price and both buy buttons fit the first screen of an iPhone. The bar at the bottom shows whenever those buttons are out of view.
+- **Tracking** (`lib/track.js`) sends nothing until `NEXT_PUBLIC_GA_ID` is set. Never pass a name, phone, address or pincode to it.

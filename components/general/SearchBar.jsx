@@ -12,6 +12,7 @@ import {
   getSearchHistory,
   clearSearchHistory 
 } from '@/lib/searchService';
+import { NEEDS } from '@/lib/needs';
 
 export default function SearchBar() {
   const router = useRouter();
@@ -158,7 +159,7 @@ export default function SearchBar() {
                 type="text" 
                 autoFocus
                 aria-label="Search the shop"
-                placeholder="Search plants, seeds, pots..." 
+                placeholder="Try “pet friendly” or “balcony”" 
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 onKeyDown={(e) => {
@@ -206,12 +207,12 @@ export default function SearchBar() {
                 {/* No results message */}
                 {!isLoading && searchQuery.length >= 2 && suggestions.length === 0 && (
                   <div className="no-results">
-                    <p>No suggestions found for &quot;{searchQuery}&quot;</p>
+                    <p>Press enter to search for &quot;{searchQuery}&quot;</p>
                     <button 
                       className="search-anyway"
                       onClick={() => handleSearch()}
                     >
-                      Search anyway
+                      Search
                     </button>
                   </div>
                 )}
@@ -253,6 +254,18 @@ export default function SearchBar() {
                         </button>
                       </div>
                     ))}
+                  </div>
+                )}
+
+                {/* Shopping by need */}
+                {!isLoading && searchQuery.length === 0 && (
+                  <div className="suggestions-section">
+                    <div className="section-title">What do you need?</div>
+                    <div className="need-chips">
+                      {NEEDS.map((n) => (
+                        <button key={n.id} type="button" className="need-chip" onClick={() => handleSuggestionClick(n.query)}>{n.label}</button>
+                      ))}
+                    </div>
                   </div>
                 )}
 

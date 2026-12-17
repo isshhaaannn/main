@@ -5,6 +5,7 @@ import { ShoppingBag, Check } from 'lucide-react';
 import { addItem } from '@/lib/slices/cartSlice';
 import { priceWithOffer } from '@/lib/offers';
 import { defaultOptions } from '@/lib/cartItems';
+import { asItem, trackItems } from '@/lib/track';
 
 const imageSrc = (img) => (typeof img === 'string' ? img : img?.url || img?.src || null);
 
@@ -33,6 +34,7 @@ export default function AddToCart({ product, className = 'flora-btn flora-btn--s
       quantity: 1,
       ...options,
     }));
+    trackItems('add_to_cart', [asItem(product, { price, variant: options.variant || undefined })]);
     setAdded(true);
     setTimeout(() => setAdded(false), 1800);
   };

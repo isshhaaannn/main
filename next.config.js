@@ -1,3 +1,6 @@
+// Google Analytics may load only once it has an ID (lib/track.js)
+const GA = (hosts) => (process.env.NEXT_PUBLIC_GA_ID ? hosts : "");
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
@@ -92,12 +95,12 @@ const nextConfig = {
             value: [
               "default-src 'self'",
               // eval is only needed by the development server
-              `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""} https://checkout.razorpay.com https://apis.google.com`,
+              `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""} https://checkout.razorpay.com https://apis.google.com${GA(" https://*.googletagmanager.com")}`,
               "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-              "img-src 'self' data: blob: https://res.cloudinary.com https://*.googleusercontent.com https://*.cdninstagram.com https://vrikshvalley.com",
+              `img-src 'self' data: blob: https://res.cloudinary.com https://*.googleusercontent.com https://*.cdninstagram.com https://vrikshvalley.com${GA(" https://*.google-analytics.com https://*.googletagmanager.com")}`,
               "font-src 'self' data: https://fonts.gstatic.com",
               // blob: lets three.js unpack the textures inside the 3D models (public/3d)
-              "connect-src 'self' blob: https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com https://api.razorpay.com https://lumberjack.razorpay.com https://res.cloudinary.com https://api.cloudinary.com",
+              `connect-src 'self' blob: https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com https://api.razorpay.com https://lumberjack.razorpay.com https://res.cloudinary.com https://api.cloudinary.com${GA(" https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com")}`,
               "frame-src 'self' https://api.razorpay.com https://checkout.razorpay.com https://*.firebaseapp.com https://accounts.google.com https://www.instagram.com https://www.google.com",
               "object-src 'none'",
               "base-uri 'self'",

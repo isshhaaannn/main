@@ -24,6 +24,7 @@ import { SERVICE_PRICES } from "@/lib/servicePrices";
 import { SLOT_TIMES, bookingDays, openSlots } from "@/lib/payments/slots";
 import { showErrorToast, showSuccessToast } from "@/lib/toastHelpers";
 import QuietHero from "@/components/flora/QuietHero";
+import { track } from '@/lib/track';
 
 const PRICE = SERVICE_PRICES["plant-doctor"];
 const MINUTES = 15; // matches the client's Dr. Vriksh creatives ("₹49 for 15 mins")
@@ -170,6 +171,7 @@ export default function PlantDoctor() {
       `(${MINUTES}-min video consultation, ₹${PRICE})`,
     ].filter(Boolean);
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank", "noopener,noreferrer");
+    track('whatsapp_chat', { page: '/plant-doctor' });
   };
 
   // Server prices the session, Razorpay takes payment, server verifies the

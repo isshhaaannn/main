@@ -5,6 +5,7 @@ import { careHighlights, parseCareDetails } from '@/lib/productCare';
 import { getReviews, getReviewSummary } from '@/lib/reviews';
 import '@/styles/pdp.scss';
 import { RETURN_RULE, RETURN_SHORT, COUNTRY_OF_ORIGIN } from '@/lib/policy';
+import { DELIVERY_BY_AREA, DELIVERY_RANGE } from '@/lib/delivery';
 
 const CARE_ICONS = {
   water: Droplets,
@@ -73,7 +74,7 @@ export default function ProductDetails({ product }) {
   const cells = [
     ...facts,
     size && { key: 'size', label: isPlant ? 'Pot' : 'Size', value: isPlant ? `Comes in a ${size}` : size },
-    { key: 'delivery', label: 'Delivery', value: 'Free across India, in 3 to 10 business days' },
+    { key: 'delivery', label: 'Delivery', value: `Free across India, in ${DELIVERY_RANGE}` },
     { key: 'arrival', label: 'On arrival', value: RETURN_SHORT },
     { key: 'checked', label: 'Before it leaves', value: 'Handpicked and checked, in plastic-light packaging' },
     { key: 'help', label: 'Afterwards', value: 'Free plant-care help on WhatsApp' },
@@ -174,8 +175,7 @@ export default function ProductDetails({ product }) {
               <li>
                 <Truck size={18} aria-hidden="true" />
                 <span>
-                  Free shipping across India. Metro cities 3 to 4 business days, state capitals 4 to 5, other
-                  cities 5 to 7, remote areas 7 to 10. <Link href="/shipping-policies">Shipping policy</Link>
+                  Free shipping across India. {DELIVERY_BY_AREA} <Link href="/shipping-policies">Shipping policy</Link>
                 </span>
               </li>
               <li>

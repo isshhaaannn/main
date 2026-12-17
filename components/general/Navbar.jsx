@@ -12,6 +12,7 @@ import { createPortal } from 'react-dom';
 import ProfileIcon from '@/components/auth/ProfileIcon';
 import CartIcon from '@/components/cart/CartIcon';
 import SearchBar from '@/components/general/SearchBar';
+import SavedLink, { SavedMenuItem } from '@/components/general/SavedLink';
 import { getCategories, getProducts } from '@/lib/services/productService';
 import { useCart } from '@/lib/CartContext';
 import "@/styles/navbar.scss";
@@ -262,6 +263,7 @@ export default function Navbar() {
         <div className="nav-actions">
           <SearchBar />
           
+          <SavedLink />
           <CartIcon onCartClick={openCart} />
           <ProfileIcon />
 
@@ -419,6 +421,7 @@ export default function Navbar() {
               Team
             </Link>
             {/* On phones these live here instead of the top bar */}
+            <SavedMenuItem onClick={() => setMenuOpen(false)} />
             <Link href="/blogs" className="mobile-nav-item" onClick={() => setMenuOpen(false)}>
               Blog
             </Link>

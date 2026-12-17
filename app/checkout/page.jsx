@@ -8,11 +8,13 @@ import { useAuth } from '@/lib/AuthContext';
 import { useCartLines, formatINR } from '@/lib/hooks/useCartLines';
 import { clearCart } from '@/lib/slices/cartSlice';
 import * as userService from '@/lib/services/userService';
+import { trackItems } from '@/lib/track';
 import { validateAddress, validateEmail } from '@/lib/payments/address';
 import { startPayment, openRazorpay, verifyPayment, loadRazorpay } from '@/lib/payments/razorpayCheckout';
 import { ONLINE_PAYMENTS_ENABLED, PAYMENTS_COMING_SOON } from '@/lib/commerce';
 import { INDIAN_STATES } from '@/lib/indianStates';
 import { showErrorToast } from '@/lib/toastHelpers';
+import OrderButton from '@/components/cart/OrderButton';
 import WhatsAppGlyph from '@/components/general/WhatsAppGlyph';
 import '@/styles/cart.scss';
 import '@/styles/checkout.scss';
@@ -78,6 +80,13 @@ export default function CheckoutPage() {
   useEffect(() => {
     if (ONLINE_PAYMENTS_ENABLED && items.length) loadRazorpay().catch(() => {});
   }, [items.length]);
+
+  const begun = useRef(false);
+  useEffect(() => {
+    if (!ONLINE_PAYMENTS_ENABLED || begun.current || isLoading || !items.length) return;
+    begun.current = true;
+    trackItems('begin_checkout', cart.order.tracked);
+  }, [isLoading, items.length, cart.order]);
 
   // Live pincode check (serviceability + city/state autofill)
   useEffect(() => {
@@ -172,6 +181,7 @@ export default function CheckoutPage() {
       pendingRef.current = null;
       dispatch(clearCart()); // CartSync saves the empty cart (localStorage or the account)
       setDone(result.order);
+      trackItems('purchase', cart.order.tracked, { transaction_id: start.orderId });
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (err) {
       if (err.fields) setErrors(err.fields);
@@ -248,9 +258,9 @@ export default function CheckoutPage() {
               <h1>Direct online payment is almost here</h1>
               <p>{PAYMENTS_COMING_SOON}</p>
               <div className="vv-cart-empty__actions">
-                <a className="vv-btn vv-btn--whatsapp" href={cart.whatsappUrl} target="_blank" rel="noopener noreferrer">
+                <OrderButton className="vv-btn vv-btn--whatsapp" order={cart.order}>
                   <WhatsAppGlyph /> Order on WhatsApp
-                </a>
+                </OrderButton>
                 <Link href="/cart" className="vv-btn vv-btn--pebble">Back to cart</Link>
               </div>
             </>

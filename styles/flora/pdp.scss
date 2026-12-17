@@ -96,7 +96,7 @@
 .pdp .pdp-save { border-radius: 0; background: var(--madder); color: #fff; font-family: var(--font-body); }
 .pdp .pdp-stock { &.is-in { color: var(--leaf); } &.is-out { color: var(--madder); } }
 .pdp .pdp-desc { border-top: 1px solid var(--rule); padding-top: 1.25rem; margin-top: 0.5rem; p { color: var(--ink-soft); line-height: 1.6; } }
-.pdp .pdp-link-btn { color: var(--ink); text-decoration: underline; text-underline-offset: 0.22em; &:hover { color: var(--madder); } }
+.pdp .pdp-link-btn { font: 500 0.95rem/1.4 var(--font-body); color: var(--ink); text-decoration: underline; text-underline-offset: 0.22em; &:hover { color: var(--madder); } }
 .pdp .pdp-fact {
   border-radius: 0; background: transparent; border-top: 1px solid var(--line); border-bottom: 0; color: var(--ink);
   &--petWarn { background: transparent; svg { color: var(--madder); } }
@@ -125,6 +125,23 @@
 .pdp-info .offer-countdown--card { border-radius: 0; background: var(--night); }
 .pdp-sticky.pdp-sticky { border-radius: 0; background: var(--paper); border-top: 1px solid var(--line); box-shadow: none; }
 
+
+// ---------- delivery date ----------
+.pin {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) 7rem; align-items: center; gap: 0.75rem;
+  padding: 0.9rem 0; border-block: 1px solid var(--rule); color: var(--ink);
+  svg { color: var(--leaf); }
+  label { display: block; font: 400 0.85rem/1.3 var(--font-body); color: var(--ink-soft); }
+  p { margin: 0; font-size: 0.95rem; line-height: 1.35; }
+  strong { font-weight: 500; }
+  input {
+    width: 100%; min-height: 2.75rem; padding: 0 0.75rem; border: 1px solid var(--rule); border-radius: 0; background: transparent;
+    color: var(--ink); font: 400 1rem/1 var(--font-body); font-variant-numeric: lining-nums tabular-nums; // 16px: iPhones zoom into anything smaller
+    &:focus { outline: 2px solid var(--leaf); outline-offset: -1px; border-color: transparent; }
+  }
+}
+.pdp .pin ~ .pdp-trust { border-top: 0; padding-block: 0; }
+
 // ---------- the ruled table ----------
 .pdp-know,
 .pdp-more-like { padding: clamp(3.5rem, 7vw, 6.5rem) var(--gutter) 0; ul { list-style: none; margin: 0; padding: 0 0 0; } }
@@ -148,11 +165,22 @@
 .pdp-details .pdp-review-source { border-radius: 0; }
 .pdp-trust a, .pdp-delivery a { color: var(--ink); text-decoration: underline; text-underline-offset: 0.2em; }
 
+// Phones: name, photo, price and the buy buttons share the first screen.
 @media (max-width: 900px) {
   .pdp.pdp:not(.pdp--quickview) {
+    padding-top: 0;
+    .pdp-name { display: block; padding: 0 var(--gutter) 0.75rem; font-size: clamp(1.65rem, 7.4vw, 2.6rem); line-height: 1; text-wrap: balance; > span { white-space: normal; } }
     .pdp-grid { grid-template-columns: minmax(0, 1fr); }
-    .pdp-stage { position: relative; top: 0; height: 100vw; max-height: 70svh; }
-    .pdp-info { border-left: 0; border-top: 1px solid var(--line); padding: 1.25rem var(--gutter) 2rem; }
-    .pdp-thumb { width: 3.25rem; height: 3.25rem; }
+    .pdp-stage { position: relative; top: 0; height: min(100vw, max(14rem, 37svh)); }
+    .pdp-info { display: flex; flex-flow: row wrap; align-items: center; gap: 0.85rem 1rem; border-left: 0; border-top: 1px solid var(--line); padding: 0.85rem var(--gutter) 2rem; > * { flex: 1 1 100%; min-width: 0; } }
+    .pdp-price-block { flex: 1 1 auto; }
+    .pdp-stock { flex: 0 1 auto; }
+    .pdp-badges { display: none; } // the trail above says the category
+    .pdp-thumbs { display: none; }
+    .pdp-dots { display: flex; }
+    .pdp-price { font-size: 2.2rem; }
   }
+  .pdp-sticky.pdp-sticky { left: 0; right: 0; bottom: 0; gap: 0.5rem; padding: 0.6rem var(--gutter) calc(0.6rem + env(safe-area-inset-bottom)); .pdp-cta { padding: 0 1rem; } }
+  .pdp-sticky-info strong { font-weight: 500; }
 }
+@media (max-width: 480px) { .pdp-sticky.pdp-sticky { .pdp-sticky-info { flex: 0 0 auto; strong { display: none; } } .pdp-cta { flex: 1; } } }

@@ -435,18 +435,20 @@
   }
 }
 
+// quantity and cart on one line, WhatsApp under them
 .pdp-buy {
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: auto minmax(0, 1fr);
   gap: 0.65rem;
   margin-top: 0.25rem;
 
-  .pdp-cta--cart {
+  .pdp-cta--whatsapp {
     grid-column: 1 / -1;
   }
 
-  @media (max-width: 420px) {
-    grid-template-columns: 1fr;
+  // quote-only products have no cart button
+  .pdp-qty + .pdp-cta--whatsapp {
+    grid-column: 2;
   }
 }
 
@@ -682,40 +684,6 @@
     .pdp-fact {
       padding: 0.5rem 0.7rem;
       font-size: 0.83rem;
-    }
-
-    .pdp-buy {
-      grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr);
-
-      .pdp-cta {
-        padding: 0 1rem;
-      }
-
-      .pdp-cta--cart {
-        grid-column: auto;
-      }
-
-      // quote-only products have no cart button
-      .pdp-cta--whatsapp:last-child {
-        grid-column: 2 / -1;
-      }
-    }
-
-    @container (max-width: 500px) {
-      .pdp-buy .pdp-cta--cart {
-        grid-column: 1 / -1;
-      }
-
-      .pdp-buy .pdp-cta--whatsapp {
-        grid-column: 2 / -1;
-      }
-    }
-
-    .pdp-trust {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.5rem 1rem;
-      padding: 0.75rem 0.9rem;
-      font-size: 0.82rem;
     }
   }
 }

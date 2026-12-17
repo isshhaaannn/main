@@ -12,6 +12,7 @@ import ScrollToTop from "@/components/general/ScrollToTop";
 import SkipLink from "@/components/general/SkipLink";
 import PlantHelpNudge from "@/components/general/PlantHelpNudge";
 import RevealObserver from "@/components/general/RevealObserver";
+import Analytics from "@/components/general/Analytics";
 import OffersSync from "@/components/general/OffersSync";
 import { loadOffers } from "@/lib/server/offersStore";
 
@@ -306,6 +307,7 @@ export default async function RootLayout({ children }) {
             <ScrollToTop />
             <PlantHelpNudge />
             <RevealObserver />
+            <Analytics />
             <div className="container" id="main-content">
               {children}
             </div>

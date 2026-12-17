@@ -1,4 +1,5 @@
 'use client';
+import { DELIVERY_BY_AREA } from "@/lib/delivery";
 import { useEffect } from 'react';
 import { setStickyHeaderData } from '@/lib/stickyHeaderStore';
 import QuietHero from '@/components/flora/QuietHero';
@@ -21,7 +22,7 @@ export default function ShippingPolicies() {
           <p>
             We ship across India to most pin codes. During checkout, you can verify if we deliver 
             to your location.
-            Products will be delivered within 7-10 business days.
+            {DELIVERY_BY_AREA}
           </p>
 
           <h3>Delivery Timeline</h3>

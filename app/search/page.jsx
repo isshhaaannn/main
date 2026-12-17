@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useMemo, Suspense } from 'react';
+import Link from 'next/link';
 import { useSearchParams, useRouter } from 'next/navigation';
 import Topbar from '@/components/general/Topbar';
 import Navbar from '@/components/general/Navbar';
@@ -15,6 +16,20 @@ import { getCategories } from '@/lib/services/productService';
 import { Search, X, Grid, List } from 'lucide-react';
 import '@/styles/products.scss';
 import PlateHeader from '@/components/flora/PlateHeader';
+import { NEEDS, readNeed } from '@/lib/needs';
+import { track } from '@/lib/track';
+
+/** Searches by need, one tap away. */
+function NeedChips({ query, className = '' }) {
+  const current = readNeed(query)?.need.id;
+  return (
+    <nav className={`need-chips ${className}`} aria-label="Shop by need">
+      {NEEDS.map((n) => (
+        <Link key={n.id} prefetch={false} href={`/search?q=${encodeURIComponent(n.query)}`} className="need-chip" aria-current={current === n.id ? 'page' : undefined}>{n.label}</Link>
+      ))}
+    </nav>
+  );
+}
 
 function SearchContent() {
   const searchParams = useSearchParams();
@@ -57,6 +72,7 @@ function SearchContent() {
       try {
         const results = await searchProducts(query, filters);
         setSearchResults(results);
+        track('search', { search_term: query, results: results.length });
       } catch (error) {
         console.error('Search error:', error);
         setSearchResults([]);
@@ -114,6 +130,7 @@ function SearchContent() {
           title={`“${query}”`}
           description={loading ? 'Searching…' : `${searchResults.length} ${searchResults.length === 1 ? 'product' : 'products'}`}
         />
+        {searchResults.length > 0 && <NeedChips query={query} className="need-chips--row" />}
 
         <div className="main-products-container has-filters">
           {/* Backdrop Overlay */}
@@ -244,7 +261,8 @@ function SearchContent() {
               <div className="no-results">
                 <Search size={64} />
                 <h2>No products found</h2>
-                <p>Try searching with different keywords or browse our categories</p>
+                <p>Try another word, or start from what you need</p>
+                <NeedChips query={query} />
                 <Button variant="primary" size="lg" onClick={() => router.push('/products')}>
                   Browse All Products
                 </Button>
