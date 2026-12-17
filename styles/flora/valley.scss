@@ -177,6 +177,8 @@
     inset: auto var(--gutter) clamp(1.5rem, 5vh, 3.5rem);
     opacity: var(--bed);
     transform: translateY(calc((1 - var(--bed)) * 8vh));
+  }
+  &__bed, &__ground {
     h2 {
       font-family: var(--font-body);
       font-weight: 450;
@@ -211,6 +213,7 @@
     }
     small { font-size: 0.8rem; letter-spacing: 0; opacity: 0.75; font-variant-numeric: tabular-nums; }
   }
+  &__ground { display: none; }
   &:not([data-scene='bed']) &__bed { visibility: hidden; }
 
   &__skip {
@@ -289,6 +292,28 @@
     &__foot { inset: 34% 0 0; }
   }
 
+  // Touch screens: the list is ground that rises over the scene with the scroll, and ends where
+  // the shop's sheet begins. Nothing here depends on how tall the browser says the screen is.
+  @media (pointer: coarse), (max-width: 800px), (max-height: 500px) {
+    &__bed { display: none; }
+    &__ground {
+      display: block;
+      position: absolute;
+      inset: auto 0 100vh;
+      padding: clamp(7rem, 24vh, 14rem) var(--gutter) 3rem;
+      background: linear-gradient(to bottom, rgba(10, 18, 12, 0), rgba(10, 18, 12, 0.9) clamp(6.5rem, 22vh, 13rem), #0a120c 100%);
+      pointer-events: none;
+      ul { grid-template-columns: 1fr 1fr; column-gap: 1.25rem; pointer-events: auto; }
+      li { border: 0 !important; border-bottom: 1px solid rgba(255, 255, 255, 0.28) !important; }
+      a { min-height: 3.75rem; align-items: center; padding: 0.9rem 0.25rem; font-size: 1.15rem; }
+    }
+  }
+  // room to spare under the opening, for a browser whose bar covers more than it says
+  @media (pointer: coarse) and (min-height: 601px) { &__open { bottom: 2.75rem; } &__words { bottom: max(6rem, 12vh); } }
+  @media (pointer: coarse) and (min-width: 700px) {
+    &__ground { ul { grid-template-columns: repeat(3, 1fr); } a { min-height: 4.5rem; font-size: 1.3rem; } }
+  }
+
   // very large screens: the small print grows with the picture
   @media (min-width: 1900px) {
     &__actions p { font-size: 1.1rem; }
@@ -311,7 +336,7 @@ html[data-over-valley] .navbar {
 }
 // and the floating buttons wait for the shop; here they would sit on the plant card and the index
 :is(.whatsapp-float, .scroll-to-top, .plant-nudge) { transition: opacity 0.3s, visibility 0.3s; }
-html[data-over-valley] :is(.whatsapp-float, .scroll-to-top, .plant-nudge) { opacity: 0 !important; visibility: hidden; }
+html[data-in-valley] :is(.whatsapp-float, .scroll-to-top, .plant-nudge) { opacity: 0 !important; visibility: hidden; }
 .navbar { transition: background 0.35s, border-color 0.35s; }
 
 // the rest of the page, laid over the valley
@@ -330,7 +355,7 @@ html[data-over-valley] :is(.whatsapp-float, .scroll-to-top, .plant-nudge) { opac
     &__foot { inset: calc(var(--seen) * 0.3) 0 auto; height: calc(var(--seen) * 0.7); }
     &__screen { position: static; height: auto; container-type: inline-size; }
     &__open { bottom: auto; top: var(--seen); transform: translateY(calc(-100% - 2rem)); }
-    &__words, &__skip { display: none; }
-    &__bed { position: static; opacity: 1; transform: none; visibility: visible !important; padding: 3rem var(--gutter); }
+    &__words, &__skip, &__ground { display: none !important; }
+    &__bed { display: block; position: static; opacity: 1; transform: none; visibility: visible !important; padding: 3rem var(--gutter); }
   }
 }

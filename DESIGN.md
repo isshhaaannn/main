@@ -177,3 +177,4 @@ All scenes are rendered in this repo, with no image generation.
 - The landing's text sits in `.valley__screen`, a size container of that height. Short phones and phones on their side have their own `@container` layouts; the plant card stays in all of them.
 - `--nav-h` is the one header height. Category links show from 1181px; below that, the menu button.
 - Info pages on upright phones: title, picture, then the page's own links.
+- On touch screens the landing's list (`.valley__ground`) is part of the page and scrolls over the pinned scene. Never pin something people must read in full: if a browser bar covers it, scrolling cannot bring it back.

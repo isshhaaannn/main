@@ -19,6 +19,24 @@ const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const ramp = (p, a, b) => clamp((p - a) / (b - a));
 const smooth = (t) => t * t * (3 - 2 * t);
 
+function Sections({ categories }) {
+  return (
+    <>
+      <h2>What grows here</h2>
+      <ul>
+        {categories.map((c) => (
+          <li key={c.slug}>
+            <Link href={`/category/${c.slug}`}>
+              <span>{c.name}</span>
+              <small>{c.count}</small>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
+
 /**
  * The landing: one rendered valley, crossed by scrolling. The camera starts in front of a
  * mossy trunk (the wordmark stands behind it), climbs over it and comes down in the
@@ -70,6 +88,7 @@ export default function Valley({ categories, hero, total }) {
       for (const n of users[name]) n.style.setProperty(name, v);
     };
     const pin = el.firstElementChild;
+    const ground = el.querySelector('.valley__ground');
 
     const target = () => {
       const r = el.getBoundingClientRect();
@@ -124,8 +143,14 @@ export default function Valley({ categories, hero, total }) {
     io.observe(el);
     // the header lies on the scene until the sheet reaches it
     let wasOver = null;
+    let wasListed = null;
     const onScroll = () => {
-      const over = el.getBoundingClientRect().bottom - pin.offsetHeight > 72;
+      const sheet = el.getBoundingClientRect().bottom - pin.offsetHeight;
+      // where the list scrolls with the page, the header turns solid before its dark ground arrives
+      const over = sheet - ground.offsetHeight > 72;
+      // the floating buttons wait until the list has passed them
+      const listed = sheet > pin.offsetHeight * 0.55;
+      if (listed !== wasListed) { wasListed = listed; document.documentElement.toggleAttribute('data-in-valley', listed); }
       if (over !== wasOver) {
         wasOver = over;
         document.documentElement.toggleAttribute('data-over-valley', over);
@@ -146,6 +171,7 @@ export default function Valley({ categories, hero, total }) {
       removeEventListener('resize', onScroll);
       removeEventListener('pointermove', onPointer);
       document.documentElement.removeAttribute('data-over-valley');
+      document.documentElement.removeAttribute('data-in-valley');
       tint(PAPER);
     };
   }, []);
@@ -198,23 +224,15 @@ export default function Valley({ categories, hero, total }) {
           Every plant is checked by hand before it leaves the nursery
         </p>
 
-        <nav className="valley__bed" aria-label="Shop by section">
-          <h2>What grows here</h2>
-          <ul>
-            {categories.map((c) => (
-              <li key={c.slug}>
-                <Link href={`/category/${c.slug}`}>
-                  <span>{c.name}</span>
-                  <small>{c.count}</small>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <nav className="valley__bed" aria-label="Shop by section"><Sections categories={categories} /></nav>
 
         <a className="valley__skip" href="#featured">Skip to the shop</a>
         </div>
       </div>
+
+      {/* Touch screens: the same list as part of the page. It scrolls up over the scene, so no
+          browser bar can hide a row for good. CSS shows this one or the pinned one, never both. */}
+      <nav className="valley__ground" aria-label="Shop by section"><Sections categories={categories} /></nav>
     </section>
   );
 }

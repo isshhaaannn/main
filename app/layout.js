@@ -77,14 +77,16 @@ const SCREEN_SCRIPT = `(function () {
     var v = window.visualViewport, a = document.activeElement;
     if (v && v.scale > 1.01) return;
     if (w === innerWidth && a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return;
-    if (!innerHeight || (h === innerHeight && w === innerWidth)) return;
-    h = innerHeight; w = innerWidth;
+    var n = v && v.height ? Math.min(innerHeight, Math.round(v.height)) : innerHeight;
+    if (!n || (h === n && w === innerWidth)) return;
+    h = n; w = innerWidth;
     root.style.setProperty('--seen', h + 'px');
   }
   fit();
   ['resize', 'orientationchange', 'load', 'pageshow'].forEach(function (e) { addEventListener(e, fit); });
   addEventListener('focusout', function () { setTimeout(fit, 350); });
   if (window.visualViewport) visualViewport.addEventListener('resize', fit);
+  addEventListener('scrollend', fit); // iPhone Safari can report its bar late
 })();`;
 
 export const viewport = {
