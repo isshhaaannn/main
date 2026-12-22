@@ -4,6 +4,7 @@ import Link from 'next/link';
 import Image from '@/components/general/ImgWithLoader';
 import "@/styles/topbar.scss";
 import OfferCountdown from '@/components/general/OfferCountdown';
+import { OFFERS_LIVE } from '@/lib/offers';
 
 export default function Topbar() {
 
@@ -13,15 +14,19 @@ export default function Topbar() {
         
         <div className="topbar-logo">
           <Image src="/icons/white-logo.webp" alt="" width={30} height={30} showLoader={false} />
-          <OfferCountdown variant="ticker" />
+          {OFFERS_LIVE ? <OfferCountdown variant="ticker" /> : <span className="topbar-note">Free delivery across India</span>}
         </div>
         <nav className="topbar-links">
           <Link href="/blogs">Blog</Link>
           <span className="separator">|</span>
           <Link href="/plant-doctor" className="hide-on-mobile">Consulting</Link>
           <span className="separator hide-on-mobile">|</span>
-          <Link prefetch={false} href="/offers" className="hide-on-mobile">Offers</Link>
-          <span className="separator hide-on-mobile">|</span>
+          {OFFERS_LIVE && (
+            <>
+              <Link prefetch={false} href="/offers" className="hide-on-mobile">Offers</Link>
+              <span className="separator hide-on-mobile">|</span>
+            </>
+          )}
           <Link href="/testimonials" className="hide-on-mobile">Testimonials</Link>
           <span className="separator hide-on-mobile">|</span>
           <Link href="/faqs" className="hide-on-mobile">FAQ</Link>

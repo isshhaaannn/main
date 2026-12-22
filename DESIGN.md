@@ -186,4 +186,5 @@ All scenes are rendered in this repo, with no image generation.
 - **Saved plants** need no account (`lib/saved.js`); signing in joins the two lists. The page is `/saved`.
 - **Search by need** (`lib/needs.js`) answers from the catalogue's own light, pet, care and type fields. Add a need there and it appears in the search box and on the results page.
 - **Product page on phones**: name, photo, price and both buy buttons fit the first screen of an iPhone. The bar at the bottom shows whenever those buttons are out of view.
+- **No made-up discounts.** `OFFERS_LIVE` in `lib/offers.js` is off because the old offers never lowered a price. A crossed-out price may only be a real one (the product's own MRP).
 - **Tracking** (`lib/track.js`) sends nothing until `NEXT_PUBLIC_GA_ID` is set. Never pass a name, phone, address or pincode to it.

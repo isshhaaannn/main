@@ -56,7 +56,7 @@ export default function OfferEditor() {
         <button type="button" className="adm-btn" onClick={() => setOffers([...offers, fresh()])}>Add offer</button>
       </div>
       <p className="adm-explain">
-        An offer adds a badge, a countdown and a crossed-out higher price. The customer pays the product&apos;s own price.
+        Offers are switched off and do not show in the shop. They displayed a discount while the customer paid the full price. You can still edit them here; a developer must make the discount real before they go live.
       </p>
       {offers.map((o, i) => (
         <fieldset key={o.id || `new-${i}`} className="adm-card adm-fields">

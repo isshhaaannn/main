@@ -72,7 +72,8 @@ test("a cart item is rebuilt from the live product with the current price and of
   assert.equal(during.qty, 2);
   assert.equal(during.image, "https://img/x.jpg");
   assert.equal(during.price, 249);
-  if (during.regularPrice) assert.ok(during.regularPrice > during.price);
+  assert.equal(during.regularPrice, null);
+  assert.equal(during.offerBadge, null);
 
   const variant = buildCartItem({ id: "p2", name: "Pot", price: 100, variants: [{ label: "Large", price: 350 }] }, { variant: "Large" });
   assert.equal(variant.price, 350);

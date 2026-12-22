@@ -14,7 +14,6 @@ export default async function sitemap() {
     "/faqs",
     "/products",
     "/blogs",
-    "/offers",
     "/testimonials",
     "/plant-doctor",
     "/our-story",

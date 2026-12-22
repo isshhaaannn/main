@@ -65,9 +65,6 @@ export default function CartModal({ isOpen, onClose }) {
               <Link prefetch={false} href="/products" className="vv-btn vv-btn--stone" onClick={onClose}>
                 <Leaf size={18} aria-hidden="true" /> Shop plants
               </Link>
-              <Link prefetch={false} href="/offers" className="vv-btn vv-btn--pebble" onClick={onClose}>
-                <Sparkles size={18} aria-hidden="true" /> See offers
-              </Link>
             </div>
           </div>
         ) : (

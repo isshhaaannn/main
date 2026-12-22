@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { getActiveOffers, getOfferById, isOfferActive } from '@/lib/offers';
+import { OFFERS_LIVE, getActiveOffers, getOfferById, isOfferActive } from '@/lib/offers';
 
 function timeLeft(endsAt) {
   const s = Math.max(0, Math.floor((new Date(endsAt) - Date.now()) / 1000));
@@ -49,7 +49,11 @@ function Placeholder({ variant }) {
  * - variant: "banner" (full-width bar), "card" (inside a page), "ticker" (top bar).
  * Renders nothing when no offer is running, and disappears when it ends.
  */
-export default function OfferCountdown({ offerId, variant = 'banner', label }) {
+export default function OfferCountdown(props) {
+  return OFFERS_LIVE ? <Countdown {...props} /> : null;
+}
+
+function Countdown({ offerId, variant = 'banner', label }) {
   // undefined = not worked out yet (server HTML and first paint), null = no offer
   const [state, setState] = useState(undefined);
 

@@ -1,10 +1,11 @@
 import Link from 'next/link';
+import { redirect } from 'next/navigation';
 import ProductListCard from '@/components/products/ProductListCard';
 import OfferCountdown from '@/components/general/OfferCountdown';
 import { getCards } from '@/lib/server/catalogue';
 import { loadOffers } from '@/lib/server/offersStore';
 import { selectProducts } from '@/lib/catalogue';
-import { getActiveOffers, offerMatchesProduct, getOfferForProduct } from '@/lib/offers';
+import { OFFERS_LIVE, getActiveOffers, offerMatchesProduct, getOfferForProduct } from '@/lib/offers';
 import '@/styles/products.scss';
 import QuietHero from '@/components/flora/QuietHero';
 
@@ -18,6 +19,7 @@ const PER_OFFER = 8;
  * lib/offers.js, the same source the product pages, cart and checkout use.
  */
 export default async function OffersPage() {
+  if (!OFFERS_LIVE) redirect('/products');
   await loadOffers();
   const offers = getActiveOffers();
 

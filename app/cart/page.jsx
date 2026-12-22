@@ -76,9 +76,6 @@ export default function CartPage() {
                 <Link prefetch={false} href="/products" className="vv-btn vv-btn--stone">
                   <Leaf size={18} aria-hidden="true" /> Start Shopping
                 </Link>
-                <Link prefetch={false} href="/offers" className="vv-btn vv-btn--pebble">
-                  <Sparkles size={18} aria-hidden="true" /> See offers
-                </Link>
               </div>
             </div>
           ) : (

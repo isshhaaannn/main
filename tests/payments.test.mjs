@@ -87,13 +87,12 @@ test("rejects bad quantities, unknown products and price-on-request items", asyn
   await assert.rejects(priceCart([], lookup), (e) => e.code === "EMPTY_CART");
 });
 
-test("applies a running offer as a crossed-out anchor while charging the exact Firestore price", async () => {
-  // Featured offer from lib/offers.js (15% off badge): selling price stays ₹249, crossed-out anchor is round(249 / 0.85) = ₹293.
+test("never shows a discount the customer does not get", async () => {
   const featured = { p9: { id: "p9", name: "Fern", price: 249, stock: 9, featured: true } };
   const r = await priceCart([{ id: "p9", quantity: 1 }], async (id) => featured[id], { now: new Date("2026-11-26T12:00:00+05:30") });
   assert.equal(r.lines[0].unitPaise, 24900);
-  assert.equal(r.lines[0].regularPaise, 29300);
-  assert.equal(r.savingsPaise, 4400);
+  assert.equal(r.lines[0].regularPaise, 24900);
+  assert.equal(r.savingsPaise, 0);
 });
 
 test("services are priced from the server list only", () => {
